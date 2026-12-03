@@ -59,8 +59,8 @@ section { scroll-margin-top: var(--nav); }
 .fig { font-family: var(--serif); font-style: italic; font-size: var(--fs2); line-height: 1; }
 .nb { white-space: nowrap; }
 :root[data-lang='ta'] .nb, :root[data-lang='si'] .nb { white-space: normal; }
-.link { display: inline-block; border-bottom: 1px solid currentColor; padding-bottom: .12em; font-weight: 500; transition: opacity .25s; }
-.link:hover { opacity: .6; }
+.link, .ulink { display: inline-block; border-bottom: 1px solid currentColor; padding-bottom: .12em; font-weight: 500; transition: opacity .25s; }
+.link:hover, .ulink:hover { opacity: .6; }
 
 .btn, .req button { display: inline-flex; align-items: center; justify-content: center; height: 3.4rem; padding: 0 1.6rem; border: 0; cursor: pointer; white-space: nowrap; background: var(--ink); color: var(--paper); font-weight: 500; font-size: var(--fs); transition: background .3s, color .3s; }
 .btn:hover, .req button:hover:not(:disabled) { background: var(--acc); color: var(--paper); }
@@ -153,7 +153,7 @@ section { scroll-margin-top: var(--nav); }
 .cap > .fig { align-self: start; padding-top: 1.5vw; }
 .eyebrow { font-size: var(--fs); font-weight: 500; color: var(--acc); margin-bottom: 1vw; transition: color .45s; }
 .cap__text .m { max-width: 31em; margin-top: 1.4vw; }
-.cap__text .link { margin-top: 1.6vw; }
+.cap__text .link, .cap__text .ulink { margin-top: 1.6vw; }
 .cap__plate { width: 100%; height: auto; overflow: visible; }
 .cap__plate .acc { fill: var(--a); transition: fill .45s; }
 .cap__plate .acc-line { fill: none; stroke: var(--a); stroke-width: 2; transition: stroke .45s; }

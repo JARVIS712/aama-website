@@ -30,6 +30,8 @@
       const v = lookup(l, el.dataset.tPh);
       if (typeof v === 'string') el.placeholder = v;
     });
+    // explainer pages have their own Tamil and Sinhala builds under ta/ and si/
+    document.querySelectorAll('[data-lhref]').forEach((a) => { a.href = a.dataset.lhref + (l === 'en' ? '' : l + '/'); });
     document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
     document.querySelectorAll('[data-form]').forEach((f) => f._render && f._render());
     try { localStorage.setItem('aama-lang', l); } catch {}

@@ -7,11 +7,13 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   /* ── formatters ── */
+  // Rupee sign: "Rs" in English; the Tamil and Sinhala pages set their own (ரூ. / රු.) in data/i18n/b27.<lang>.js
+  const RS = (window.CH_I18N && window.CH_I18N.rs) || 'Rs ';
   const trim = (n, d) => { const s = n.toFixed(d); return s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s; };
   const fmt = {
     rs(m, o = {}) {                                  // m = Rs million
       if (m == null || isNaN(m)) return '—';
-      const a = Math.abs(m), sg = m < 0 ? '−' : '', p = o.plain ? '' : 'Rs ';
+      const a = Math.abs(m), sg = m < 0 ? '−' : '', p = o.plain ? '' : RS;
       if (a >= 1e6) return `${sg}${p}${trim(a / 1e6, 2)}tn`;
       if (a >= 1000) return `${sg}${p}${trim(a / 1000, a >= 100000 ? 0 : a >= 10000 ? 1 : 1)}bn`;
       return `${sg}${p}${trim(a, 1)}M`;
@@ -104,12 +106,29 @@
     if (top + r.height > innerHeight - pad) top = y - r.height - 12;
     tip.style.left = Math.max(pad, left) + 'px'; tip.style.top = Math.max(pad, top) + 'px';
   }
-  document.addEventListener('mouseover', (e) => { const t = e.target.closest('[data-tip]'); if (t) showTip(t, e.clientX, e.clientY); });
-  document.addEventListener('mousemove', (e) => { if (!tip.hidden) { const t = e.target.closest('[data-tip]'); if (t) showTip(t, e.clientX, e.clientY); } });
-  document.addEventListener('mouseout', (e) => { if (e.target.closest('[data-tip]')) tip.hidden = true; });
-  document.addEventListener('focusin', (e) => { const t = e.target.closest('[data-tip]'); if (t) { const r = t.getBoundingClientRect(); showTip(t, r.left + r.width / 2, r.top + r.height / 2); } });
-  document.addEventListener('focusout', () => { tip.hidden = true; });
-  document.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+  /* Mouse only: touch fires emulated mouse events with no "out", which would leave a tooltip stuck after a tap.
+     The tip also hides whenever its anchor is gone or no longer under the pointer (views re-render under it). */
+  let tipAnchor = null;
+  const hideTip = () => { tip.hidden = true; tipAnchor = null; };
+  document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('[data-tip]'); if (t) { tipAnchor = t; showTip(t, e.clientX, e.clientY); } });
+  document.addEventListener('pointermove', (e) => {
+    if (tip.hidden) return;
+    const t = e.pointerType === 'mouse' && e.target.closest('[data-tip]');
+    if (!t || !t.isConnected) { hideTip(); return; }
+    tipAnchor = t; showTip(t, e.clientX, e.clientY);
+  });
+  document.addEventListener('pointerout', (e) => { if (e.pointerType === 'mouse' && e.target.closest('[data-tip]') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('[data-tip]'))) hideTip(); });
+  document.addEventListener('pointerdown', hideTip, { passive: true });
+  document.addEventListener('focusin', (e) => { const t = e.target.closest('[data-tip]'); if (t) { tipAnchor = t; const r = t.getBoundingClientRect(); showTip(t, r.left + r.width / 2, r.top + r.height / 2); } });
+  document.addEventListener('focusout', hideTip);
+  document.addEventListener('scroll', hideTip, { passive: true, capture: true });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+  document.documentElement.addEventListener('mouseleave', hideTip);
+  window.addEventListener('blur', hideTip);
+  window.addEventListener('hashchange', hideTip);
+  document.addEventListener('visibilitychange', hideTip);
+  /* Anything that rewrites the page (a view, a filter, chart/table) removes the anchor without a pointerout */
+  new MutationObserver(() => { if (tipAnchor && !tipAnchor.isConnected) hideTip(); }).observe(document.body, { childList: true, subtree: true });
 
   /* ── router ── */
   const views = {}; let cur = null, curName = null; const root = () => $('#view');
@@ -130,8 +149,12 @@
     if (view !== curName) {
       if (cur && cur.destroy) cur.destroy();
       curName = view; const r = root(); r.innerHTML = '';
-      cur = views[view].mount(r, params) || {};
-      document.title = (views[view].title || 'Budget 2027 explorer') + ' · AAMA';
+      try { cur = views[view].mount(r, params) || {}; } catch (err) {
+        console.error(err); cur = {};
+        r.innerHTML = '<div class="empty"><h1 class="display display-lg">This page didn’t load</h1><p class="lede" style="margin:12px auto">Something went wrong while drawing it. Reloading usually fixes it. If it doesn’t, the figures are all in the Budget Speech on the Treasury site.</p><p><button class="btn" onclick="location.reload()">Reload the page</button> <a class="btn ghost" href="https://www.treasury.gov.lk/api/file/ea495202-fcb1-4c78-b34e-58389cb20738" target="_blank" rel="noopener noreferrer">Open the Budget Speech</a></p></div>';
+      }
+      if (!r.querySelector('h1')) { const h = r.querySelector('.vh h2'); if (h) { const n = document.createElement('h1'); n.className = h.className; n.innerHTML = h.innerHTML; h.replaceWith(n); } }   // one h1 per view
+      document.title = view === 'overview' ? 'Sri Lanka Budget 2027 explorer · AAMA' : (views[view].title || 'Explorer') + ' · Sri Lanka Budget 2027 · AAMA';
       $$('.tabs [data-view]').forEach((a) => { const on = a.dataset.view === view; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); const t = $('.tabs'); if (on && t && !opts.noscroll) { const l = a.offsetLeft - 24; t.scrollTo({ left: l, behavior: 'smooth' }); } });
       if (!opts.keepScroll && scrollY > 0) scrollTo({ top: 0, behavior: 'instant' });
       r.focus({ preventScroll: true });
@@ -181,8 +204,8 @@
         ${evs.length ? `<h3 class="mini">Dates</h3><ul class="plain">${evs.map((e) => `<li><span class="mono">${esc(e.d)}</span> ${esc(e.t)}</li>`).join('')}</ul>` : ''}
         ${land.length ? `<h3 class="mini">Land catalysts <span class="tag an">AAMA analysis</span></h3><ul class="plain">${land.map((l) => `<li><a href="#/land?l=${l.id}">${esc(l.name)}</a></li>`).join('')}</ul>` : ''}
         ${mk.length ? `<h3 class="mini">Market read-through <span class="tag an">AAMA analysis</span></h3><ul class="plain">${mk.map(([m, d]) => `<li><a href="#/markets?s=${m.id}">${esc(m.name)}</a> — ${d.dir > 0 ? 'tailwind' : d.dir < 0 ? 'headwind' : 'neutral'}</li>`).join('')}</ul>` : ''}
-        <div class="dr-f"><button class="btn ghost" data-act="copyLink">Copy link</button><a class="btn ghost" href="#/sources">How we got this</a></div>
-        <p class="fine">Source: 81st Budget Speech 2027, ${esc(i.ref || '')}. Amounts are as stated in the speech and annexures; place tags and groups are AAMA’s mapping.</p>
+        <div class="dr-f"><button class="btn ghost" data-act="copyLink">Copy link</button><a class="btn ghost" href="#/sources">Method and sources</a></div>
+        <p class="fine">Source: ${/^Citizens/.test(i.ref || '') ? esc(i.ref) : '81st Budget Speech 2027, ' + esc(i.ref || '')}. Amounts are as stated in the speech and annexures; place tags and groups are AAMA’s mapping.</p>
       </div>`;
     if (!dr.classList.contains('open')) { lastFocus = document.activeElement; }
     dr.classList.add('open'); scrim.classList.add('open'); dr.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); dr.scrollTop = 0; $('.dr-b', dr).scrollTop = 0;

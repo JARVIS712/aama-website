@@ -170,6 +170,7 @@
           body: JSON.stringify({ email, language: lang, source: form.closest('.hero') ? 'hero' : 'contact' })
         });
         set(res.ok ? 'done' : 'fail');
+        if (res.ok && window.posthog) window.posthog.capture('contact_submitted', { source: form.closest('.hero') ? 'hero' : 'contact', language: lang });
       } catch {
         set('fail');
       }

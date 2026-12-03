@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AADS | Business systems, set up and kept running</title>
+  <meta name="description" content="Aadhi Digital Services sets up Zoho, Frappe and ERPNext, builds websites and apps, connects AI to your business systems, and keeps your IT running. For small and medium businesses in Sri Lanka." />
+  <link rel="canonical" href="https://aads.aama.lk/" />
+  <meta name="theme-color" content="#212221" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aads.aama.lk/" />
+  <meta property="og:title" content="AADS | Business systems, set up and kept running" />
+  <meta property="og:description" content="Zoho, Frappe and ERPNext, websites and apps, AI integration and managed IT for small and medium businesses." />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css" />
+  <script src="js/analytics.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="nav__in">
+      <a class="logo" href="#top" aria-label="AADS home">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 11 3h2l9 18h-6l-4-8.6L8 21z"/><rect x="10" y="17" width="4" height="4"/></svg>
+        <span>AADS</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#fit">How we work</a>
+        <a href="#handover">Handover</a>
+        <a href="#support">Support</a>
+      </nav>
+      <div class="nav__cta">
+        <a class="nav__muted" href="https://aama.lk">An AAMA company</a>
+        <a class="btn btn--accent btn--sm" href="#contact">Talk to us</a>
+      </div>
+      <button class="nav__menu" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><span></span><span></span></button>
+    </div>
+    <nav class="mnav" id="mnav" aria-label="Mobile">
+      <a href="#services">Services</a>
+      <a href="#fit">How we work</a>
+      <a href="#handover">Handover</a>
+      <a href="#support">Support</a>
+      <a href="#contact">Talk to us</a>
+    </nav>
+  </header>
+
+  <main id="main" class="frame">
+
+    <!-- Hero -->
+    <section class="hero">
+      <canvas class="art art--ring" data-art="ring" aria-hidden="true"></canvas>
+      <div class="hero__copy">
+        <h1 class="rv">Business systems,<br />set up and kept running.</h1>
+        <p class="hero__sub rv">Zoho, Frappe and ERPNext, websites and apps, and AI that works with them. For small and medium businesses.</p>
+        <div class="btns rv">
+          <a class="btn btn--accent" href="#contact">Talk to us</a>
+          <a class="btn btn--ghost" href="#services">See services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hub diagram -->
+    <section class="hub" aria-label="How your business data flows through the systems we set up">
+      <div class="hub__wrap">
+        <svg class="hub__svg" id="hub" viewBox="0 0 1200 440" role="img" aria-labelledby="hubT">
+          <title id="hubT">Invoices, orders, stock, payroll and messages from your business flow through AADS into Zoho, ERPNext, Frappe HR, your website and an AI assistant, and on to your team.</title>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Strip: platforms -->
+    <section class="strip" aria-label="Platforms we work with">
+      <p class="strip__k">We work with</p>
+      <ul class="strip__list">
+        <li>Zoho</li><li>Frappe</li><li>ERPNext</li><li>Frappe HR</li><li>WhatsApp Business</li><li>Google Workspace</li>
+      </ul>
+    </section>
+
+    <!-- Statement -->
+    <section class="say">
+      <blockquote class="say__q rv">
+        <p>“One team to call, from the first spreadsheet to the system that replaces it.”</p>
+        <footer>How AADS works</footer>
+      </blockquote>
+      <div class="say__fact rv">
+        <p class="say__big">1 team</p>
+        <p class="say__note">sets it up, trains your staff and supports it after launch</p>
+      </div>
+      <div class="say__fact rv">
+        <p class="say__big">Yours</p>
+        <p class="say__note">accounts, data and admin access stay in your name</p>
+      </div>
+    </section>
+
+    <!-- Fit -->
+    <section class="fit" id="fit">
+      <div class="head2">
+        <h2 class="rv">No two businesses run<br />the same way.</h2>
+        <p class="rv">A wholesaler, a clinic and an exporter all need invoicing, but not the same invoice. We set up the fields, approvals and reports your business actually uses, without bending it to fit the software.</p>
+      </div>
+      <div class="fit__body">
+        <figure class="code rv" aria-label="Example ERPNext configuration">
+          <figcaption class="code__bar"><span>sales_invoice.yaml</span><span class="code__tag">ERPNext</span></figcaption>
+          <ol class="code__lines" id="cfg">
+            <li><span class="k">doctype</span>: <span class="v">Sales Invoice</span></li>
+            <li><span class="k">custom_fields</span>:</li>
+            <li>  - <span class="k">fieldname</span>: <span class="v">route</span></li>
+            <li>    <span class="k">fieldtype</span>: Link</li>
+            <li>    <span class="k">options</span>: Delivery Route</li>
+            <li>  - <span class="k">fieldname</span>: <span class="v">credit_days</span></li>
+            <li>    <span class="k">fieldtype</span>: Int</li>
+            <li><span class="k">workflow</span>:</li>
+            <li>  <span class="k">name</span>: <span class="v">Discount approval</span></li>
+            <li>  <span class="k">states</span>: [Draft, Pending, Approved]</li>
+            <li>  <span class="k">rule</span>: <span class="s">discount_percentage &gt; 10</span></li>
+            <li>  <span class="k">approver</span>: Sales Manager</li>
+            <li><span class="k">notify</span>:</li>
+            <li>  <span class="k">channel</span>: <span class="v">whatsapp</span></li>
+            <li>  <span class="k">template</span>: invoice_ready</li>
+          </ol>
+        </figure>
+        <svg class="fit__wire" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 150 C50 150 50 40 100 40" /><path d="M0 154 C50 154 50 150 100 150" /><path d="M0 158 C50 158 50 260 100 260" />
+        </svg>
+        <div class="cases">
+          <p class="cases__k">Example setups</p>
+          <article class="case rv">
+            <div><h3>Hardware wholesaler</h3><p>ERPNext, three branches</p></div>
+            <dl><dt>route</dt><dd>Link(Delivery Route)</dd><dt>credit_days</dt><dd>Int</dd><dt>sales_rep</dt><dd>Link(Employee)</dd></dl>
+          </article>
+          <article class="case rv">
+            <div><h3>Private clinic</h3><p>Frappe and Zoho Books</p></div>
+            <dl><dt>patient_ref</dt><dd>Data</dd><dt>practitioner</dt><dd>Link(Doctor)</dd><dt>insurer</dt><dd>Select</dd></dl>
+          </article>
+          <article class="case rv">
+            <div><h3>Tea exporter</h3><p>Zoho Inventory</p></div>
+            <dl><dt>grade</dt><dd>Select</dd><dt>lot_no</dt><dd>Data</dd><dt>fob_usd</dt><dd>Currency</dd></dl>
+          </article>
+        </div>
+      </div>
+      <ul class="ticks">
+        <li>Your fields, workflows and approvals</li>
+        <li>Moved over from spreadsheets or your old system</li>
+        <li>No need to learn Python or Deluge</li>
+      </ul>
+    </section>
+
+    <!-- Services -->
+    <section class="svc" id="services">
+      <div class="svc__head">
+        <canvas class="art art--field" data-art="field" aria-hidden="true"></canvas>
+        <h2 class="rv">Four services, one team.</h2>
+        <p class="rv">Everything a growing business runs on, from the books to the website, built to work together.</p>
+      </div>
+      <div class="svc__grid">
+        <article class="card rv">
+          <svg class="ico" viewBox="0 0 64 48" aria-hidden="true"><rect x="6" y="8" width="20" height="14"/><rect x="38" y="26" width="20" height="14"/><path d="M26 15h6v18h6"/><rect class="f" x="29" y="30" width="6" height="6"/></svg>
+          <h3>Zoho &amp; Frappe</h3>
+          <p>Accounts, stock, sales, HR and payroll, set up for how you work.</p>
+          <code>zoho · frappe · erpnext</code>
+        </article>
+        <article class="card rv">
+          <svg class="ico" viewBox="0 0 64 48" aria-hidden="true"><rect x="6" y="6" width="36" height="26"/><path d="M6 13h36"/><rect x="44" y="18" width="14" height="24" rx="2"/><rect class="f" x="10" y="17" width="6" height="6"/></svg>
+          <h3>Websites &amp; apps</h3>
+          <p>Sites, online stores and apps that connect to your systems.</p>
+          <code>web · ios · android</code>
+        </article>
+        <article class="card rv">
+          <svg class="ico" viewBox="0 0 64 48" aria-hidden="true"><circle cx="18" cy="24" r="4"/><circle cx="46" cy="10" r="4"/><circle cx="46" cy="38" r="4"/><path d="M22 23 42 11M22 25l20 12"/><rect class="f" x="29" y="14" width="6" height="6"/></svg>
+          <h3>AI integration</h3>
+          <p>Assistants and automations that read and update your own data.</p>
+          <code>agents · automations</code>
+        </article>
+        <article class="card rv">
+          <svg class="ico" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 34a24 24 0 0 1 48 0"/><path d="M18 34a14 14 0 0 1 28 0"/><path d="M32 34 42 22"/><rect class="f" x="29" y="31" width="6" height="6"/></svg>
+          <h3>Managed IT</h3>
+          <p>Hosting, backups, email and devices, watched and kept up.</p>
+          <code>support · backups · hosting</code>
+        </article>
+      </div>
+    </section>
+
+    <!-- Handover (light) -->
+    <section class="light" id="handover">
+      <div class="light__dots" aria-hidden="true"></div>
+      <div class="hand">
+        <figure class="term rv" aria-label="Example handover folder and backup log">
+          <figcaption class="term__bar"><span>your-business</span><span>handover</span></figcaption>
+          <div class="term__body">
+            <ul class="tree">
+              <li class="d">accounts/</li>
+              <li class="i">erpnext-admin.md</li>
+              <li class="i">zoho-admin.md</li>
+              <li class="d">backups/</li>
+              <li class="i on">nightly/</li>
+              <li class="d">docs/</li>
+              <li class="i">workflows.md</li>
+              <li class="i">staff-guide.pdf</li>
+              <li class="d">website/</li>
+              <li>README.md</li>
+            </ul>
+            <div class="sh" id="sh" aria-hidden="true"></div>
+          </div>
+        </figure>
+        <div class="hand__copy">
+          <h2 class="rv">Your systems,<br />documented and yours.</h2>
+          <p class="rv">Every system we set up comes with admin access in your name, written notes on how it works and backups you can restore. You can keep us for support, or take it in house.</p>
+          <ul class="rows">
+            <li class="rv">Admin access stays with you</li>
+            <li class="rv">Nightly backups to your own storage</li>
+            <li class="rv">A written handover for every system</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support (light) -->
+    <section class="light light--b" id="support">
+      <div class="sup">
+        <div class="sup__copy">
+          <h2 class="rv">A team that answers,<br />with AI to help.</h2>
+          <p class="rv">Ask a question on WhatsApp or email and get an answer from people who set the system up, with an AI assistant that drafts fixes for them to check.</p>
+          <ul class="rows rows--d">
+            <li class="rv"><b>Implementation team</b><span>Consultants who know Zoho, Frappe and ERPNext from the inside.</span></li>
+            <li class="rv"><b>AI assistant</b><span>Answers how-to questions and drafts changes for our team to review.</span></li>
+            <li class="rv"><b>Staff training</b><span>Short sessions for your team when a system goes live.</span></li>
+          </ul>
+        </div>
+        <figure class="chat rv" aria-label="Example support conversation">
+          <figcaption class="chat__bar"><span># support</span><span>Today</span></figcaption>
+          <div class="chat__body" id="chat">
+            <div class="msg">
+              <span class="av">NP</span>
+              <div><p class="who">Nimali, Accounts <time>10:12</time></p>
+              <p>Can we stop invoices with more than 10% discount going out without approval?</p></div>
+            </div>
+            <div class="msg msg--bot">
+              <span class="av av--bot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 11 3h2l9 18h-6l-4-8.6L8 21z"/></svg></span>
+              <div><p class="who">AADS <em>assistant</em> <time>10:12</time></p>
+              <p>Yes. I've drafted an approval step for <code>Sales Invoice</code> in <code>erpnext-prod</code>:</p>
+              <pre><span class="ln">1</span>{ "rule": "discount_percentage &gt; 10", "approver": "Sales Manager" }</pre>
+              <p>A consultant will check it and switch it on today.</p></div>
+            </div>
+            <div class="msg">
+              <span class="av av--team">AC</span>
+              <div><p class="who">AADS consultant <time>10:31</time></p>
+              <p>Checked and live. Invoices above 10% now wait for your sales manager.</p></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Reliability -->
+    <section class="run">
+      <canvas class="art art--arcs" data-art="arcs" aria-hidden="true"></canvas>
+      <ul class="run__tags" aria-hidden="true">
+        <li style="--i:0">Nightly backups</li><li style="--i:1">Monitoring</li><li style="--i:2">Access control</li><li style="--i:3">Local support</li>
+      </ul>
+      <div class="run__copy">
+        <h2 class="rv">Built to keep<br />running.</h2>
+        <p class="rv">Systems are only useful when they're up. We watch what we host, back it up every night, keep access tidy when staff change, and answer when something breaks.</p>
+      </div>
+    </section>
+    <section class="start">
+      <p class="start__big rv">Start small.</p>
+      <p class="start__txt rv"><b>One system first.</b> Most businesses begin with invoicing, stock or a website, and add the rest once it works.</p>
+      <p class="start__go rv"><a class="ulink" href="#contact">Tell us where to start</a></p>
+    </section>
+
+    <!-- CTA + form -->
+    <section class="cta" id="contact">
+      <div class="cta__dots" aria-hidden="true"></div>
+      <div class="cta__in">
+        <div class="cta__copy">
+          <h2 class="rv">Let's sort out<br />your systems.</h2>
+          <p class="rv">Tell us what you use today and what's slowing you down. We'll get back to you to talk it through.</p>
+          <canvas class="art art--orbit" data-art="orbit" aria-hidden="true"></canvas>
+        </div>
+        <form class="form rv" id="form" novalidate>
+          <div class="f2">
+            <label>Your name<input name="name" autocomplete="name" required /></label>
+            <label>Business<input name="business" autocomplete="organization" /></label>
+          </div>
+          <div class="f2">
+            <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+            <label><span>Phone or WhatsApp <i>optional</i></span><input name="phone" type="tel" autocomplete="tel" /></label>
+          </div>
+          <fieldset class="pick">
+            <legend>What do you need?</legend>
+            <label><input type="checkbox" name="need" value="Zoho / Frappe / ERPNext" /><span>Zoho &amp; Frappe</span></label>
+            <label><input type="checkbox" name="need" value="Website or app" /><span>Website or app</span></label>
+            <label><input type="checkbox" name="need" value="AI integration" /><span>AI integration</span></label>
+            <label><input type="checkbox" name="need" value="Managed IT" /><span>Managed IT</span></label>
+            <label><input type="checkbox" name="need" value="Not sure yet" /><span>Not sure yet</span></label>
+          </fieldset>
+          <label>What's going on?<textarea name="message" rows="4" placeholder="We run on spreadsheets and Tally, and stock never matches…"></textarea></label>
+          <div class="form__go">
+            <button class="btn btn--dark" type="submit">Send</button>
+            <p class="status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__in">
+      <canvas class="art art--mark" data-art="mark" aria-hidden="true"></canvas>
+      <div class="foot__cols">
+        <div><p>Services</p><a href="#services">Zoho &amp; Frappe</a><a href="#services">Websites &amp; apps</a><a href="#services">AI integration</a><a href="#services">Managed IT</a></div>
+        <div><p>How we work</p><a href="#fit">Setup</a><a href="#handover">Handover</a><a href="#support">Support</a><a href="#contact">Contact</a></div>
+        <div><p>AAMA</p><a href="https://aama.lk">AAMA group</a><a href="https://politics.aama.lk">AAMA Politics</a><a href="https://paperly.academy" target="_blank" rel="noopener">Paperly</a></div>
+      </div>
+      <p class="foot__c">© 2026 Aadhi Digital Services. An AAMA company.</p>
+    </div>
+  </footer>
+</body>
+</html>

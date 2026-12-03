@@ -1,0 +1,32 @@
+---
+import { getImage } from 'astro:assets';
+import photo from '../assets/photos/how.jpg';
+const img = await getImage({ src: photo, width: 1200, format: 'webp', quality: 76 });
+---
+<section class="how" id="how">
+  <div class="wrap how-in">
+    <div class="dlines" aria-hidden="true"></div>
+    <div class="how-photo grade" role="img" aria-label="A person walking through a server room lit in blue" style={`background-image:url(${img.src})`}><div class="lines"></div></div>
+
+    <h2 class="d">From brief<br />to working<br />system.</h2>
+
+    <div class="rec" id="rec" data-step="2">
+      <header><span>Example engagement</span><span class="mu">Illustrative</span></header>
+      <dl>
+        <div><dt>Client</dt><dd>Regional retailer</dd></div>
+        <div><dt>Goal</dt><dd>Stock and sales in one place</dd></div>
+        <div><dt>Team</dt><dd>Aadhi Digital Services</dd></div>
+        <div data-at="1"><dt>Build</dt><dd>Frappe ERPNext rollout</dd></div>
+        <div data-at="1"><dt>Extra</dt><dd><i class="gl gl--service"></i>WhatsApp order alerts</dd></div>
+        <div data-at="2"><dt>Run</dt><dd>Managed IT and support</dd></div>
+        <div data-at="2"><dt>Status</dt><dd><i class="gl gl--product"></i>Live</dd></div>
+      </dl>
+    </div>
+
+    <ol class="steps" id="steps">
+      <li><i class="nd"></i><span class="num">01</span><div><h3 class="m">Listen</h3><p>We learn how the work actually runs today.</p></div></li>
+      <li><i class="nd"></i><span class="num">02</span><div><h3 class="m">Build</h3><p>The right AAMA company designs and builds it.</p></div></li>
+      <li class="is-on"><i class="nd"></i><span class="num">03</span><div><h3 class="m">Run</h3><p>We stay on after launch to keep it working.</p></div></li>
+    </ol>
+  </div>
+</section>

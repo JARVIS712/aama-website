@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import { audiences } from '../data/companies';
+import paperly from '../assets/photos/co-paperly.jpg';
+import news from '../assets/photos/co-news.jpg';
+import politics from '../assets/photos/co-politics.jpg';
+import aads from '../assets/photos/co-aads.jpg';
+import talks from '../assets/photos/co-talks.jpg';
+
+const photos: Record<string, ImageMetadata> = { paperly, news, politics, aads, talks };
+---
+<section class="people wrap" id="people">
+  <div class="head rv">
+    <h2 class="d">Made for the<br />people we serve.</h2>
+    <p class="m">Students, readers, campaigns, businesses and listeners. Every AAMA company starts with one group of people and the problem in front of them.</p>
+  </div>
+
+  <div class="inds" id="inds">
+    {audiences.map((a, i) => (
+      <article class:list={['ind', { 'is-on': i === 0 }]} tabindex="0" aria-label={`${a.title}: ${a.company}`}>
+        <div class="ph grade">
+          <Image src={photos[a.id]} alt={a.alt} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 50vw" />
+        </div>
+        <div class="cap">
+          <h3 class="m">{a.title}</h3>
+          <div class="more"><p>{a.text}</p><span class="tag"><i class={`gl gl--${a.kind}`}></i>{a.company}</span></div>
+        </div>
+      </article>
+    ))}
+    <div class="lines" aria-hidden="true"></div>
+  </div>
+</section>

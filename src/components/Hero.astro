@@ -1,0 +1,56 @@
+---
+import { getImage } from 'astro:assets';
+import { companies } from '../data/companies';
+import paperly from '../assets/photos/hero-paperly.jpg';
+import news from '../assets/photos/hero-news.jpg';
+import politics from '../assets/photos/hero-politics.jpg';
+import aads from '../assets/photos/hero-aads.jpg';
+import talks from '../assets/photos/hero-talks.jpg';
+
+const src = { paperly, news, politics, aads, talks };
+const imgs = await Promise.all(
+  companies.map((c) => getImage({ src: src[c.id], width: 2000, format: 'webp', quality: 78 }))
+);
+const urls = imgs.map((i) => i.src);
+---
+<section class="hero wrap" aria-label="Introduction">
+  <div class="hero-grid">
+    <div class="rows" aria-hidden="true"></div>
+
+    <div class="stage grade" id="stage" data-imgs={JSON.stringify(urls)} role="img" aria-label={companies[0].heroAlt}>
+      <div class="bg" style={`background-image:url(${urls[0]})`}></div>
+      <div class="cells"></div>
+      <div class="lines"></div>
+      {companies.map((c, i) => (
+        <div class:list={['set', { 'is-on': i === 0 }]} data-alt={c.heroAlt} aria-hidden="true">
+          {c.frames.map((f) => (
+            <div
+              class:list={['fr', `fr--${f.kind}`, { 'fr--r': f.right }]}
+              style={`--x:${f.x};--y:${f.y};--w:${f.w};--h:${f.h}`}
+            >
+              <span class="chip"><i class={`gl gl--${f.kind}`}></i><b>{f.title}</b><span>{f.note}</span></span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+
+    <h1 class="d"><span>Building</span><span>an informed</span><span>nation.</span></h1>
+
+    <div class="hero-copy">
+      <p class="m">Five companies across media, education, technology and politics, built for the people of Sri Lanka.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Work with us</a>
+        <a class="link" href="#group">Meet the companies</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="AAMA companies">
+    {companies.map((c, i) => (
+      <button class:list={['tab', { 'is-on': i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} type="button">
+        <i class="sq"></i><span class="full">{c.name}</span><span class="short">{c.id === 'aads' ? 'AADS' : c.name}</span>
+      </button>
+    ))}
+  </div>
+</section>

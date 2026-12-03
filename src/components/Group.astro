@@ -1,0 +1,35 @@
+---
+import { companies, kindLabel } from '../data/companies';
+---
+<section class="group wrap" id="group">
+  <h2 class="d rv">One group.<br />Five companies.</h2>
+
+  <div class="plat">
+    <div class="plat-copy rv">
+      <p class="m">Each company has its own team and its own audience. They share one engineering base and one standard for getting things right.</p>
+      <div class="legend" aria-label="Key">
+        <span><i class="gl gl--product"></i>Product</span>
+        <span><i class="gl gl--media"></i>Media</span>
+        <span><i class="gl gl--service"></i>Service</span>
+      </div>
+    </div>
+    <svg class="stack" id="stack" viewBox="0 0 990 660" role="img" aria-label="Exploded diagram of three layers: a shared engineering base, the five companies built on it, and the people they serve. Products, media and services each reach people through every layer."></svg>
+  </div>
+
+  <div class="reg">
+    {companies.map((c) => (
+      <a class="reg-row" href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
+        <div class="reg-name">
+          <h3 class="m">{c.name}</h3>
+          <p>{c.summary}</p>
+        </div>
+        <div class="reg-cell"><span class="k">For</span><span class="v">{c.audience}</span></div>
+        <div class="reg-cell"><span class="k">What it does</span><span class="v">{c.does}</span></div>
+        <div class="reg-cell">
+          <span class="k">{kindLabel[c.kind]}</span>
+          <span class="go"><i class={`gl gl--${c.kind}`}></i>{c.external ? 'politics.aama.lk' : `About ${c.short}`}<span class="arr" aria-hidden="true">→</span></span>
+        </div>
+      </a>
+    ))}
+  </div>
+</section>

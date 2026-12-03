@@ -1,0 +1,16 @@
+---
+import { platforms } from '../data/companies';
+const br = (s: string) => s.replace(' ', '<br>');
+---
+<section class="works wrap rv" aria-label="Platforms we work with">
+  <div class="works-grid">
+    <div class="works-lead">
+      <p class="m">Works with the platforms your business already runs on.</p>
+      <a class="link" href="#services">See Aadhi Digital Services</a>
+    </div>
+    <div class="wk wk--label">Business</div>
+    {platforms.business.map((p) => <div class="wk wk--b" set:html={br(p)} />)}
+    <div class="wk wk--label">AI &amp; automation</div>
+    {platforms.ai.map((p) => <div class="wk wk--a" set:html={br(p)} />)}
+  </div>
+</section>

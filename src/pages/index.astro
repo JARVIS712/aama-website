@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Works from '../components/Works.astro';
+import Group from '../components/Group.astro';
+import How from '../components/How.astro';
+import People from '../components/People.astro';
+import Stats from '../components/Stats.astro';
+import Services from '../components/Services.astro';
+import Cta from '../components/Cta.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Works />
+    <Group />
+    <How />
+    <People />
+    <Stats />
+    <Services />
+    <Cta />
+  </main>
+  <Footer />
+</Base>
+
+<script>
+  import '../scripts/main.ts';
+</script>

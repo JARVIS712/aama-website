@@ -1,7 +1,7 @@
 // Generates docs/land-market-review-pack.html (and .pdf via Playwright) from the live data files.
 // Run: node docs/make-review-pack.mjs   (needs Playwright; if installed globally: PW=$(npm root -g)/playwright node docs/make-review-pack.mjs)
 import vm from 'node:vm'; import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} from 'node:url';
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const here = path.dirname(fileURLToPath(import.meta.url)); const root = path.join(here, '..', '..', 'politics');
 const ctx = {}; ctx.window = ctx; vm.createContext(ctx);
 for (const f of ['meta','fiscal','annex','init-a','init-b','init-c','policy','personas','lens']) vm.runInContext(fs.readFileSync(path.join(root,'budget-2027/data',f+'.js'),'utf8'),ctx);
 const B = ctx.B27; const I = Object.fromEntries(B.INIT.map(i=>[i.id,i])); const T = Object.fromEntries(B.TAX.map(t=>[t.id,t]));
@@ -103,6 +103,6 @@ h+=`<h3>3.4 Market-wide forces (as published)</h3><table><tr><th>Item</th><th>Di
 <tr><td>Legal / compliance clearance</td><td></td><td></td><td></td><td></td></tr></table>
 <p class="muted">Scores live in <code>budget-2027/data/lens.js</code>; any approved change is a one-line edit and re-publish.</p>
 </body></html>`;
-const out = path.join(root,'docs','land-market-review-pack'); fs.writeFileSync(out+'.html',h);
+const out = path.join(here,'land-market-review-pack'); fs.writeFileSync(out+'.html',h);
 import {createRequire} from 'node:module'; const { chromium } = createRequire(import.meta.url)(process.env.PW || 'playwright'); const b = await chromium.launch(); const p = await b.newPage();
 await p.goto('file://'+out+'.html'); await p.pdf({path:out+'.pdf',format:'A4',printBackground:true,margin:{top:'14mm',bottom:'14mm',left:'12mm',right:'12mm'}}); await b.close(); console.log('ok');

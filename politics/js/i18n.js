@@ -1,11 +1,6 @@
-/* global React, ParticleMesh, PillarViz, BentoNewsViz, BentoTalksViz */
-const { useState, useEffect, useRef } = React;
-
-// ===== i18n =====
-// NOTE: the `engine`, `ecosystem`, `impact`, `process`, `faq`, `trust`, and
-// `deploy` blocks for ta/si are a first-pass machine translation. Flagged
-// for native-speaker review before this ships to real clients.
-const i18n = {
+// Copy for EN / TA / SI. The ta and si blocks are a first-pass machine
+// translation, flagged for native-speaker review.
+window.AAMA_I18N = {
   en: {
     nav: { engine: 'The Engine', ecosystem: 'Ecosystem', contact: 'Deploy' },
     hero: {
@@ -272,341 +267,80 @@ const i18n = {
   }
 };
 
-// ===== Reveal hook =====
-function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll('.reveal, .reveal-stagger');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {if (e.isIntersecting) e.target.classList.add('in');});
-    }, { threshold: 0.12 });
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, []);
-}
-
-// ===== Nav =====
-function Nav({ lang, setLang, t, theme, setTheme }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const links = [
-    { href: '#engine', label: t.nav.engine },
-    { href: '#ecosystem', label: t.nav.ecosystem },
-    { href: '#deploy', label: t.nav.contact }
-  ];
-  return (
-    <nav className="nav" data-screen-label="Nav">
-      <a href="#" className="wordmark">
-        <img src="assets/logo-main.png" alt="AAMA" style={{ height: 32, filter: 'var(--logo-filter, none)' }} />
-      </a>
-      <div className="nav-links">
-        {links.map((l) => <a key={l.href} className="nav-link" href={l.href}>{l.label}</a>)}
-      </div>
-      <div className="lang-toggle" role="group" aria-label="Language">
-        {[
-        { id: 'en', label: 'EN' },
-        { id: 'ta', label: 'தமிழ்' },
-        { id: 'si', label: 'සිංහල' }].
-        map((l) =>
-        <button
-          key={l.id}
-          data-lang={l.id}
-          className={'lang-btn' + (lang === l.id ? ' is-active' : '')}
-          onClick={() => setLang(l.id)}
-          aria-pressed={lang === l.id}>
-          {l.label}</button>
-        )}
-      </div>
-      <button
-        type="button"
-        className="theme-toggle-btn"
-        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-        onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}>
-        ◐
-      </button>
-      <button
-        type="button"
-        className="nav-menu-btn"
-        aria-expanded={menuOpen}
-        aria-controls="nav-menu-drawer"
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-        onClick={() => setMenuOpen((o) => !o)}>
-        <span className="nav-menu-icon" aria-hidden="true"></span>
-      </button>
-      <div
-        className={'nav-menu-drawer' + (menuOpen ? ' is-open' : '')}
-        id="nav-menu-drawer"
-        role="menu"
-        aria-hidden={!menuOpen}>
-        {links.map((l) =>
-        <a key={l.href} className="nav-menu-link" href={l.href} role="menuitem" tabIndex={menuOpen ? 0 : -1} onClick={() => setMenuOpen(false)}>{l.label}</a>
-        )}
-      </div>
-    </nav>);
-
-}
-
-// ===== Hero =====
-function Hero({ heroBg, t, lang }) {
-  return (
-    <section className="hero" data-screen-label="01 Hero" lang={lang}>
-      <ParticleMesh variant={heroBg} />
-      <div className="hero-content container">
-        <div className="hero-meta reveal mono" style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase' }}>
-          <span>{t.hero.eyebrow}</span>
-        </div>
-        <h1 className="display display-mega hero-h1 reveal">
-          {t.hero.h1a}<br />
-          {t.hero.h1b}<em>{t.hero.h1c}</em>
-        </h1>
-        <p className="hero-sub reveal">{t.hero.sub}</p>
-      </div>
-      <div className="hero-foot">
-        <div className="hero-foot-row container">
-          <div className="hero-coords">{t.hero.coords}</div>
-        </div>
-      </div>
-    </section>);
-
-}
-
-// ===== Engine =====
-function Engine({ t, lang }) {
-  const kinds = ['predictive', 'sentiment', 'cyber'];
-  const pillars = t.engine.pillars.map((p, i) => ({ ...p, n: '0' + (i + 1), kind: kinds[i] }));
-
-  return (
-    <section id="engine" className="section container" data-screen-label="02 Engine" lang={lang}>
-      <div className="section-head reveal-stagger">
-        <h2 className="display display-lg">{t.engine.h2a}<em style={{ fontStyle: 'italic' }}>{t.engine.h2b}</em></h2>
-      </div>
-      <p className="body-lg reveal" style={{ maxWidth: '64ch', marginBottom: 64 }}>
-        {t.engine.intro}
-      </p>
-      <div className="pillars reveal-stagger">
-        {pillars.map((p, i) =>
-        <article key={p.n} className={'pillar' + (i === 0 ? ' pillar-lead' : '')}>
-            <div className="pillar-number">
-              <span>{p.n}</span><span>{p.tag}</span>
-            </div>
-            <div className="pillar-viz"><PillarViz kind={p.kind} /></div>
-            <h3>{p.title}</h3>
-            <p>{p.body}</p>
-          </article>
-        )}
-      </div>
-    </section>);
-
-}
-
-// ===== Bento =====
-function Bento({ density, t, lang }) {
-  const showSoon = density !== 'minimal';
-  return (
-    <section id="ecosystem" className="section container" data-screen-label="03 Ecosystem" lang={lang}>
-      <div className="section-head reveal-stagger">
-        <h2 className="display display-lg">{t.ecosystem.h2a}<em style={{ fontStyle: 'italic' }}>{t.ecosystem.h2b}</em></h2>
-      </div>
-      <div className="bento reveal-stagger">
-        <article className="bento-tile large">
-          <div className="bento-tile-header">
-            <span className="bento-tag">{t.ecosystem.news.tag}</span>
-          </div>
-          <img src="assets/logo-news.png" alt="AAMA News" style={{ height: 56, filter: 'var(--logo-filter, none)' }} />
-          <p>{t.ecosystem.news.desc}</p>
-          <span className="bento-link bento-link-soon" aria-disabled="true">{t.ecosystem.comingSoon}</span>
-          <div className="bento-viz"><BentoNewsViz /></div>
-        </article>
-
-        <article className="bento-tile">
-          <div className="bento-tile-header">
-            <span className="bento-tag">{t.ecosystem.talks.tag}</span>
-          </div>
-          <img src="assets/logo-talks.png" alt="AAMA Talks" style={{ height: 48, filter: 'var(--logo-filter, none)' }} />
-          <p>{t.ecosystem.talks.desc}</p>
-          <span className="bento-link bento-link-soon" aria-disabled="true">{t.ecosystem.comingSoon}</span>
-          <div className="bento-viz" style={{ height: '52%' }}><BentoTalksViz /></div>
-        </article>
-
-        {showSoon &&
-        <article className="bento-tile soon">
-            <div className="bento-tile-header">
-              <span className="bento-tag" style={{ background: 'transparent', color: 'var(--muted)', border: '1px dashed var(--hairline-strong)' }}>{t.ecosystem.roadmap.tag}</span>
-            </div>
-            <h3>{t.ecosystem.roadmap.title}</h3>
-            <p style={{ fontSize: 14 }}>{t.ecosystem.roadmap.desc}</p>
-          </article>
-        }
-      </div>
-    </section>);
-
-}
-
-// ===== Impact =====
-function Impact({ t, lang }) {
-  return (
-    <section id="impact" className="section container" data-screen-label="04 Impact" lang={lang}>
-      <div className="section-head reveal-stagger">
-        <h2 className="display display-lg">{t.impact.h2a}<em style={{ fontStyle: 'italic' }}>{t.impact.h2b}</em></h2>
-      </div>
-      <div className="impact-stats reveal-stagger">
-        {t.impact.stats.map((s, i) =>
-        <article key={i} className="impact-stat">
-            <div className="impact-stat-value display display-lg">{s.value}</div>
-            <p className="impact-stat-label">{s.label}</p>
-          </article>
-        )}
-      </div>
-    </section>);
-
-}
-
-// ===== Process =====
-function Process({ t, lang }) {
-  return (
-    <section id="process" className="section container" data-screen-label="05 Process" lang={lang}>
-      <div className="section-head reveal-stagger">
-        <h2 className="display display-lg">{t.process.h2a}<em style={{ fontStyle: 'italic' }}>{t.process.h2b}</em></h2>
-      </div>
-      <ol className="process-steps reveal-stagger">
-        {t.process.steps.map((s) =>
-        <li key={s.n} className="process-step">
-            <span className="process-step-n mono">{s.n}</span>
-            <div className="process-step-body">
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </div>
-          </li>
-        )}
-      </ol>
-    </section>);
-
-}
-
-// ===== FAQ =====
-function Faq({ t, lang }) {
-  return (
-    <section id="faq" className="section container" data-screen-label="06 FAQ" lang={lang}>
-      <div className="section-head reveal-stagger">
-        <h2 className="display display-lg">{t.faq.h2a}<em style={{ fontStyle: 'italic' }}>{t.faq.h2b}</em></h2>
-      </div>
-      <div className="faq-list reveal-stagger">
-        {t.faq.items.map((item, i) =>
-        <div key={i} className="faq-item">
-            <h3>{item.q}</h3>
-            <p>{item.a}</p>
-          </div>
-        )}
-      </div>
-    </section>);
-
-}
-
-// ===== Trust =====
-function Trust({ t, lang }) {
-  return (
-    <section id="trust" className="section container section-tight" data-screen-label="07 Trust" lang={lang}>
-      <div className="trust-strip reveal">
-        <p className="trust-line">{t.trust.line}</p>
-        <div className="trust-items mono">
-          {t.trust.items.map((item, i) =>
-          <span key={i} className="trust-item">{item}</span>
-          )}
-        </div>
-      </div>
-    </section>);
-
-}
-
-// ===== Contact + Footer =====
-function ContactFooter({ t, lang }) {
-  const [val, setVal] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | sending | done | err | fail
-
-  async function submit(e) {
-    e.preventDefault();
-    if (status === 'sending') return;
-    if (!/^\S+@\S+\.\S+$/.test(val.trim())) {
-      setStatus('err');return;
-    }
-    setStatus('sending');
-    try {
-      const res = await fetch('https://formspree.io/f/mwlevwwn', {
-        method: 'POST',
-        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: val.trim() })
-      });
-      setStatus(res.ok ? 'done' : 'fail');
-    } catch {
-      setStatus('fail');
-    }
+// Labels added in the 2026 redesign. ta/si are first-pass translations,
+// flagged for native-speaker review with the rest.
+window.AAMA_I18N_X = {
+  en: {
+    navProcess: 'Process',
+    cta: 'Get in touch',
+    heroLeft: ['Predictive voter analytics', 'Trilingual sentiment', 'Secured campaign operations'],
+    plate: 'Plate I, Sigiriya',
+    heroRight: ['Inference', 'Perception', 'Integrity'],
+    fig1: 'Fig. 1, the campaign surface',
+    budget: 'Explore Budget 2027',
+    figTitles: ['Predict turnout.', 'Map sentiment.', 'Secure the campaign.'],
+    more: 'Read more',
+    ecoRows: ['Live', 'Coming soon', 'Q4 release', 'Coming soon'],
+    budgetRow: { title: 'Budget 2027', desc: 'A line-by-line explorer of the national budget, for voters, reporters and campaign teams.' },
+    fig5: 'Fig. 5, Ballot.',
+    fig5cap: 'One mark, counted once. Everything we build serves that moment.',
+    sources: ['Electoral records', 'Tamil', 'Sinhala', 'English'],
+    fig6: 'Four signals, one model, one view.',
+    thesis: 'Our thesis',
+    fig7: 'Fig. 7, Chamber.',
+    fig7cap: 'Where the work is finally decided.',
+    offices: 'Offices in Colombo and Jaffna. Part of the AAMA group.',
+    faqLabel: 'FAQ',
+    group: 'AAMA group',
+    press: 'Press inquiries',
+    legalLinks: ['aama.lk']
+  },
+  ta: {
+    navProcess: 'செயல்முறை',
+    cta: 'தொடர்பு கொள்ள',
+    heroLeft: ['முன்கணிப்பு வாக்காளர் பகுப்பாய்வு', 'மும்மொழி உணர்வு', 'பாதுகாக்கப்பட்ட பிரச்சாரம்'],
+    plate: 'தகடு I, சீகிரியா',
+    heroRight: ['அனுமானம்', 'புலனுணர்வு', 'நேர்மை'],
+    fig1: 'படம் 1, பிரச்சாரப் பரப்பு',
+    budget: 'வரவு செலவுத் திட்டம் 2027 ஐ ஆராயுங்கள்',
+    figTitles: ['வாக்களிப்பைக் கணியுங்கள்.', 'உணர்வை வரைபடமாக்குங்கள்.', 'பிரச்சாரத்தைப் பாதுகாருங்கள்.'],
+    more: 'மேலும் அறிய',
+    ecoRows: ['நேரலை', 'விரைவில்', 'Q4 வெளியீடு', 'விரைவில்'],
+    budgetRow: { title: 'வரவு செலவுத் திட்டம் 2027', desc: 'வாக்காளர்கள், செய்தியாளர்கள் மற்றும் பிரச்சாரக் குழுக்களுக்கான தேசிய வரவு செலவுத் திட்ட ஆய்வுக் கருவி.' },
+    fig5: 'படம் 5, வாக்குச்சீட்டு.',
+    fig5cap: 'ஒரு குறி, ஒருமுறை எண்ணப்படுகிறது. நாம் உருவாக்கும் அனைத்தும் அந்த தருணத்திற்காக.',
+    sources: ['தேர்தல் பதிவுகள்', 'தமிழ்', 'சிங்களம்', 'ஆங்கிலம்'],
+    fig6: 'நான்கு சமிக்ஞைகள், ஒரு மாதிரி, ஒரு பார்வை.',
+    thesis: 'எங்கள் கொள்கை',
+    fig7: 'படம் 7, சபை.',
+    fig7cap: 'இறுதி முடிவு எடுக்கப்படும் இடம்.',
+    offices: 'கொழும்பு மற்றும் யாழ்ப்பாணத்தில் அலுவலகங்கள். AAMA குழுமத்தின் ஒரு பகுதி.',
+    faqLabel: 'கேள்விகள்',
+    group: 'AAMA குழுமம்',
+    press: 'ஊடக விசாரணைகள்'
+  },
+  si: {
+    navProcess: 'ක්‍රියාවලිය',
+    cta: 'සම්බන්ධ වන්න',
+    heroLeft: ['පුරෝකථන ඡන්දදායක විශ්ලේෂණ', 'භාෂා තුනේ හැඟීම්', 'ආරක්ෂිත ව්‍යාපාර මෙහෙයුම්'],
+    plate: 'තහඩුව I, සීගිරිය',
+    heroRight: ['අනුමානය', 'සංජානනය', 'අඛණ්ඩතාව'],
+    fig1: 'රූපය 1, ව්‍යාපාර පෘෂ්ඨය',
+    budget: 'අයවැය 2027 ගවේෂණය කරන්න',
+    figTitles: ['ඡන්ද ප්‍රතිශතය පුරෝකථනය කරන්න.', 'හැඟීම් සිතියම්ගත කරන්න.', 'ව්‍යාපාරය ආරක්ෂා කරන්න.'],
+    more: 'තව කියවන්න',
+    ecoRows: ['සජීවී', 'ළඟදීම', 'Q4 නිකුතුව', 'ළඟදීම'],
+    budgetRow: { title: 'අයවැය 2027', desc: 'ඡන්දදායකයින්, වාර්තාකරුවන් සහ ව්‍යාපාර කණ්ඩායම් සඳහා ජාතික අයවැය පේළියෙන් පේළිය ගවේෂණය.' },
+    fig5: 'රූපය 5, ඡන්ද පත්‍රිකාව.',
+    fig5cap: 'එක් ලකුණක්, එක් වරක් ගණන් කෙරේ. අප ගොඩනගන සියල්ල ඒ මොහොත සඳහාය.',
+    sources: ['මැතිවරණ වාර්තා', 'දෙමළ', 'සිංහල', 'ඉංග්‍රීසි'],
+    fig6: 'සංඥා හතරක්, එක් ආකෘතියක්, එක් දර්ශනයක්.',
+    thesis: 'අපගේ මතය',
+    fig7: 'රූපය 7, මන්ත්‍රණ සභාව.',
+    fig7cap: 'අවසාන තීරණය ගන්නා ස්ථානය.',
+    offices: 'කොළඹ සහ යාපනයේ කාර්යාල. AAMA සමූහයේ කොටසකි.',
+    faqLabel: 'ප්‍රශ්න',
+    group: 'AAMA සමූහය',
+    press: 'මාධ්‍ය විමසීම්'
   }
-
-  return (
-    <section id="deploy" className="deploy-section" data-screen-label="08 Deploy">
-      <div className="container">
-        <div className="deploy-panel reveal" lang={lang}>
-          <h2 className="display display-lg" style={{ color: 'var(--on-dark)' }}>
-            {t.deploy.h2a}<em style={{ fontStyle: 'italic' }}>{t.deploy.h2b}</em>
-          </h2>
-          <p className="deploy-sub">{t.deploy.sub}</p>
-
-          <form className="deploy-form" onSubmit={submit}>
-            <input
-              type="email"
-              value={val}
-              onChange={(e) => {setVal(e.target.value);if (status === 'err' || status === 'fail') setStatus('idle');}}
-              placeholder={t.deploy.placeholder}
-              disabled={status === 'sending' || status === 'done'}
-              aria-label="Email" />
-
-            <button type="submit" disabled={status === 'sending' || status === 'done'}>
-              {status === 'sending' ? t.deploy.sendingLabel : status === 'done' ? t.deploy.sentLabel : t.deploy.cta}
-            </button>
-          </form>
-          <div className={'deploy-status' + (status === 'done' ? ' success' : '')} role="status">
-            {status === 'sending' && t.deploy.statusSending}
-            {status === 'done' && t.deploy.statusDone}
-            {status === 'err' && t.deploy.statusErr}
-            {status === 'fail' && t.deploy.statusFail}
-          </div>
-        </div>
-
-        <div className="footer-grid" lang={lang}>
-          <div className="footer-col">
-            <img src="assets/logo-main-white.png" alt="AAMA" style={{ height: 48, marginBottom: 18 }} />
-            <p className="footer-brand-sub">{t.footer.sub}</p>
-          </div>
-          <div className="footer-col">
-            <h4>{t.footer.cols[0].title}</h4>
-            <ul>
-              <li>AAMA News <span className="footer-soon">({t.ecosystem.comingSoon})</span></li>
-              <li>AAMA Talks <span className="footer-soon">({t.ecosystem.comingSoon})</span></li>
-              <li><a href="Roadmap.html">Roadmap</a></li>
-            </ul>
-          </div>
-          <div className="footer-col">
-            <h4>{t.footer.cols[1].title}</h4>
-            <ul>
-              <li><a href="Predictive Analytics.html">Predictive Analytics</a></li>
-              <li><a href="Sentiment Mapping.html">Sentiment Mapping</a></li>
-              <li><a href="Cyber Infrastructure.html">Cyber Infrastructure</a></li>
-            </ul>
-          </div>
-          <div className="footer-col">
-            <h4>{t.footer.cols[2].title}</h4>
-            <ul>
-              <li>Colombo</li>
-              <li>Jaffna</li>
-              <li><a href="https://wa.me/94721271999" target="_blank" rel="noopener">Press Inquiries ↗</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="footer-bottom">
-          <span>© 2026 · {t.footer.legal}</span>
-        </div>
-      </div>
-    </section>);
-
-}
-
-Object.assign(window, { useReveal, Nav, Hero, Engine, Bento, Impact, Process, Faq, Trust, ContactFooter, i18n });
+};

@@ -38,7 +38,7 @@
             <p class="fine">Province totals mix directly located and shared projects, so they are indicative. The Rs 2,000M per district programme is nationwide and not included here.</p>`;
         } else if (tab === 'ministry') {
           const rows = Object.values(sectorStats).filter((s) => s.item > 0).sort((a, b) => b.item - a.item);
-          body.innerHTML = `<p class="lede sm">Itemised allocations grouped by the responsible ministry or agency. The speech names the implementing body for most lines; we map each sector to its lead ministry. Official ministry-wise totals are in Budget Estimates Vol. I–III.</p>
+          body.innerHTML = `<p class="lede sm">Itemised allocations grouped by the responsible ministry or agency. The speech names the implementing body for most lines; we map each sector to its lead ministry. For official sector totals see <a href="#/sectors">Sectors</a>; ministry-by-ministry totals are in Budget Estimates Vol. I–III.</p>
             ${C.hbars(rows.map((s) => ({ label: B.SECTORS[s.key].org, sub: B.SECTORS[s.key].label + ' · ' + s.n + ' lines', v: s.item, fill: slot(s.theme), act: 'goSector', arg: s.key, tip: `${B.SECTORS[s.key].org}|${fmt.rs(s.item)} itemised` })))}`;
         } else {
           const nE = g.prov.N.v + g.prov.E.v, tot = Object.values(g.prov).reduce((s, x) => s + x.v, 0);
@@ -106,7 +106,7 @@
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const dlabel = (d) => { let m; if ((m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}`; if ((m = d.match(/^(\d{4})-(\d{2})$/))) return `${MONTHS[+m[2] - 1]} ${m[1]}`; if ((m = d.match(/^(\d{4})-(Q\d|H\d)$/))) return `${m[2]} ${m[1]}`; return d; };
   const dkey = (d) => { let m; if ((m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return +m[1] * 100 + +m[2] + +m[3] / 100; if ((m = d.match(/^(\d{4})-(\d{2})$/))) return +m[1] * 100 + +m[2]; if ((m = d.match(/^(\d{4})-Q(\d)$/))) return +m[1] * 100 + +m[2] * 3 + .5; if ((m = d.match(/^(\d{4})-H(\d)$/))) return +m[1] * 100 + +m[2] * 6 + .5; return +d.slice(0, 4) * 100 + 12.9; };
-  const EVT = { eff: ['Takes effect', 'var(--c3)'], law: ['Law', 'var(--c7)'], build: ['Construction', 'var(--c1)'], tender: ['Tender / RFP', 'var(--c2)'], target: ['Target', 'var(--c5)'] };
+  const EVT = { watch: ['Watch', 'var(--c8)'], eff: ['Takes effect', 'var(--c3)'], law: ['Law', 'var(--c7)'], build: ['Construction', 'var(--c1)'], tender: ['Tender / RFP', 'var(--c2)'], target: ['Target', 'var(--c5)'] };
   BX.views.future = {
     title: 'What comes next',
     mount(root, p) {
@@ -153,14 +153,15 @@
       let gid = p.g || 'tax';
       const personaFor = (g) => B.PERSONAS.find((x) => x.id === g) || B.PERSONAS.find((x) => x.g.includes(g)) || { id: g, label: B.GROUPS[g] || g, g: [g], blurb: '' };
       const calcs = () => `<div class="calcs">
-        <div class="card calc" id="c-tax"><h3 class="mini">Income-tax calculator</h3><label class="f"><span>Monthly salary + allowances (Rs)</span><input type="number" id="inc" min="0" step="5000" value="${p.inc || 250000}" inputmode="numeric"></label><input type="range" id="incr" min="0" max="800000" step="5000" value="${p.inc || 250000}" aria-label="Monthly income slider"><div id="taxout"></div></div>
+        <div class="card calc" id="c-tax"><h3 class="mini">Income-tax calculator</h3><label class="f"><span>Monthly pay, including allowances (Rs)</span><input type="number" id="inc" min="0" step="5000" value="${p.inc || 250000}" inputmode="numeric"></label><input type="range" id="incr" min="0" max="800000" step="5000" value="${p.inc || 250000}" aria-label="Monthly income slider"><div id="taxout"></div></div>
         <div class="card calc"><h3 class="mini">Paddy fertiliser subsidy</h3><label class="f"><span>Hectares cultivated</span><input type="number" id="ha" min="0" step="0.5" value="2" inputmode="decimal"></label><div class="res"><span>Rs 30,000 per ha</span><b id="haout"></b></div><p class="fine">Now extended to other crops grown in paddy fields from the 2026/27 Maha season (§17).</p></div>
         <div class="card calc"><h3 class="mini">Tea or rubber fertiliser subsidy</h3><label class="f"><span>Bags of fertiliser a year</span><input type="number" id="bags" min="0" step="1" value="20" inputmode="numeric"></label><div class="res"><span>Rs 4,000 per bag</span><b id="bagout"></b></div><p class="fine">Small-scale holders only (§18).</p></div>
-        <div class="card calc"><h3 class="mini">Migrant-worker housing loan</h3><label class="f"><span>Loan size (Rs, max 5,000,000)</span><input type="number" id="ml" min="0" max="5000000" step="100000" value="4000000" inputmode="numeric"></label><div class="res"><span>Interest support a year</span><b id="mlout"></b></div><p class="fine">10% subsidy on the first Rs 3M, 5% on the next Rs 2M (§20). Treasury pays 6%/3%, SLBFE 4%/2%.</p></div></div>`;
+        <div class="card calc"><h3 class="mini">Migrant-worker housing loan</h3><label class="f"><span>Loan amount (Rs, up to 5,000,000)</span><input type="number" id="ml" min="0" max="5000000" step="100000" value="4000000" inputmode="numeric"></label><div class="res"><span>Interest support a year</span><b id="mlout"></b></div><p class="fine">10% subsidy on the first Rs 3M, 5% on the next Rs 2M (§20). Treasury pays 6%/3%, SLBFE 4%/2%.</p></div></div>`;
       const calc = () => {
         const v = Math.max(0, +$('#inc').value || 0); const a = tax.calc(tax.old, v), b = tax.calc(tax.next, v), sv = a - b;
-        $('#taxout').innerHTML = `<div class="taxcmp"><div><span class="muted">Today</span><b>${fmtN(a)}</b></div><div><span class="muted">From Apr 2027</span><b>${fmtN(b)}</b></div><div class="gain"><span class="muted">You keep</span><b>${sv > 0 ? '+' + fmtN(sv) : fmtN(0)}</b><span class="muted">a month</span></div></div>
-          <div class="pairbar"><i style="width:${v ? Math.min(100, a / v * 100 * 3) : 0}%;background:var(--muted-soft)"></i><i style="width:${v ? Math.min(100, b / v * 100 * 3) : 0}%;background:var(--c1)"></i></div><p class="fine">Effective rate: ${(v ? a / v * 100 : 0).toFixed(1)}% today → ${(v ? b / v * 100 : 0).toFixed(1)}%. Assumes only employment income taxed on the slab schedule; excludes SSCL, EPF/ETF and other reliefs.</p>`;
+        const none = a === 0 && b === 0;
+        $('#taxout').innerHTML = `<div class="taxcmp"><div><span class="muted">Tax a month now</span><b>${fmtN(a)}</b></div><div><span class="muted">From April 2027</span><b>${fmtN(b)}</b></div><div class="gain">${none ? '<span class="muted">No income tax</span><b>Rs 0</b><span class="muted">either way</span>' : '<span class="muted">You keep</span><b>+' + fmtN(sv) + '</b><span class="muted">more a month</span>'}</div></div>
+          <div class="pairbar"><i style="width:${v ? Math.min(100, a / v * 100 * 3) : 0}%;background:var(--muted-soft)"></i><i style="width:${v ? Math.min(100, b / v * 100 * 3) : 0}%;background:var(--c1)"></i></div><p class="fine">Effective rate: ${(v ? a / v * 100 : 0).toFixed(1)}% now → ${(v ? b / v * 100 : 0).toFixed(1)}% from April. This counts salary and allowances on the tax slabs only; SSCL, EPF/ETF and other reliefs are not included.</p>`;
         $('#haout').textContent = fmtN((+$('#ha').value || 0) * 30000); $('#bagout').textContent = fmtN((+$('#bags').value || 0) * 4000);
         const L = Math.min(5e6, Math.max(0, +$('#ml').value || 0)); $('#mlout').textContent = fmtN(0.10 * Math.min(L, 3e6) + 0.05 * Math.max(0, Math.min(L, 5e6) - 3e6));
       };
@@ -172,14 +173,14 @@
         $('#pbody').innerHTML = `<h3 class="display display-md">${esc(per.label)}</h3>${per.blurb ? `<p class="lede sm">${esc(per.blurb)}</p>` : ''}
           ${chg.length ? `<section class="sec tight"><h4 class="mini">What changes for you</h4>${C.table(['What', 'Before', 'After', 'From'], chg.map((r) => [esc(r[1]) + ` <span class="muted mono">${esc(r[5])}</span>`, esc(r[2]), `<b>${esc(r[3])}</b>`, esc(r[4])]), { cls: 'chg' })}</section>` : ''}
           ${taxes.length ? `<section class="sec tight"><h4 class="mini">Tax measures</h4><ul class="plain">${taxes.map((t) => `<li><b>${esc(t.t)}</b><div class="muted small">${esc(t.eff)} · ${esc(t.ref)}${t.d ? ' · ' + esc(t.d) : ''}</div></li>`).join('')}</ul></section>` : ''}
-          ${inits.length ? `<section class="sec tight"><h4 class="mini">Funded initiatives that reach you <span class="muted">(${inits.length})</span></h4>${C.hbars(inits.slice(0, 10).map((i) => ({ label: i.t, v: i.a || i.lv || i.tc, fill: slot(i.theme), act: 'open', arg: i.id, sub: i.a ? '' : i.lv ? 'Loans unlocked' : 'Total project cost' })), { compact: true })}<a class="btn ghost" href="#/initiatives?g=${gs[0]}">See all in the explorer</a></section>` : ''}`;
+          ${inits.length ? `<section class="sec tight"><h4 class="mini">Initiatives that reach you <span class="muted">(${inits.length})</span></h4>${C.hbars(inits.slice(0, 10).map((i) => ({ label: i.t, v: i.a || i.lv || i.tc, fill: slot(i.theme), act: 'open', arg: i.id, sub: i.a ? '' : i.lv ? 'Loans unlocked' : 'Total project cost' })), { compact: true })}<a class="btn ghost" href="#/initiatives?g=${gs[0]}">See all of them in the explorer</a></section>` : ''}`;
         $$('.pgrid .pc', root).forEach((b) => b.classList.toggle('on', b.dataset.arg === per.id));
       };
       actions.persona = (k) => { gid = k; Router.param('g', k); draw(); $('#pbody').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
       root.innerHTML = `${head('How it affects me', 'Find your group', 'Before-and-after numbers from the speech for each group, plus calculators you can try. These are the Budget’s announced changes, not a personal tax or benefits assessment.')}
         <div class="pgrid">${B.PERSONAS.map((x) => `<button class="pc" data-act="persona" data-arg="${x.id}"><b>${esc(x.label)}</b><span>${esc(x.blurb)}</span></button>`).join('')}</div>
         <div id="pbody" class="card pbody"></div>
-        <section class="sec tight"><h3 class="display display-md">Calculators</h3>${calcs()}</section>`;
+        <section class="sec tight"><h3 class="display display-md">Try your own numbers</h3>${calcs()}</section>`;
       $('#inc').addEventListener('input', () => { $('#incr').value = $('#inc').value; calc(); }); $('#incr').addEventListener('input', () => { $('#inc').value = $('#incr').value; calc(); });
       ['ha', 'bags', 'ml'].forEach((id) => $('#' + id).addEventListener('input', calc));
       draw(); calc();

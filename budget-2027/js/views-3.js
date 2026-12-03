@@ -69,7 +69,7 @@
       actions.hz = (v) => { h = +v; Router.param('h', v); draw(); };
       actions.evf = (v) => { ev = v; Router.param('ev', v === 'all' ? '' : v); draw(); };
       root.innerHTML = `${head('Which sectors could benefit', 'Market lens', 'Which listed sectors the Budget’s measures lean towards or against, why, and when. An exposure map, not a list of stocks that will rise.')}
-        <div class="callout warn"><span class="tag an">AAMA analysis · Draft</span> <b>Not investment advice.</b> Nobody can say which shares will go up in the next two years. This page shows <i>policy exposure</i>: which measures help or hurt which kinds of business, with the evidence behind each. Share prices also depend on valuation, earnings, interest rates, and events no Budget covers. AAMA is not a licensed investment adviser. <b>Pending analyst and compliance review before publication.</b></div>
+        <div class="callout warn"><span class="tag an">AAMA analysis</span> <b>Not investment advice.</b> Nobody can say which shares will go up in the next two years. This page shows <i>policy exposure</i>: which measures help or hurt which kinds of business, with the evidence behind each. Share prices also depend on valuation, earnings, interest rates, and events no Budget covers. AAMA is not a licensed investment adviser.</div>
         <div class="controls"><div class="seg" role="group" aria-label="Horizon"><button data-hz="1" data-act="hz" data-arg="1">Next 12 months</button><button data-hz="2" data-act="hz" data-arg="2">Next 24 months</button><button data-hz="3" data-act="hz" data-arg="3">Beyond</button></div>
           <div class="seg" role="group" aria-label="Evidence"><button data-evf="A" data-act="evf" data-arg="A">Funded &amp; dated only</button><button data-evf="AB" data-act="evf" data-arg="AB">Funded or tendered</button><button data-evf="all" data-act="evf" data-arg="all">Include intent-only</button></div></div>
         <div class="mkt"><div class="card"><h3 class="mini">Policy exposure by sector <span class="muted">(tailwind → right)</span></h3><div id="mchart"></div>
@@ -82,38 +82,38 @@
 
   /* ───────────────────── SOURCES & METHOD ───────────────────── */
   const ASK = [
-    ['Spending by department / ministry', 'Partial', 'Sector → lead ministry only. Official ministry-wise totals need Budget Estimates Vol. I–III.'],
+    ['Spending by department / ministry', 'Partial', 'Official totals for 12 sectors, with sub-sectors and key activities, from the Citizens’ Budget. Ministry-by-ministry totals need Budget Estimates Vol. I–III.'],
     ['Spending by province', 'Partial', 'Provinces named in the speech; nationwide lines can’t be split.'],
     ['Spending by district', 'Partial', 'Named projects only plus the flat Rs 2,000M per district.'],
     ['Spending by ethnicity', 'Not available', 'Not in the speech or annexures, and no official source known to us. We show what the speech names, plus geography.'],
     ['Where the money goes', 'Complete', 'Annexure III, IV.'],
     ['Where it comes from', 'Complete', 'Annexure III, IV, I; donors per initiative.'],
-    ['Amount per initiative', 'Strong', counted.length + ' funded lines; some items have no rupee figure.'],
+    ['Amount per initiative', 'Strong', counted.length + ' initiatives; some have no rupee figure in the speech.'],
     ['New initiatives', 'Complete', 'Annexure II & VII, all 157 rows.'],
     ['Where they come from', 'Strong', 'Funding source tagged per line.'],
     ['Future of initiatives', 'Strong', 'Dates & targets stated in the speech; no delivery forecast.'],
     ['Effect on others', 'Strong', 'Before/after tables and calculators; not individual advice.'],
     ['Land price effect', 'Analysis', 'Ranked catalysts; no price data yet.'],
-    ['Share-price effect', 'Analysis', 'Exposure scores; not forecasts. Needs compliance review.']
+    ['Share-price effect', 'Analysis', 'Exposure scores; not forecasts.']
   ];
   BX.views.sources = {
     title: 'Sources & method',
     mount(root) {
       const docs = ['Budget Speech 2027', 'Budget Estimates 2027 (Volumes I, II & III)', 'Fiscal Management Report 2027', 'Macro Fiscal Framework 2027', 'Medium Term Debt Management Strategy 2027–2031', 'Mid-Year Fiscal Position Report 2026', 'Annual Report 2025', 'Tax Expenditure Statement 2026', 'Citizens’ Budget 2027', 'Cadre Information of Public Sector 2026'];
-      const used = [true, false, false, false, false, false, false, false, false, false];
+      const used = [true, false, false, false, false, false, false, false, true, false];
       const rows = Object.values(sectorStats).filter((s) => s.size > 0).sort((a, b) => b.size - a.size);
       root.innerHTML = `${head('Sources & method', 'How this was built, and what is missing')}
-        <div class="two"><div class="card"><h3 class="mini">The ten Budget documents</h3><ul class="docs">${docs.map((d, i) => `<li class="${used[i] ? 'on' : ''}"><i></i>${i === 0 ? '<a href="https://www.treasury.gov.lk/api/file/ea495202-fcb1-4c78-b34e-58389cb20738" target="_blank" rel="noopener noreferrer">' + esc(d) + ' (Treasury, opens in a new tab)</a>' : esc(d)}<span>${used[i] ? 'Used (speech + Annexures I–VII)' : 'Not yet loaded'}</span></li>`).join('')}</ul>
-          <p class="fine">The Estimates (Volumes I–III) are the source for ministry-, programme- and district-level numbers and are the next data load.</p></div>
+        <div class="two"><div class="card"><h3 class="mini">The ten Budget documents</h3><ul class="docs">${docs.map((d, i) => `<li class="${used[i] ? 'on' : ''}"><i></i>${i === 0 ? '<a href="https://www.treasury.gov.lk/api/file/ea495202-fcb1-4c78-b34e-58389cb20738" target="_blank" rel="noopener noreferrer">' + esc(d) + ' (Treasury, opens in a new tab)</a>' : esc(d)}<span>${used[i] ? (i === 8 ? 'Used (sector totals, key activities, cadre)' : 'Used (speech + Annexures I–VII)') : 'Not yet loaded'}</span></li>`).join('')}</ul>
+          <p class="fine">The Citizens’ Budget gives official sector totals but not ministry-by-ministry figures. Those are in the Estimates (Volumes I–III), the next data load. The Citizens’ Budget was prepared before the speech and omits its new proposals; the Sectors page adds them back.</p></div>
           <div class="card"><h3 class="mini">Your questions → what we can answer today</h3><ul class="ask">${ASK.filter(([q]) => BX.LENSES || !/Land price|Share-price/.test(q)).map(([q, s, n]) => `<li><span class="ak ${s.toLowerCase().replace(/ /g, '')}">${s}</span><div><b>${esc(q)}</b><p>${esc(n)}</p></div></li>`).join('')}</ul></div></div>
-        <section class="sec tight"><h3 class="display display-md">Rules we follow</h3><div class="cards3">
-          <article class="card insight"><h3>Every number has a source</h3><p>Amounts come from the speech or its annexures. Rupees are never invented; USD items converted at Rs 300.6 (implied by the speech’s own Ditwah figures) are marked.</p></article>
-          <article class="card insight"><h3>Fact and analysis are labelled</h3><p>${tag('fact')} marks what the speech states. ${tag('analysis')} marks AAMA’s own reading, such as comparisons and what could slip.</p></article>
-          <article class="card insight"><h3>No double counting</h3><p>Umbrella totals (e.g. Rs 131bn health capex) are shown but not added to the projects inside them. Lines already included in another line are flagged.</p></article></div></section>
+        <section class="sec tight"><h3 class="display display-md">How we handle the numbers</h3><div class="cards3">
+          <article class="card insight"><h3>Where the numbers come from</h3><p>Every amount comes from the speech, its annexures or the Citizens’ Budget. We never fill a gap with a guess. Where we converted dollars, we used Rs 300.6 to the dollar, the rate implied by the speech’s own Ditwah figures, and marked the line.</p></article>
+          <article class="card insight"><h3>What is stated and what is our reading</h3><p>${tag('fact')} marks something the documents say. ${tag('analysis')} marks our own reading, such as a comparison or a risk of delay.</p></article>
+          <article class="card insight"><h3>Totals are added once</h3><p>When the speech gives an umbrella total, such as Rs 131bn for health capital spending, we show it but don’t add it to the projects inside it. A line already counted inside another line is flagged.</p></article></div></section>
         <section class="sec tight"><h3 class="display display-md">Sector totals: the speech’s stated total vs. the lines we itemised</h3>
           ${C.table(['Sector', 'Itemised lines (Rs M)', 'Stated umbrella (Rs M)', 'Used in treemap'], rows.map((s) => [esc(B.SECTORS[s.key].label), fmt.n(Math.round(s.item)), s.env ? fmt.n(s.env) : '—', '<b>' + fmt.n(Math.round(s.size)) + '</b>']))}
           <p class="fine">Treemap size is the larger of the two columns. The itemised lines cover ${(sum(counted, (i) => i.a) / (B.A3.expenditure[3] * 1000) * 100).toFixed(0)}% of the Rs ${fmt.n(B.A3.expenditure[3])}bn total; the rest is mainly interest (33%), salaries, running costs and transfers the speech doesn’t itemise.</p></section>
-        <section class="sec tight"><h3 class="display display-md">Known limits</h3><ul class="plain"><li>Place tags are AAMA’s mapping of place names in the speech to districts (e.g. Kahathuduwa → Colombo, Ingiriya → Kalutara). They should be verified against gazette maps.</li><li>Some allocations overlap in the speech (e.g. Rs 5,190M for 13 new water projects and individually named water projects). We keep both and flag it; totals are indicative.</li><li>The Rs 2,000M per district programme is nationwide in the data and mapped only on request.</li><li>Sinhala and Tamil versions should use the Treasury’s official translations for initiative names.</li>${BX.LENSES ? '<li>Land and market views are editorial analysis, pending expert and compliance review.</li>' : ''}</ul></section>
+        <section class="sec tight"><h3 class="display display-md">Known limits</h3><ul class="plain"><li>Place tags are AAMA’s mapping of place names in the speech to districts (e.g. Kahathuduwa → Colombo, Ingiriya → Kalutara). They should be verified against gazette maps.</li><li>Some allocations overlap in the speech (e.g. Rs 5,190M for 13 new water projects and individually named water projects). We keep both and flag it; totals are indicative.</li><li>The Rs 2,000M per district programme is nationwide in the data and mapped only on request.</li><li>Sinhala and Tamil versions should use the Treasury’s official translations for initiative names.</li>${BX.LENSES ? '<li>Land and market views are editorial analysis, reviewed before publication. They are not predictions.</li>' : ''}</ul></section>
         <section class="sec tight"><h3 class="display display-md">Data</h3><p>Every line is in <span class="mono">budget-2027/data/</span> as plain JavaScript objects, with a validator (<span class="mono">node budget-2027/tools/validate.mjs</span>) that re-checks the Annexure arithmetic and every cross-reference. The initiatives table can be downloaded from <a href="#/initiatives">the explorer</a>.</p></section>`;
     }
   };

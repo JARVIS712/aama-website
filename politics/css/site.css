@@ -87,7 +87,7 @@ button, input { font: inherit; color: inherit; }
 .side li.fig { border: 0; color: var(--ink2); }
 .side i { font-family: var(--serif); font-style: italic; width: 14px; }
 .hero-art { position: absolute; inset: 0; z-index: 1; color: var(--ink); pointer-events: none; }
-.plate-box { position: absolute; top: 200px; left: max(-40px, calc(50% - 780px)); width: min(52vw, 760px); }
+.plate-box { position: absolute; top: 170px; left: max(-20px, calc(50% - 760px)); width: min(46vw, 680px); }
 .plate { width: 100%; height: auto; }
 .survey { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .survey-line .pt { stroke: currentColor; fill: none; }
@@ -186,8 +186,9 @@ figcaption i { margin-right: 6px; color: var(--ink); }
 .found-side ul { border-top: 1px solid var(--ink); margin-bottom: 22px; }
 .found-side li { padding: 9px 0; border-bottom: 1px solid var(--line); }
 .found-side p { color: var(--ink2); }
+.found-side .demo { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.35; color: var(--ink); margin-bottom: 12px; }
 .thesis-grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: minmax(130px, 12vw) minmax(260px, 24vw); max-height: 600px; }
-.thesis-img { grid-column: 1 / 4; grid-row: 1 / 3; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.thesis-img { grid-column: 1 / 4; grid-row: 1 / 3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .thesis-grid > div { position: relative; padding: 24px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
 .thesis-grid b { font-family: var(--serif); font-weight: 300; font-size: calc(clamp(3.6rem, 6.4vw, 6rem)); line-height: .9; letter-spacing: -.04em; }
 .thesis-grid span { font-size: 15px; line-height: 1.5; max-width: 260px; }
@@ -235,7 +236,7 @@ figcaption i { margin-right: 6px; color: var(--ink); }
 /* ---------- motion ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
 .js .reveal.in { opacity: 1; transform: none; }
-.survey-line > path:first-child { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 2.2s .4s cubic-bezier(.4, 0, .2, 1) forwards; }
+.survey-line > path:first-child { stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.2s .4s cubic-bezier(.4, 0, .2, 1) forwards; }
 .survey-line .pt { opacity: 0; animation: fade .6s forwards; }
 .survey-line .pt:nth-of-type(1) { animation-delay: 1s; }
 .survey-line .pt:nth-of-type(2) { animation-delay: 1.6s; }

@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="foot-col">
         <h4>Companies</h4>
-        {companies.map((c) => <a href={c.href} data-ph="company_clicked" data-ph-company={c.id} data-ph-location="footer">{c.name}</a>)}
+        {companies.map((c) => <a href={c.href} data-ph="company_clicked" data-ph-company={c.id} data-ph-location="footer" {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>{c.name}</a>)}
       </div>
       <div class="foot-col">
         <h4>Digital Services</h4>
@@ -27,6 +27,7 @@ const year = new Date().getFullYear();
         <a href="#how">How we work</a>
         <a href="#contact">Contact</a>
         <a href={site.politicsUrl}>politics.aama.lk</a>
+        <a href={site.paperlyUrl} target="_blank" rel="noopener">paperly.academy</a>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>

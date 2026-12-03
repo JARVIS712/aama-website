@@ -12,6 +12,7 @@ export const site = {
   // TODO: confirm office address lines.
   office: ['Colombo', 'Sri Lanka'],
   politicsUrl: 'https://politics.aama.lk',
+  paperlyUrl: 'https://paperly.academy',
 };
 
 export const nav = [

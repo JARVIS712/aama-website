@@ -31,6 +31,7 @@ export interface Company {
   does: string;
   href: string;
   external?: boolean;
+  site?: string; // the address shown on the link when the company has its own site
   heroAlt: string;
   frames: Frame[];
 }
@@ -44,7 +45,9 @@ export const companies: Company[] = [
     summary: 'An AI exam engine that helps school students ace their exams.',
     audience: 'School students',
     does: 'Exam practice, marking and revision',
-    href: '#people',
+    href: 'https://paperly.academy',
+    external: true,
+    site: 'paperly.academy',
     heroAlt: 'Students in a classroom listening to a teacher',
     frames: [
       { kind: 'product', title: 'Paperly', note: 'Practise a past paper', x: 7, y: 2, w: 2, h: 2 },
@@ -79,6 +82,7 @@ export const companies: Company[] = [
     does: 'Campaign engineering, security and analytics',
     href: 'https://politics.aama.lk',
     external: true,
+    site: 'politics.aama.lk',
     heroAlt: 'A parliamentary chamber seen from the gallery',
     frames: [
       { kind: 'product', title: 'Sentiment', note: 'Mapped by district', x: 5, y: 2, w: 2, h: 2 },

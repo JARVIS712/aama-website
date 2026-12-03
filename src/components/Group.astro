@@ -27,7 +27,7 @@ import { companies, kindLabel } from '../data/companies';
         <div class="reg-cell"><span class="k">What it does</span><span class="v">{c.does}</span></div>
         <div class="reg-cell">
           <span class="k">{kindLabel[c.kind]}</span>
-          <span class="go"><i class={`gl gl--${c.kind}`}></i>{c.external ? 'politics.aama.lk' : `About ${c.short}`}<span class="arr" aria-hidden="true">→</span></span>
+          <span class="go"><i class={`gl gl--${c.kind}`}></i>{c.site ?? `About ${c.short}`}<span class="arr" aria-hidden="true">→</span></span>
         </div>
       </a>
     ))}

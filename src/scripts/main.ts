@@ -1,6 +1,8 @@
 // Page interactions. Everything degrades to a static page without JS
 // and respects prefers-reduced-motion.
 
+import { initAnalytics, track } from './analytics';
+
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -83,7 +85,10 @@ function initHero() {
       if (visible && !document.hidden) go((cur + 1) % imgs.length);
     }, 8000);
   };
-  tabs.forEach((t, i) => t.addEventListener('click', () => { go(i); arm(); }));
+  tabs.forEach((t, i) => t.addEventListener('click', () => {
+    track('company_tab_selected', { company: t.dataset.company });
+    go(i); arm();
+  }));
   tabsEl.addEventListener('keydown', (e) => {
     const k = (e as KeyboardEvent).key;
     if (k !== 'ArrowRight' && k !== 'ArrowLeft') return;
@@ -304,6 +309,7 @@ function initReveal() {
   els.forEach((e) => io.observe(e));
 }
 
+initAnalytics();
 initNav();
 initHero();
 initStack();

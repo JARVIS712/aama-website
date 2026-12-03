@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="foot-col">
         <h4>Companies</h4>
-        {companies.map((c) => <a href={c.href}>{c.name}</a>)}
+        {companies.map((c) => <a href={c.href} data-ph="company_clicked" data-ph-company={c.id} data-ph-location="footer">{c.name}</a>)}
       </div>
       <div class="foot-col">
         <h4>Digital Services</h4>
@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`mailto:${site.email}`} data-ph="cta_clicked" data-ph-location="footer_email">{site.email}</a>
         <p>{site.office.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
       </div>
     </div>

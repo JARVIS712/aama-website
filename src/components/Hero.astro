@@ -40,15 +40,15 @@ const urls = imgs.map((i) => i.src);
     <div class="hero-copy">
       <p class="m">Five companies across media, education, technology and politics, built for the people of Sri Lanka.</p>
       <div class="actions">
-        <a class="btn" href="#contact">Work with us</a>
-        <a class="link" href="#group">Meet the companies</a>
+        <a class="btn" href="#contact" data-ph="cta_clicked" data-ph-location="hero">Work with us</a>
+        <a class="link" href="#group" data-ph="cta_clicked" data-ph-location="hero_companies">Meet the companies</a>
       </div>
     </div>
   </div>
 
   <div class="tabs" role="tablist" aria-label="AAMA companies">
     {companies.map((c, i) => (
-      <button class:list={['tab', { 'is-on': i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} type="button">
+      <button class:list={['tab', { 'is-on': i === 0 }]} role="tab" aria-selected={i === 0 ? 'true' : 'false'} type="button" data-company={c.id}>
         <i class="sq"></i><span class="full">{c.name}</span><span class="short">{c.id === 'aads' ? 'AADS' : c.name}</span>
       </button>
     ))}

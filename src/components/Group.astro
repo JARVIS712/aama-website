@@ -18,7 +18,7 @@ import { companies, kindLabel } from '../data/companies';
 
   <div class="reg">
     {companies.map((c) => (
-      <a class="reg-row" href={c.href} {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
+      <a class="reg-row" href={c.href} data-ph="company_clicked" data-ph-company={c.id} data-ph-location="directory" {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
         <div class="reg-name">
           <h3 class="m">{c.name}</h3>
           <p>{c.summary}</p>

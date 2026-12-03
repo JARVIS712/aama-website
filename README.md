@@ -27,3 +27,17 @@ The plan and the open items are in `docs/group-site-plan.md`.
 
 - **aama.lk**: project root = repo root (`vercel.json` sets Astro).
 - **politics.aama.lk**: a second project with Root Directory = `politics` and no build step.
+
+## Analytics (PostHog)
+
+Set `PUBLIC_POSTHOG_KEY` (and optionally `PUBLIC_POSTHOG_HOST`, default US cloud) as a build-time environment variable on the host. Without a key the site builds with no analytics and loads no PostHog code. See `.env.example`.
+
+Besides pageviews and autocapture, the site sends:
+
+| Event | Properties | When |
+|---|---|---|
+| `cta_clicked` | `location`: nav, mobile_menu, hero, hero_companies, contact_block, footer_email | A "Work with us" or contact link is clicked |
+| `company_clicked` | `company`, `location`: directory, footer | A company row or footer link is clicked |
+| `company_tab_selected` | `company` | A visitor picks a company tab in the hero |
+
+Every event carries `site: aama-group`.

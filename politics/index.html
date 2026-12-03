@@ -15,7 +15,6 @@
 <link rel="stylesheet" href="css/site.css" />
 </head>
 <body>
-<svg class="grain" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
 
 <header class="nav" id="top">
   <div class="wrap nav-in">
@@ -48,70 +47,72 @@
 <main>
   <!-- Hero -->
   <section class="hero" aria-labelledby="h1">
-    <div class="wrap hero-in">
-      <ul class="side side--l">
-        <li data-t="x.heroLeft.0">Predictive voter analytics</li>
-        <li data-t="x.heroLeft.1">Trilingual sentiment</li>
-        <li data-t="x.heroLeft.2">Secured campaign operations</li>
-        <li class="fig" data-t="x.plate">Plate I, Athena</li>
-      </ul>
-      <h1 id="h1" class="display"><span data-t="hero.h1a">Decoding Politics.</span> <span><span data-t="hero.h1b">Engineering </span><span data-t="hero.h1c">Victory.</span></span></h1>
-      <ul class="side side--r">
-        <li><i>A</i><span data-t="x.heroRight.0">Inference</span></li>
-        <li><i>B</i><span data-t="x.heroRight.1">Perception</span></li>
-        <li><i>C</i><span data-t="x.heroRight.2">Integrity</span></li>
-        <li class="fig" data-t="x.fig1">Fig. 1, the campaign surface</li>
-      </ul>
+    <div class="hero__sky" aria-hidden="true"><img src="img/plate-clouds.webp" width="1300" height="720" alt="" /></div>
+
+    <h1 id="h1" class="hero__title d"><span data-t="hero.h1a">Decoding Politics.</span> <span class="nb"><span data-t="hero.h1b">Engineering </span><span data-t="hero.h1c">Victory.</span></span></h1>
+
+    <ul class="key key--l">
+      <li data-t="x.heroLeft.0">Predictive voter analytics</li>
+      <li data-t="x.heroLeft.1">Trilingual sentiment</li>
+      <li data-t="x.heroLeft.2">Secured campaign operations</li>
+      <li class="fig" data-t="x.plate">Plate I, Athena</li>
+    </ul>
+    <ul class="key key--r">
+      <li><i>A</i><span data-t="x.heroRight.0">Inference</span></li>
+      <li><i>B</i><span data-t="x.heroRight.1">Perception</span></li>
+      <li><i>C</i><span data-t="x.heroRight.2">Integrity</span></li>
+      <li class="fig" data-t="x.fig1">Fig. 1, the campaign surface</li>
+    </ul>
+
+    <img class="hero__athena" src="img/plate-athena.webp" width="1024" height="1280" alt="Engraving of Athena, patron goddess of Athens, rising on clouds with her spear raised" fetchpriority="high" />
+
+    <div class="hero__plate" aria-hidden="true">
+      <svg viewBox="0 0 1440 828" preserveAspectRatio="xMinYMin meet">
+        <g class="rings" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-dasharray=".1 7">
+          <circle cx="160" cy="912" r="360" /><circle cx="160" cy="912" r="640" /><circle cx="160" cy="912" r="947" />
+        </g>
+        <g class="flight" fill="none" stroke="currentColor">
+          <path class="flight__line" d="M1 760L647 249.6" stroke-width="1" />
+          <path class="flight__ticks" d="M1 760L647 249.6" stroke-width="9" stroke-dasharray="1 23" />
+          <path class="flight__ticks" d="M1 760L647 249.6" stroke-width="19" stroke-dasharray="1 119" />
+        </g>
+        <g class="marks" fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M167 621h20M177 611v20" />
+          <path d="M402 435h20M412 425v20" />
+          <circle cx="647" cy="249.6" r="11" /><path d="M629 249.6h36M647 231.6v36" />
+        </g>
+        <g class="letters" fill="currentColor"><text x="195" y="649">A</text><text x="430" y="463">B</text><text x="670" y="283">C</text></g>
+      </svg>
     </div>
 
-    <div class="hero-art">
-      <div class="plate-box">
-        <img class="plate" src="img/plate-athena.webp" width="1024" height="1280" alt="Engraving of Athena, patron goddess of Athens, rising on clouds with her spear raised" fetchpriority="high" />
-        <svg class="survey" viewBox="0 0 1000 1250" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="1 7" stroke-linecap="round" opacity=".75">
-            <path d="M-520 640 C -160 330, 360 160, 1100 210" />
-            <path d="M560 -300 C 1000 -120, 1300 260, 1460 700" />
-          </g>
-          <g class="survey-line" stroke="currentColor" fill="none">
-            <path d="M-40 806 L 975 8" stroke-width="1.2" />
-            <g data-hatch="-40,806,975,8,30"></g>
-            <g class="pt"><circle cx="172" cy="640" r="11" /><path d="M156 640h32M172 624v32" /></g>
-            <g class="pt"><circle cx="566" cy="330" r="11" /><path d="M550 330h32M566 314v32" /></g>
-            <g class="pt"><circle cx="975" cy="8" r="13" /><path d="M955 8h40M975 -12v40" /></g>
-          </g>
-          <g class="survey-lbl" font-style="italic"><text x="150" y="690">A</text><text x="545" y="380">B</text><text x="1000" y="56">C</text></g>
-        </svg>
-      </div>
-    </div>
-
-    <div class="hero-panel">
-      <p data-t="hero.sub">AAMA is a political media and campaign infrastructure company in Sri Lanka, running predictive modelling, trilingual sentiment tracking, and secured campaign operations under one system.</p>
-      <form class="mail mail--dark" data-form novalidate>
+    <div class="hero__block">
+      <p class="m" data-t="hero.sub">AAMA is a political media and campaign infrastructure company in Sri Lanka, running predictive modelling, trilingual sentiment tracking, and secured campaign operations under one system.</p>
+      <form class="req req--inv" data-form novalidate>
         <input type="email" name="email" autocomplete="email" data-t-ph="deploy.placeholder" placeholder="you@example.com" aria-label="Email" required />
-        <button type="submit" data-t="deploy.cta" data-idle>Get in touch</button>
+        <button type="submit" data-t="deploy.cta">Get in touch</button>
         <p class="status" role="status" aria-live="polite"></p>
       </form>
-      <a class="ulink" href="budget-2027/" data-t="x.budget">Explore Budget 2027</a>
+      <a class="link" href="budget-2027/" data-t="x.budget">Explore Budget 2027</a>
     </div>
   </section>
 
   <!-- Engine -->
   <section class="engine" id="engine" aria-labelledby="engine-h">
-    <div class="wrap">
-      <div class="lede">
-        <h2 id="engine-h" class="kicker"><span data-t="engine.h2a">Not just strategy. </span><span data-t="engine.h2b">Algorithmic precision.</span></h2>
-        <p data-t="engine.intro">A machine-learning framework built for Sri Lankan and South Asian electoral data. Three pillars support every campaign we deploy.</p>
-      </div>
+    <div class="lede">
+      <h2 id="engine-h" class="kicker"><span data-t="engine.h2a">Not just strategy. </span><span data-t="engine.h2b">Algorithmic precision.</span></h2>
+      <p class="m" data-t="engine.intro">A machine-learning framework built for Sri Lankan and South Asian electoral data. Three pillars support every campaign we deploy.</p>
+    </div>
+    <ol class="caps">
 
-      <article class="figrow reveal">
-        <span class="fignum">Fig. 2</span>
-        <div class="figtext">
+      <li class="cap">
+        <span class="fig">Fig. 2</span>
+        <div class="cap__text">
           <p class="eyebrow" data-t="engine.pillars.0.title">Predictive Voter Analytics</p>
-          <h3 class="display" data-t="x.figTitles.0">Predict turnout.</h3>
-          <p data-t="engine.pillars.0.body">Multivariate models trained on 12 years of electoral, demographic, and behavioural signal, surfacing swing turnout 90 days out.</p>
+          <h3 class="d" data-t="x.figTitles.0">Predict turnout.</h3>
+          <p class="m" data-t="engine.pillars.0.body">Multivariate models trained on 12 years of electoral, demographic, and behavioural signal, surfacing swing turnout 90 days out.</p>
           <a class="ulink" href="Predictive%20Analytics.html" data-t="x.more">Read more</a>
         </div>
-        <svg class="figart" viewBox="0 0 260 260" aria-hidden="true">
+        <svg class="cap__plate" viewBox="0 0 260 260" aria-hidden="true">
           <g data-ticks="130,130,124,114,120,6"></g>
           <g fill="none" stroke="currentColor">
             <circle cx="130" cy="130" r="100" /><circle cx="130" cy="150" r="76" /><circle cx="130" cy="170" r="52" /><circle cx="130" cy="192" r="28" />
@@ -121,17 +122,17 @@
           <g fill="currentColor"><circle cx="58" cy="66" r="3" /><circle cx="210" cy="180" r="3" /><circle cx="82" cy="196" r="3" /></g>
           <circle class="acc" cx="130" cy="202" r="5.5" />
         </svg>
-      </article>
+      </li>
 
-      <article class="figrow reveal">
-        <span class="fignum">Fig. 3</span>
-        <div class="figtext">
+      <li class="cap">
+        <span class="fig">Fig. 3</span>
+        <div class="cap__text">
           <p class="eyebrow" data-t="engine.pillars.1.title">Automated Sentiment Mapping</p>
-          <h3 class="display" data-t="x.figTitles.1">Map sentiment.</h3>
-          <p data-t="engine.pillars.1.body">Trilingual NLP across Tamil, Sinhala, and English social streams, mapped to district-level heat in near real time.</p>
+          <h3 class="d" data-t="x.figTitles.1">Map sentiment.</h3>
+          <p class="m" data-t="engine.pillars.1.body">Trilingual NLP across Tamil, Sinhala, and English social streams, mapped to district-level heat in near real time.</p>
           <a class="ulink" href="Sentiment%20Mapping.html" data-t="x.more">Read more</a>
         </div>
-        <svg class="figart" viewBox="0 0 260 260" aria-hidden="true">
+        <svg class="cap__plate" viewBox="0 0 260 260" aria-hidden="true">
           <g fill="none" stroke="currentColor" data-fan="20,130,230,-38,38,7"></g>
           <g fill="none" stroke="currentColor" stroke-dasharray="2 4" opacity=".7">
             <path d="M95 60 A 120 120 0 0 1 95 200" transform="translate(-10 0)" />
@@ -142,38 +143,38 @@
           <g class="acc"><circle cx="92" cy="118" r="4" /><circle cx="160" cy="96" r="4" /><circle cx="236" cy="62" r="4" /></g>
           <g fill="var(--bg)" stroke="currentColor"><circle cx="157" cy="130" r="3.5" /><circle cx="90" cy="146" r="3.5" /><circle cx="232" cy="160" r="3.5" /><circle cx="150" cy="186" r="3.5" /></g>
         </svg>
-      </article>
+      </li>
 
-      <article class="figrow reveal">
-        <span class="fignum">Fig. 4</span>
-        <div class="figtext">
+      <li class="cap">
+        <span class="fig">Fig. 4</span>
+        <div class="cap__text">
           <p class="eyebrow" data-t="engine.pillars.2.title">Cyber-Secured Campaign Infrastructure</p>
-          <h3 class="display" data-t="x.figTitles.2">Secure the campaign.</h3>
-          <p data-t="engine.pillars.2.body">Air-gapped war rooms, end-to-end encrypted message logistics, and red-team rehearsed disinformation defence.</p>
+          <h3 class="d" data-t="x.figTitles.2">Secure the campaign.</h3>
+          <p class="m" data-t="engine.pillars.2.body">Air-gapped war rooms, end-to-end encrypted message logistics, and red-team rehearsed disinformation defence.</p>
           <a class="ulink" href="Cyber%20Infrastructure.html" data-t="x.more">Read more</a>
         </div>
-        <svg class="figart" viewBox="0 0 260 260" aria-hidden="true">
+        <svg class="cap__plate" viewBox="0 0 260 260" aria-hidden="true">
           <g data-ticks="130,130,116,108,64,0"></g>
           <g fill="none" stroke="currentColor">
             <circle cx="130" cy="130" r="122" /><circle cx="130" cy="130" r="102" />
-            <path d="M88 37 L88 128 M48 74 L128 154 M37 160 L128 160 M74 212 L154 132 M160 223 L160 132 M212 186 L132 106 M223 100 L132 100 M186 48 L106 128" />
-          </g>
+            </g>
+          <g class="iris" fill="none" stroke="currentColor"><path d="M88 37 L88 128 M48 74 L128 154 M37 160 L128 160 M74 212 L154 132 M160 223 L160 132 M212 186 L132 106 M223 100 L132 100 M186 48 L106 128" /></g>
           <g class="acc"><circle cx="130" cy="130" r="4.5" /><path d="M116 130h28M130 116v28" stroke="currentColor" fill="none" /></g>
         </svg>
-      </article>
-    </div>
+      </li>
+    </ol>
   </section>
 
   <!-- Ecosystem -->
   <section class="eco" id="ecosystem" aria-labelledby="eco-h">
-    <div class="wrap eco-in">
-      <figure class="framed reveal">
-        <div class="corners"><img src="img/plate-owl.webp" width="1024" height="1024" alt="Engraving of the owl of Athena on a broken column, with a voting urn and pottery shards" loading="lazy" /></div>
+    <div class="eco-in">
+      <figure class="eco-plate">
+        <div class="crop"><img src="img/plate-owl.webp" width="1024" height="1024" alt="Engraving of the owl of Athena on a broken column, with a voting urn and pottery shards" loading="lazy" /></div>
         <figcaption><i data-t="x.fig5">Fig. 5, Owl and urn.</i> <span data-t="x.fig5cap">In Athens, citizens voted with pebbles dropped into urns. The ballot has changed; the moment hasn't.</span></figcaption>
       </figure>
       <div class="eco-text">
-        <h2 id="eco-h" class="display"><span data-t="ecosystem.h2a">Two products. </span><span data-t="ecosystem.h2b">One signal.</span></h2>
-        <p class="eco-lead" data-t="ecosystem.news.desc">An AI-curated newsroom focused on political integrity.</p>
+        <h2 id="eco-h" class="d"><span data-t="ecosystem.h2a">Two products. </span><span data-t="ecosystem.h2b">One signal.</span></h2>
+        <p class="m eco-lead" data-t="ecosystem.news.desc">An AI-curated newsroom focused on political integrity.</p>
         <div class="ledger" role="table" aria-label="AAMA products">
           <div role="row"><b role="cell">AAMA News</b><span role="cell" data-t="ecosystem.news.tag">Freemium · AI News Delivery</span><em role="cell" data-t="x.ecoRows.1">Coming soon</em></div>
           <div role="row"><b role="cell">AAMA Talks</b><span role="cell" data-t="ecosystem.talks.tag">Full-fledged Tamil Podcast</span><em role="cell" data-t="x.ecoRows.3">Coming soon</em></div>
@@ -186,15 +187,15 @@
 
   <!-- Signal band -->
   <section class="band" id="process" aria-labelledby="band-h">
-    <div class="wrap">
+    <div>
       <div class="band-head">
-        <h2 id="band-h" class="display"><span data-t="impact.h2a">Built on </span><span data-t="impact.h2b">twelve years of signal.</span></h2>
-        <p data-t="trust.line">Every model in the Engine runs on the same foundation.</p>
+        <h2 id="band-h" class="d"><span data-t="impact.h2a">Built on </span><span data-t="impact.h2b">twelve years of signal.</span></h2>
+        <p class="m" data-t="trust.line">Every model in the Engine runs on the same foundation.</p>
       </div>
       <figure class="signal">
         <svg viewBox="0 0 1360 440" aria-hidden="true">
           <g class="src-lbl"><text x="0" y="66" data-t="x.sources.0">Electoral records</text><text x="0" y="166" data-t="x.sources.1">Tamil</text><text x="0" y="266" data-t="x.sources.2">Sinhala</text><text x="0" y="366" data-t="x.sources.3">English</text></g>
-          <g fill="none" stroke="currentColor" stroke-width="1.1" data-waves="150,800,220"></g>
+          <g id="traces" fill="none" stroke="currentColor" stroke-width="1.1" data-waves="150,800,220"></g>
           <g transform="translate(850 220)"><circle r="40" fill="currentColor" /><circle r="14" fill="var(--dark)" /><rect x="-4" y="-40" width="8" height="18" fill="var(--dark)" /><rect x="-4" y="22" width="8" height="18" fill="var(--dark)" /></g>
           <path d="M895 220H990" stroke="currentColor" /><g data-hatch="895,220,990,220,10" stroke="currentColor"></g>
           <g transform="translate(1150 220)">
@@ -218,26 +219,25 @@
 
   <!-- Foundation -->
   <section class="found" aria-labelledby="found-h">
-    <div class="wrap">
+    <div>
       <div class="found-head">
-        <h2 id="found-h" class="display"><span data-t="trust.h2a">What the engine </span><span data-t="trust.h2b">is built on.</span></h2>
+        <h2 id="found-h" class="d"><span data-t="trust.h2a">What the engine </span><span data-t="trust.h2b">is built on.</span></h2>
         <div class="found-side">
           <ul>
             <li data-t="trust.items.0">12 years of district-level electoral records</li>
             <li data-t="trust.items.1">Tamil · Sinhala · English sentiment data</li>
             <li data-t="trust.items.2">Air-gapped, red-team-tested infrastructure</li>
           </ul>
-          <p class="demo" data-t="x.demo">Democracy began in Athens. We build for every ballot since.</p>
           <p data-t="x.offices">Offices in Colombo and Jaffna. Part of the AAMA group.</p>
         </div>
       </div>
-      <figure class="thesis reveal">
-        <div class="thesis-grid">
-          <img class="thesis-img" src="img/plate-parthenon.webp" width="1264" height="848" alt="Engraving of the front of the Parthenon in Athens" loading="lazy" />
-          <div class="t-dark"><i class="t-label" data-t="x.thesis">Our thesis</i></div>
-          <div class="t-acc"><b>12</b><span data-t="impact.stats.0.label">District-level electoral, demographic and behavioural data trained into the model</span></div>
-          <div class="t-pale"><b>3</b><span data-t="impact.stats.1.label">Working languages, Tamil, Sinhala and English, across every model and feed</span></div>
-          <div class="t-paper"><b>2</b><span data-t="impact.stats.2.label">Offices on the ground, in Colombo and Jaffna</span></div>
+      <figure class="thesis">
+        <div class="mosaic">
+          <div class="mosaic__img"><img src="img/plate-parthenon.webp" width="1264" height="848" alt="Engraving of the front of the Parthenon in Athens" loading="lazy" /></div>
+          <div class="tile tile--ink tile--thesis"><p class="m-serif" data-t="x.thesisText">Democracy began in Athens, with citizens, argument and an honest count. We build tools that keep all three in every campaign.</p><i class="fig" data-t="x.thesis">Our thesis</i></div>
+          <div class="tile tile--acc tile--a"><b class="d">12</b><span data-t="impact.stats.0.label">District-level electoral, demographic and behavioural data trained into the model</span></div>
+          <div class="tile tile--tone tile--b"><b class="d">3</b><span data-t="impact.stats.1.label">Working languages, Tamil, Sinhala and English, across every model and feed</span></div>
+          <div class="tile tile--line tile--c"><b class="d">2</b><span data-t="impact.stats.2.label">Offices on the ground, in Colombo and Jaffna</span></div>
         </div>
         <figcaption><i data-t="x.fig7">Fig. 7, Parthenon.</i> <span data-t="x.fig7cap">Athens, where government by the people began.</span></figcaption>
       </figure>
@@ -246,8 +246,8 @@
 
   <!-- FAQ -->
   <section class="faq" id="faq" aria-labelledby="faq-h">
-    <div class="wrap faq-in">
-      <h2 id="faq-h" class="display"><span data-t="faq.h2a">Questions </span><span data-t="faq.h2b">worth asking.</span></h2>
+    <div class="faq-in">
+      <h2 id="faq-h" class="d"><span data-t="faq.h2a">Questions </span><span data-t="faq.h2b">worth asking.</span></h2>
       <div class="faq-list">
         <details><summary data-t="faq.items.0.q">How is campaign data kept secure?</summary><p data-t="faq.items.0.a"></p></details>
         <details><summary data-t="faq.items.1.q">What does "trilingual" actually cover?</summary><p data-t="faq.items.1.a"></p></details>
@@ -259,13 +259,19 @@
 
   <!-- CTA -->
   <section class="cta" id="deploy" aria-labelledby="cta-h">
-    <svg class="dial" viewBox="-500 -500 1000 1000" aria-hidden="true"><g data-ticks="0,0,470,448,180,10"></g></svg>
-    <div class="wrap cta-in">
-      <h2 id="cta-h" class="display"><span data-t="deploy.h2a">Ready to talk about your </span><span data-t="deploy.h2b">campaign?</span></h2>
-      <p class="cta-sub" data-t="deploy.sub">Leave your email and our team will reach out within 24 hours.</p>
-      <form class="mail" data-form novalidate>
+    <svg class="cta__ring" viewBox="0 0 1000 1000" aria-hidden="true">
+      <g class="cta__dial" fill="none" stroke="currentColor">
+        <circle cx="500" cy="500" r="481" stroke-width="18" stroke-dasharray="1.2 11.3924" />
+        <circle cx="500" cy="500" r="475" stroke-width="30" stroke-dasharray="1.6 122.754" />
+      </g>
+      <path class="cta__index" d="M500 0V64" />
+    </svg>
+    <div class="cta__inner">
+      <h2 id="cta-h" class="d"><span data-t="deploy.h2a">Ready to talk about your </span><span data-t="deploy.h2b">campaign?</span></h2>
+      <p class="m cta-sub" data-t="deploy.sub">Leave your email and our team will reach out within 24 hours.</p>
+      <form class="req" data-form novalidate>
         <input type="email" name="email" autocomplete="email" data-t-ph="deploy.placeholder" placeholder="you@example.com" aria-label="Email" required />
-        <button type="submit" data-t="deploy.cta" data-idle>Get in touch</button>
+        <button type="submit" data-t="deploy.cta">Get in touch</button>
         <p class="status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -273,7 +279,7 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap">
+  <div>
     <div class="foot-top">
       <div class="foot-brand">
         <img src="assets/logo-main-white.png" alt="AAMA" width="132" height="36" />

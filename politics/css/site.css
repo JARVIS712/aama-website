@@ -39,6 +39,7 @@
 }
 :root[data-lang='ta'] { --ds: .6; }
 :root[data-lang='si'] { --ds: .7; }
+:root[data-lang='si'] .hero__title { font-size: calc(var(--fs3) * .84); padding-inline: 16vw; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -172,7 +173,9 @@ section { scroll-margin-top: var(--nav); }
 figcaption { margin-top: 1.4vw; max-width: 28em; }
 figcaption i { font-family: var(--serif); margin-right: .35em; }
 .eco-lead { margin-top: 2.2vw; max-width: 31em; }
-.ledger { margin-top: 4.6vw; }
+.eco-apart { margin-top: 1.6vw; max-width: 34em; padding-left: 1em; border-left: 2px solid var(--acc); color: var(--ink2, #3C4540); }
+.ledger { margin-top: 3.6vw; }
+.eco-all { margin-top: 2.2vw; }
 .ledger [role='row'] { display: grid; grid-template-columns: 9em minmax(0, 1fr) auto; gap: 1.2em; align-items: baseline; padding: .95em 0; border-top: 1px solid var(--line); }
 .ledger [role='row']:last-child { border-bottom: 1px solid var(--line); }
 .ledger b { font-weight: 500; }
@@ -244,6 +247,9 @@ figcaption i { font-family: var(--serif); margin-right: .35em; }
 .cta__inner .d span:last-child { font-style: italic; }
 .cta-sub { max-width: 26em; opacity: .8; }
 .cta .req .status { text-align: center; }
+.cta-note { opacity: .8; }
+.cta-note a { border-bottom: 1px solid currentColor; transition: opacity .25s; }
+.cta-note a:hover { opacity: .6; }
 
 /* ---------- footer ---------- */
 .foot { background: var(--ink); color: var(--paper); padding: 5vw var(--inset) 2vw; }
@@ -296,7 +302,9 @@ figcaption i { font-family: var(--serif); margin-right: .35em; }
   .eco-in, .faq-in { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
   .eco-plate .crop { padding: 12px; }
   .eco-lead { margin-top: 18px; }
-  .ledger { margin-top: 36px; }
+  .ledger { margin-top: 28px; }
+  .eco-apart { margin-top: 16px; }
+  .eco-all { margin-top: 22px; }
   .ledger [role='row'] { grid-template-columns: 1fr auto; gap: 4px 16px; }
   .ledger span { grid-column: 1 / -1; grid-row: 2; opacity: .8; }
   .band-head, .found-head { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }

@@ -71,6 +71,8 @@ export default buildConfig({
   plugins: [
     s3Storage({
       enabled: useS3,
+      // Add the plugin's columns even when S3 is off, so local and production share one schema.
+      alwaysInsertFields: true,
       collections: {
         // Roar buckets are private: downloads redirect to a short-lived signed URL.
         media: { signedDownloads: { shouldUseSignedURL: () => true } },

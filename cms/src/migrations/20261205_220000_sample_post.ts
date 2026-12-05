@@ -118,7 +118,16 @@ const coverSVG = `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1
   <path d="M1132 548 1172 404h16l40 144h-28l-20-74-20 74z" fill="#9ff0c8"/>
 </svg>`
 
-export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
+export async function up(args: MigrateUpArgs): Promise<void> {
+  // Sample content must never stop the server from starting: log and move on.
+  try {
+    await addSamplePost(args)
+  } catch (err) {
+    args.payload.logger.error({ err, msg: 'Sample post was not added. Add posts in the admin instead.' })
+  }
+}
+
+async function addSamplePost({ payload, req }: MigrateUpArgs): Promise<void> {
   const existing = await payload.find({ collection: 'posts', where: { slug: { equals: SLUG } }, limit: 1, req, draft: true })
   if (existing.docs.length) return
 
@@ -140,7 +149,7 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
       collection: 'media',
       data: { alt: 'A spreadsheet grid feeding into the AADS mark' },
       file: { data, mimetype: 'image/jpeg', name: 'invoicing-cover.jpg', size: data.length },
-      req,
+      // Own transaction: if storage fails, only the image is lost, not the topics and post.
     })
     cover = media.id
   } catch (err) {

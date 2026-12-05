@@ -1,0 +1,20 @@
+---
+import { getImage } from 'astro:assets';
+import { site } from '../data/site';
+import photo from '../assets/photos/cta-sigiriya.jpg';
+const img = await getImage({ src: photo, width: 2000, format: 'webp', quality: 76 });
+---
+<section class="cta wrap" id="contact">
+  <div class="cta-grid">
+    <div class="rows" aria-hidden="true"></div>
+    <div class="cta-stage grade" role="img" aria-label="Sigiriya rock rising above forest in morning mist"><div class="bg" style={`background-image:url(${img.src})`}></div><div class="lines"></div></div>
+    <h2 class="d"><span>Tell us what</span><span>you need to</span><span>get done.</span></h2>
+    <p class="m cta-p">A campaign, a classroom or a business system: bring one problem and we'll match it to the right AAMA company.</p>
+  </div>
+  <div class="pilot">
+    <div><span class="num">01</span><span class="m">Tell us the goal</span></div>
+    <div><span class="num">02</span><span class="m">Meet the right team</span></div>
+    <div><span class="num">03</span><span class="m">Agree a first step</span></div>
+    <a class="pilot-btn m" data-ph="cta_clicked" data-ph-location="contact_block" href={`mailto:${site.email}?subject=Working%20with%20AAMA`}>Work with us</a>
+  </div>
+</section>

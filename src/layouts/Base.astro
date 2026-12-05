@@ -1,0 +1,52 @@
+---
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = `${site.name} | Media, education, technology and public life`, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#EDF0EE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Grid unit: 12 equal columns with side margins that scale with the viewport.
+      (function () {
+        var r = document.documentElement;
+        r.classList.add('js');
+        function setU() {
+          var w = r.clientWidth;
+          var m = w >= 1800 ? (w - 1680) / 2 : Math.max(16, Math.min(56, w * 0.039));
+          r.style.setProperty('--size', Math.floor((w - 2 * m) / 12) + 'px');
+        }
+        setU();
+        window.addEventListener('resize', setU);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page" id="top">
+      <div class="gridlines" aria-hidden="true"></div>
+      <slot />
+    </div>
+  </body>
+</html>

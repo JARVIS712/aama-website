@@ -1,0 +1,61 @@
+---
+import Logo from './Logo.astro';
+import { companies, services } from '../data/companies';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="foot" id="footer">
+  <div class="wrap foot-in">
+    <div class="dlines" aria-hidden="true"></div>
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#top" aria-label={`${site.name} home`}><Logo group /></a>
+        <p>{site.tagline}</p>
+      </div>
+      <div class="foot-col">
+        <h4>Companies</h4>
+        {companies.map((c) => <a href={c.href} data-ph="company_clicked" data-ph-company={c.id} data-ph-location="footer" {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>{c.name}</a>)}
+      </div>
+      <div class="foot-col">
+        <h4>Digital Services</h4>
+        {services.map((s) => <a href="#services">{s.key}</a>)}
+      </div>
+      <div class="foot-col">
+        <h4>Group</h4>
+        <a href="#group">About AAMA</a>
+        <a href="#how">How we work</a>
+        <a href="#contact">Contact</a>
+        <a href={site.politicsUrl}>politics.aama.lk</a>
+        <a href={site.paperlyUrl} target="_blank" rel="noopener">paperly.academy</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href={`mailto:${site.email}`} data-ph="cta_clicked" data-ph-location="footer_email">{site.email}</a>
+        <p>{site.office.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© {year} {site.legalName}</span>
+      <nav aria-label="Legal"><a href="#footer">Privacy</a><a href="#footer">Terms</a></nav>
+    </div>
+    <svg class="globe" viewBox="0 0 1320 250" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1">
+        <circle cx="660" cy="1590" r="1500" />
+        <ellipse cx="660" cy="1590" rx="312" ry="1500" />
+        <ellipse cx="660" cy="1590" rx="610" ry="1500" />
+        <ellipse cx="660" cy="1590" rx="882" ry="1500" />
+        <ellipse cx="660" cy="1590" rx="1115" ry="1500" />
+        <ellipse cx="660" cy="1590" rx="1300" ry="1500" />
+        <line x1="660" y1="90" x2="660" y2="260" />
+        <circle cx="660" cy="1665" r="1500" />
+        <circle cx="660" cy="1760" r="1500" />
+      </g>
+      <g fill="none" stroke="#A4D2C5" stroke-width="1">
+        <circle cx="880" cy="144" r="5"><animate attributeName="r" values="5;22" dur="2.6s" repeatCount="indefinite" /><animate attributeName="opacity" values=".8;0" dur="2.6s" repeatCount="indefinite" /></circle>
+      </g>
+      <rect x="875" y="139" width="10" height="10" fill="#0A100F" stroke="#A4D2C5" stroke-width="1.5" />
+      <rect x="878.5" y="142.5" width="3" height="3" fill="#A4D2C5" />
+      <text x="898" y="149">Sri Lanka</text>
+    </svg>
+  </div>
+</footer>

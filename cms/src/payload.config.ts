@@ -1,0 +1,73 @@
+import { postgresAdapter } from '@payloadcms/db-postgres'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { s3Storage } from '@payloadcms/storage-s3'
+import path from 'path'
+import { buildConfig } from 'payload'
+import { fileURLToPath } from 'url'
+import sharp from 'sharp'
+
+import { Users } from './collections/Users'
+import { Media } from './collections/Media'
+import { Services } from './collections/Services'
+import { Setups } from './collections/Setups'
+import { Platforms } from './collections/Platforms'
+import { Enquiries } from './collections/Enquiries'
+import { SiteSettings } from './globals/SiteSettings'
+import { migrations } from './migrations'
+
+const filename = fileURLToPath(import.meta.url)
+const dirname = path.dirname(filename)
+
+const serverURL = process.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3000'
+
+// Sites allowed to call the API from the browser (the AADS contact form, previews).
+const allowedOrigins = [
+  serverURL,
+  'https://aads.aama.lk',
+  ...(process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim()),
+].filter(Boolean)
+
+// Roar AI gives the app an S3-compatible bucket (add_app_storage) and these variables.
+const useS3 = Boolean(process.env.S3_BUCKET)
+
+export default buildConfig({
+  serverURL,
+  cors: allowedOrigins,
+  csrf: allowedOrigins,
+  admin: {
+    user: Users.slug,
+    meta: { titleSuffix: ' | AADS CMS' },
+    importMap: { baseDir: path.resolve(dirname) },
+  },
+  collections: [Services, Setups, Platforms, Media, Enquiries, Users],
+  globals: [SiteSettings],
+  editor: lexicalEditor(),
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
+  db: postgresAdapter({
+    pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Schema changes ship as migrations (src/migrations) and run when the server starts.
+    push: false,
+    prodMigrations: migrations,
+  }),
+  sharp,
+  plugins: [
+    s3Storage({
+      enabled: useS3,
+      collections: {
+        // Roar buckets are private: downloads redirect to a short-lived signed URL.
+        media: { signedDownloads: { shouldUseSignedURL: () => true } },
+      },
+      bucket: process.env.S3_BUCKET || '',
+      config: {
+        endpoint: process.env.S3_ENDPOINT,
+        region: process.env.S3_REGION || 'auto',
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: process.env.S3_ACCESS_KEY_ID || '',
+          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || '',
+        },
+      },
+    }),
+  ],
+})

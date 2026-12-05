@@ -348,6 +348,7 @@
   }
 
   // ---------- contact form ----------
+  const NEED_SLUG = { 'Zoho / Frappe / ERPNext': 'zoho-frappe', 'Website or app': 'web-app', 'AI integration': 'ai', 'Managed IT': 'managed-it', 'Not sure yet': 'not-sure' };
   const form = document.getElementById('form');
   if (form) {
     const status = form.querySelector('.status');
@@ -364,12 +365,23 @@
       if (bad) { say('Please add your name and a valid email.', true); bad.focus(); return; }
       const needs = [...form.querySelectorAll('input[name=need]:checked')].map((c) => c.value);
       btn.disabled = true; btn.textContent = 'Sending…'; say('');
+      const data = { name, business: f.business.value.trim(), email, phone: f.phone.value.trim(), message: f.message.value.trim(), website: f.website ? f.website.value : '' };
+      if (data.website) { btn.textContent = 'Sent'; say('Thanks. We have your message and will be in touch.'); return; } // spam trap
       try {
-        const res = await fetch('https://formspree.io/f/mwlevwwn', {
+        // The CMS inbox (cms.aads.aama.lk), reached through this site's own /api/enquiries.
+        // If it does not answer, fall back to Formspree so no enquiry is lost.
+        let res = await fetch('/api/enquiries', {
           method: 'POST',
           headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ _subject: 'AADS enquiry from ' + name, site: 'aads', name, business: f.business.value.trim(), email, phone: f.phone.value.trim(), needs: needs.join(', '), message: f.message.value.trim() })
-        });
+          body: JSON.stringify({ ...data, needs: needs.map((n) => NEED_SLUG[n]).filter(Boolean), source: 'aads' })
+        }).catch(() => null);
+        if (!res || !res.ok) {
+          res = await fetch('https://formspree.io/f/mwlevwwn', {
+            method: 'POST',
+            headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ _subject: 'AADS enquiry from ' + name, site: 'aads', ...data, needs: needs.join(', ') })
+          });
+        }
         if (!res.ok) throw new Error(res.status);
         btn.textContent = 'Sent';
         say('Thanks. We have your message and will be in touch.');

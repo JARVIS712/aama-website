@@ -1,6 +1,7 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
+import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
@@ -32,6 +33,23 @@ const allowedOrigins = [
   ...(process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim()),
 ].filter((o): o is string => Boolean(o))
 
+// Email over SMTP (Zoho Mail, Google Workspace, Resend, ...). Off until SMTP_HOST is set:
+// Payload then writes emails to the log instead of sending them.
+const smtpPort = Number(process.env.SMTP_PORT || 465)
+const email = process.env.SMTP_HOST
+  ? nodemailerAdapter({
+      defaultFromAddress: process.env.SMTP_FROM || process.env.SMTP_USER || '',
+      defaultFromName: process.env.SMTP_FROM_NAME || 'AADS',
+      transportOptions: {
+        host: process.env.SMTP_HOST,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+        connectionTimeout: 10_000,
+      },
+    })
+  : undefined
+
 // Roar AI gives the app an S3-compatible bucket (add_app_storage) and these variables.
 const useS3 = Boolean(process.env.S3_BUCKET)
 
@@ -54,6 +72,7 @@ export default buildConfig({
   collections: [Posts, Categories, Authors, Services, Setups, Platforms, Media, Enquiries, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
+  email,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({

@@ -891,6 +891,10 @@ export interface SiteSetting {
    */
   whatsapp?: string | null;
   address?: string | null;
+  /**
+   * Email addresses, separated by commas. Each new contact-form enquiry is emailed here. Needs email sending (SMTP) to be set up on the server.
+   */
+  notifyEmails?: string | null;
   metaTitle?: string | null;
   metaDescription?: string | null;
   ogImage?: (number | null) | Media;
@@ -909,6 +913,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   phone?: T;
   whatsapp?: T;
   address?: T;
+  notifyEmails?: T;
   metaTitle?: T;
   metaDescription?: T;
   ogImage?: T;

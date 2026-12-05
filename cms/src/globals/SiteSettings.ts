@@ -31,6 +31,15 @@ export const SiteSettings: GlobalConfig = {
             { name: 'phone', type: 'text' },
             { name: 'whatsapp', type: 'text', admin: { description: 'Number in international format, e.g. 94771234567' } },
             { name: 'address', type: 'textarea' },
+            {
+              name: 'notifyEmails',
+              label: 'Send new enquiries to',
+              type: 'text',
+              admin: {
+                description:
+                  'Email addresses, separated by commas. Each new contact-form enquiry is emailed here. Needs email sending (SMTP) to be set up on the server.',
+              },
+            },
           ],
         },
         {

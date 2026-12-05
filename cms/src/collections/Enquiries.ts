@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionAfterChangeHook, CollectionConfig } from 'payload'
 import { APIError } from 'payload'
 import { loggedIn } from '../access'
 
@@ -9,6 +9,44 @@ export const NEEDS = [
   { label: 'Managed IT', value: 'managed-it' },
   { label: 'Not sure yet', value: 'not-sure' },
 ]
+
+const esc = (v: unknown) =>
+  String(v ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
+
+/** Emails each new enquiry to the addresses in Site settings → Contact. Never blocks or fails the submission. */
+const notify: CollectionAfterChangeHook = ({ doc, operation, req }) => {
+  if (operation !== 'create') return doc
+  const send = async () => {
+    const settings = await req.payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })
+    const to = String((settings as { notifyEmails?: string | null }).notifyEmails ?? '')
+      .split(/[,;\s]+/)
+      .filter((a) => /^\S+@\S+\.\S+$/.test(a))
+    if (!to.length) return
+    const base = (process.env.PAYLOAD_PUBLIC_SERVER_URL || process.env.CMS_PUBLIC_URL || '').replace(/\/$/, '')
+    const link = `${base}/admin/collections/enquiries/${doc.id}`
+    const needs = (doc.needs ?? []).map((n: string) => NEEDS.find((o) => o.value === n)?.label ?? n).join(', ')
+    const rows: [string, unknown][] = [
+      ['Name', doc.name],
+      ['Business', doc.business],
+      ['Email', doc.email],
+      ['Phone / WhatsApp', doc.phone],
+      ['Needs', needs],
+    ]
+    await req.payload.sendEmail({
+      to,
+      replyTo: doc.email,
+      subject: `New enquiry: ${doc.name}${doc.business ? ` (${doc.business})` : ''}`,
+      text: [...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`), '', doc.message ?? '', '', link].join('\n'),
+      html: `<table cellpadding="6" style="font:14px/1.5 sans-serif;border-collapse:collapse">${rows
+        .filter(([, v]) => v)
+        .map(([k, v]) => `<tr><td style="color:#666">${esc(k)}</td><td>${esc(v)}</td></tr>`)
+        .join('')}</table><p style="font:14px/1.6 sans-serif;white-space:pre-wrap">${esc(doc.message)}</p><p style="font:14px sans-serif"><a href="${esc(link)}">Open in the CMS</a></p>`,
+    })
+  }
+  // Fire and forget: the visitor's form gets its answer without waiting for the mail server.
+  void send().catch((err) => req.payload.logger.error({ err, msg: 'Enquiry email not sent' }))
+  return doc
+}
 
 /**
  * Contact-form submissions from aads.aama.lk.
@@ -29,6 +67,7 @@ export const Enquiries: CollectionConfig = {
     delete: loggedIn,
   },
   hooks: {
+    afterChange: [notify],
     beforeValidate: [
       ({ data, req, operation }) => {
         if (operation !== 'create' || req.user || !data) return data

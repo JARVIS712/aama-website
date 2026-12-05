@@ -20,17 +20,24 @@ Next.js + Payload 3, Postgres, media in an S3-compatible bucket. Hosted on Roar 
 
 Services and setups have drafts: the public API only returns published entries.
 
-### Sending the contact form here
+### Contact form
 
-```js
-fetch('https://cms.aads.aama.lk/api/enquiries', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ name, business, email, phone, needs: ['ai'], message, website: '' }),
-})
-```
+The form on aads.aama.lk posts to `/api/enquiries` on its own domain; the AADS nginx passes that one endpoint (POST only) to this app. If the CMS does not answer, the form falls back to Formspree so no enquiry is lost. A hidden `website` field catches bots.
 
-`needs` takes `zoho-frappe`, `web-app`, `ai`, `managed-it`, `not-sure`. `website` is a honeypot: leave it empty. Browser calls are allowed from `https://aads.aama.lk` and any origin in `CORS_ORIGINS`.
+## Email
+
+Payload sends email over SMTP once these are set on the Roar app (Settings → Environment). Until then, emails (including password resets) only go to the server log.
+
+| Variable | Example |
+|---|---|
+| `SMTP_HOST` | `smtppro.zoho.com` (Zoho Mail), `smtp.gmail.com` (Google Workspace), `smtp.resend.com` |
+| `SMTP_PORT` | `465` (default, SSL) or `587` |
+| `SMTP_USER` | the mailbox or API user |
+| `SMTP_PASS` | its password or app password: **a secret, set it only in the Roar console** |
+| `SMTP_FROM` | `no-reply@aads.aama.lk` (must be allowed to send from by the provider; defaults to `SMTP_USER`) |
+| `SMTP_FROM_NAME` | `AADS` (default) |
+
+New enquiries are emailed to the addresses in **Site settings → Contact → Send new enquiries to**, with Reply-To set to the visitor, so replying goes straight to them.
 
 ## Blog
 

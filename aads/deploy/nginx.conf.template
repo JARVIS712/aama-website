@@ -29,7 +29,24 @@ http {
     set $cms __CMS__;
 
     # Regex locations match in order: the CMS paths must come before the static-file rules.
-    location = /blog/preview { return 404; }   # draft previews only on the CMS domain, where editors log in
+    location = /blog/preview { return 404; }
+    # The contact form posts here; only this one API endpoint, only POST, is passed to the CMS.
+    location = /api/enquiries {
+      limit_except POST { deny all; }
+      client_max_body_size 32k;
+      proxy_pass __SCHEME__://$cms;
+      proxy_ssl_server_name on;
+      proxy_ssl_name $cms;
+      proxy_set_header Host $cms;
+      proxy_set_header X-Forwarded-Host $host;
+      proxy_set_header X-Forwarded-Proto https;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header Cookie "";
+      proxy_set_header Origin "";
+      proxy_hide_header Set-Cookie;
+      proxy_connect_timeout 5s;
+      proxy_read_timeout 20s;
+    }   # draft previews only on the CMS domain, where editors log in
     location ~ ^/(blog|_next)(/|$) {
       proxy_pass __SCHEME__://$cms;
       proxy_ssl_server_name on;

@@ -58,5 +58,5 @@ Commit the new file in `src/migrations/`. Pending migrations run automatically w
 | `DATABASE_URL` | Injected by the Roar database |
 | `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Injected by Roar file storage |
 | `PAYLOAD_SECRET` | Set by hand, a long random string |
-| `PAYLOAD_PUBLIC_SERVER_URL` | `https://cms.aads.aama.lk` |
-| `CORS_ORIGINS` | Optional, comma separated |
+| `PAYLOAD_PUBLIC_SERVER_URL` | Optional. Set to `https://cms.aads.aama.lk` once that domain is live |
+| `CORS_ORIGINS` | Other browser origins, comma separated (the Roar address while DNS is pending) |

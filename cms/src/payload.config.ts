@@ -18,14 +18,16 @@ import { migrations } from './migrations'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const serverURL = process.env.PAYLOAD_PUBLIC_SERVER_URL || 'http://localhost:3000'
+// Leave unset to serve on any address (the Roar URL and cms.aads.aama.lk both work).
+const serverURL = process.env.PAYLOAD_PUBLIC_SERVER_URL || undefined
 
-// Sites allowed to call the API from the browser (the AADS contact form, previews).
+// Sites allowed to call the API from the browser (the admin itself, the AADS contact form).
 const allowedOrigins = [
   serverURL,
+  'https://cms.aads.aama.lk',
   'https://aads.aama.lk',
   ...(process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim()),
-].filter(Boolean)
+].filter((o): o is string => Boolean(o))
 
 // Roar AI gives the app an S3-compatible bucket (add_app_storage) and these variables.
 const useS3 = Boolean(process.env.S3_BUCKET)

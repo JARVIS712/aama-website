@@ -1,0 +1,64 @@
+# aads.aama.lk: static site, with /blog served by the AADS CMS (Payload + Next.js).
+# Written to /tmp at start by deploy/start.sh, which fills in __PORT__, __RESOLVER__, __CMS__ and __SCHEME__.
+worker_processes auto;
+pid /tmp/nginx.pid;
+error_log /dev/stderr warn;
+events { worker_connections 1024; }
+
+http {
+  include /etc/nginx/mime.types;
+  default_type application/octet-stream;
+  access_log off;
+  sendfile on;
+  server_tokens off;
+  client_body_temp_path /tmp/nginx-body;
+  proxy_temp_path /tmp/nginx-proxy;
+  fastcgi_temp_path /tmp/nginx-fastcgi;
+  uwsgi_temp_path /tmp/nginx-uwsgi;
+  scgi_temp_path /tmp/nginx-scgi;
+  gzip on;
+  gzip_types text/css application/javascript image/svg+xml application/json application/xml;
+
+  # Look the CMS up when a request needs it, not at start: the static site comes up even if the CMS is down.
+  resolver __RESOLVER__ valid=60s ipv6=off;
+  resolver_timeout 5s;
+
+  server {
+    listen __PORT__;
+    root /usr/share/nginx/html;
+    set $cms __CMS__;
+
+    # Regex locations match in order: the CMS paths must come before the static-file rules.
+    location = /blog/preview { return 404; }   # draft previews only on the CMS domain, where editors log in
+    location ~ ^/(blog|_next)(/|$) {
+      proxy_pass __SCHEME__://$cms;
+      proxy_ssl_server_name on;
+      proxy_ssl_name $cms;
+      proxy_set_header Host $cms;
+      proxy_set_header X-Forwarded-Host $host;
+      proxy_set_header X-Forwarded-Proto https;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header Cookie "";            # never forward visitors' cookies to the CMS
+      proxy_hide_header Set-Cookie;
+      proxy_redirect __SCHEME__://$cms/ /;
+      proxy_connect_timeout 5s;
+      proxy_read_timeout 30s;
+      proxy_intercept_errors on;
+      error_page 502 503 504 = @cms_down;
+    }
+    location / { try_files $uri $uri/ /index.html; }
+
+    location ~* \.(woff2|svg|png|jpg|webp)$ {
+      add_header Cache-Control "public, max-age=604800";
+      # The CMS's own copy of the blog (cms.aads.aama.lk/blog) loads the fonts and stylesheet from here.
+      add_header Access-Control-Allow-Origin "*";
+      try_files $uri =404;
+    }
+    location ~* \.css$ { add_header Access-Control-Allow-Origin "*"; try_files $uri =404; }
+
+    location @cms_down {
+      default_type text/html;
+      return 503 '<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>AADS Blog</title><link rel=stylesheet href=/css/site.css><body style="display:grid;place-items:center;min-height:100vh;text-align:center"><div><p>The blog is not answering right now. Please try again in a minute.</p><p style="margin-top:16px"><a class=ulink href=/>Back to AADS</a></p></div>';
+    }
+  }
+}

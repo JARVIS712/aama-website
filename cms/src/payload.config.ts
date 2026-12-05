@@ -12,6 +12,9 @@ import { Services } from './collections/Services'
 import { Setups } from './collections/Setups'
 import { Platforms } from './collections/Platforms'
 import { Enquiries } from './collections/Enquiries'
+import { Posts } from './collections/Posts'
+import { Authors } from './collections/Authors'
+import { Categories } from './collections/Categories'
 import { SiteSettings } from './globals/SiteSettings'
 import { migrations } from './migrations'
 
@@ -40,8 +43,15 @@ export default buildConfig({
     user: Users.slug,
     meta: { titleSuffix: ' | AADS CMS' },
     importMap: { baseDir: path.resolve(dirname) },
+    livePreview: {
+      collections: ['posts'],
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 390, height: 844 },
+        { label: 'Desktop', name: 'desktop', width: 1440, height: 900 },
+      ],
+    },
   },
-  collections: [Services, Setups, Platforms, Media, Enquiries, Users],
+  collections: [Posts, Categories, Authors, Services, Setups, Platforms, Media, Enquiries, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
@@ -53,6 +63,11 @@ export default buildConfig({
     prodMigrations: migrations,
   }),
   sharp,
+  // Needed for scheduled publishing: runs due jobs every minute inside the server.
+  jobs: {
+    autoRun: [{ cron: '* * * * *', queue: 'default' }],
+    shouldAutoRun: () => process.env.NODE_ENV === 'production' || process.env.PAYLOAD_JOBS === '1',
+  },
   plugins: [
     s3Storage({
       enabled: useS3,

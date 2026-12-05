@@ -21,9 +21,17 @@ const setups = [
 
 const platforms = ['Zoho', 'Frappe', 'ERPNext', 'Frappe HR', 'WhatsApp Business', 'Google Workspace']
 
+const categories = [
+  { title: 'ERPNext & Frappe', description: 'Setting up and running ERPNext, Frappe and Frappe HR.' },
+  { title: 'Zoho', description: 'Zoho Books, Inventory, CRM and the rest of the suite.' },
+  { title: 'Websites & apps', description: 'Sites, stores and apps that talk to your systems.' },
+  { title: 'AI', description: 'Assistants and automations that work on your own data.' },
+  { title: 'Managed IT', description: 'Hosting, backups, email and keeping things up.' },
+]
+
 const payload = await getPayload({ config })
 
-const empty = async (collection: 'services' | 'setups' | 'platforms') =>
+const empty = async (collection: 'services' | 'setups' | 'platforms' | 'categories') =>
   (await payload.count({ collection, overrideAccess: true })).totalDocs === 0
 
 if (await empty('services')) {
@@ -51,6 +59,13 @@ if (await empty('platforms')) {
     await payload.create({ collection: 'platforms', data: { name, order: i } })
   }
   payload.logger.info(`Seeded ${platforms.length} platforms`)
+}
+
+if (await empty('categories')) {
+  for (const [i, c] of categories.entries()) {
+    await payload.create({ collection: 'categories', data: { ...c, order: i } })
+  }
+  payload.logger.info(`Seeded ${categories.length} blog categories`)
 }
 
 process.exit(0)

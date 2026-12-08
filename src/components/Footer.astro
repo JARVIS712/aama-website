@@ -32,6 +32,7 @@ const year = new Date().getFullYear();
       <div class="foot-col">
         <h4>Contact</h4>
         <a href={`mailto:${site.email}`} data-ph="cta_clicked" data-ph-location="footer_email">{site.email}</a>
+        <a href={`tel:${site.phoneIntl}`} data-ph="cta_clicked" data-ph-location="footer_phone">{site.phone}</a>
         <p>{site.office.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
       </div>
     </div>

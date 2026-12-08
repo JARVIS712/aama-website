@@ -9,8 +9,10 @@ export const site = {
   url: 'https://aama.lk',
   // TODO: confirm the public contact address.
   email: 'hello@aama.lk',
-  // TODO: confirm office address lines.
-  office: ['Colombo', 'Sri Lanka'],
+  // Matches the verified Google Business Profile.
+  office: ['361, 3 Jaffna-Point Pedro Road', 'Achchuveli 40000', 'Sri Lanka'],
+  phone: '072 127 1999',
+  phoneIntl: '+94721271999',
   politicsUrl: 'https://politics.aama.lk',
   paperlyUrl: 'https://paperly.academy',
   aadsUrl: 'https://aads.lk',

@@ -8,7 +8,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title = 'AAMA Group | Media, education and technology in Sri Lanka', description = site.description } = Astro.props;
+const { title = 'Aadhi Media Agency (AAMA) | Media and technology in Sri Lanka', description = site.description } = Astro.props;
 const ogImage = new URL('/og.png', site.url).href;
 const org = {
   '@context': 'https://schema.org',
@@ -18,6 +18,15 @@ const org = {
   url: site.url,
   logo: new URL('/favicon.png', site.url).href,
   description: site.description,
+  legalName: 'Aadhi Media Agency (Pvt) Ltd',
+  telephone: site.phoneIntl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '361, 3 Jaffna-Point Pedro Road',
+    addressLocality: 'Achchuveli',
+    postalCode: '40000',
+    addressCountry: 'LK',
+  },
   subOrganization: [
     { '@type': 'Organization', name: 'AAMA Politics', url: site.politicsUrl },
     { '@type': 'Organization', name: 'Aadhi Digital Services', alternateName: 'AADS', url: site.aadsUrl },

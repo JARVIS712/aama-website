@@ -26,7 +26,19 @@ function initHero() {
   const stage = $('#stage');
   if (!stage) return;
   const imgs: string[] = JSON.parse(stage.dataset.imgs || '[]');
-  imgs.forEach((s) => { const i = new Image(); i.src = s; });
+  const pics = imgs.map((s) => { const i = new Image(); i.src = s; return i; });
+  // Give the wipe cells the same cover crop the background uses.
+  const fit = (n: number) => {
+    const p = pics[n];
+    if (!p.naturalWidth) return;
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const k = Math.max(W / p.naturalWidth, H / p.naturalHeight);
+    const bw = p.naturalWidth * k, bh = p.naturalHeight * k;
+    stage.style.setProperty('--bw', `${bw}px`);
+    stage.style.setProperty('--bh', `${bh}px`);
+    stage.style.setProperty('--ox', `${(W - bw) / 2}px`);
+    stage.style.setProperty('--oy', `${(H - bh) / 2}px`);
+  };
 
   const cells = $('.cells', stage)!;
   for (let r = 0; r < 7; r++) for (let c = 0; c < 12; c++) {
@@ -59,6 +71,7 @@ function initHero() {
     if (n === cur || busy) return;
     busy = true;
     stage.style.setProperty('--cellbg', 'transparent');
+    fit(n);
     stage.style.setProperty('--next', `url(${imgs[n]})`);
     sets[cur].classList.remove('is-on');
     tabs.forEach((t, i) => {

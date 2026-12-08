@@ -182,14 +182,15 @@ main, .foot { position: relative; z-index: 1; }
   background: linear-gradient(180deg, rgba(29, 59, 58, .10), rgba(29, 59, 58, .28));
   mix-blend-mode: multiply;
 }
-.stage .bg, .ph img, .how-photo, .cta-stage .bg { filter: saturate(.78) contrast(1.02); }
+.stage .bg, .cells i, .ph img, .how-photo, .cta-stage .bg { filter: saturate(.78) contrast(1.02); }
 
 .cells { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, var(--size)); grid-auto-rows: var(--size); }
 .cells i {
   background-color: var(--cellbg, transparent);
   background-image: var(--next, none);
-  background-size: calc(var(--size) * 12) calc(var(--size) * 7);
-  background-position: calc(var(--size) * var(--cx) * -1) calc(var(--size) * var(--cy) * -1);
+  /* same crop as .bg (cover, centred), worked out in main.ts, so the swap does not jump */
+  background-size: var(--bw, calc(var(--size) * 12)) var(--bh, calc(var(--size) * 7));
+  background-position: calc(var(--ox, 0px) - var(--size) * var(--cx)) calc(var(--oy, 0px) - var(--size) * var(--cy));
   opacity: 0;
   transition: opacity .32s ease calc((var(--cx) + var(--cy)) * 24ms);
 }

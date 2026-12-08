@@ -4,9 +4,9 @@ import config from '@/payload.config'
 import type { Author, Category, Media, Post } from '@/payload-types'
 
 /** The public site the blog belongs to. Canonical URLs and nav links point here. */
-export const SITE_URL = (process.env.SITE_URL || 'https://aads.aama.lk').replace(/\/$/, '')
+export const SITE_URL = (process.env.SITE_URL || 'https://aads.lk').replace(/\/$/, '')
 /** Where the CMS answers. Media URLs are made absolute with it, so they work when the blog is proxied. */
-export const CMS_URL = (process.env.CMS_PUBLIC_URL || 'https://cms.aads.aama.lk').replace(/\/$/, '')
+export const CMS_URL = (process.env.CMS_PUBLIC_URL || 'https://cms.aads.lk').replace(/\/$/, '')
 
 export const PAGE_SIZE = 12
 

@@ -49,7 +49,7 @@ const notify: CollectionAfterChangeHook = ({ doc, operation, req }) => {
 }
 
 /**
- * Contact-form submissions from aads.aama.lk.
+ * Contact-form submissions from aads.lk.
  * Anyone may create one (POST /api/enquiries); only logged-in staff can read or change them.
  */
 export const Enquiries: CollectionConfig = {

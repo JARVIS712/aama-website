@@ -22,12 +22,16 @@ import { migrations } from './migrations'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-// Leave unset to serve on any address (the Roar URL and cms.aads.aama.lk both work).
+// Leave unset to serve on any address (the Roar URL, cms.aads.lk and the old cms.aads.aama.lk all work).
 const serverURL = process.env.PAYLOAD_PUBLIC_SERVER_URL || undefined
 
 // Sites allowed to call the API from the browser (the admin itself, the AADS contact form).
 const allowedOrigins = [
   serverURL,
+  'https://cms.aads.lk',
+  'https://aads.lk',
+  'https://www.aads.lk',
+  // Old addresses, kept while they redirect to aads.lk.
   'https://cms.aads.aama.lk',
   'https://aads.aama.lk',
   ...(process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim()),

@@ -7,7 +7,7 @@ type Upload = { value: unknown; fields?: { caption?: string } }
 
 const converters: JSXConvertersFunction = ({ defaultConverters }) => ({
   ...defaultConverters,
-  // Images get absolute URLs and a figure, so they work on aads.aama.lk too.
+  // Images get absolute URLs and a figure, so they work on aads.lk too.
   upload: ({ node }) => {
     const n = node as unknown as Upload
     const doc = n.value as { mimeType?: string; url?: string; filename?: string; alt?: string } | null

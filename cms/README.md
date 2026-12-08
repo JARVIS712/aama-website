@@ -1,6 +1,6 @@
 # AADS CMS
 
-Payload CMS for **aads.aama.lk**, served at **cms.aads.aama.lk** (admin at `/admin`, REST API at `/api`, GraphQL at `/api/graphql`).
+Payload CMS for **aads.lk**, served at **cms.aads.lk** (admin at `/admin`, REST API at `/api`, GraphQL at `/api/graphql`).
 
 Next.js + Payload 3, Postgres, media in an S3-compatible bucket. Hosted on Roar AI as its own app with root directory `cms`.
 
@@ -22,7 +22,7 @@ Services and setups have drafts: the public API only returns published entries.
 
 ### Contact form
 
-The form on aads.aama.lk posts to `/api/enquiries` on its own domain; the AADS nginx passes that one endpoint (POST only) to this app. If the CMS does not answer, the form falls back to Formspree so no enquiry is lost. A hidden `website` field catches bots.
+The form on aads.lk posts to `/api/enquiries` on its own domain; the AADS nginx passes that one endpoint (POST only) to this app. If the CMS does not answer, the form falls back to Formspree so no enquiry is lost. A hidden `website` field catches bots.
 
 ## Email
 
@@ -53,7 +53,7 @@ The blog is rendered by this app (server-side, so search engines see full pages)
 
 Pages: `src/app/(blog)/`. Parts: `src/components/blog/`. Styles: `src/app/(blog)/blog.css`, which loads **after the AADS site's own `css/site.css`** (fetched from `SITE_URL`) so the blog uses the same tokens, nav, footer and frame.
 
-Visitors read it at **aads.aama.lk/blog**: the AADS site's nginx (`aads/Dockerfile`, `aads/deploy/`) proxies `/blog` and `/_next` to this app. It strips cookies, so drafts can never be shown there; previews work on the CMS address only. If the CMS is down, the rest of aads.aama.lk keeps working and `/blog` shows a short "not answering" page.
+Visitors read it at **aads.lk/blog**: the AADS site's nginx (`aads/Dockerfile`, `aads/deploy/`) proxies `/blog` and `/_next` to this app. It strips cookies, so drafts can never be shown there; previews work on the CMS address only. If the CMS is down, the rest of aads.lk keeps working and `/blog` shows a short "not answering" page.
 
 Post bodies support headings (H2, H3), lists, quotes, links, images, and two blocks: **Code** (with a filename bar, like the home page's code panel) and **Callout** (note, tip, warning). Reading time is worked out on save.
 
@@ -86,7 +86,7 @@ Commit the new file in `src/migrations/`. Pending migrations run automatically w
 | `DATABASE_URL` | Injected by the Roar database |
 | `S3_ENDPOINT`, `S3_BUCKET`, `S3_REGION`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | Injected by Roar file storage |
 | `PAYLOAD_SECRET` | Set by hand, a long random string |
-| `PAYLOAD_PUBLIC_SERVER_URL` | Optional. Set to `https://cms.aads.aama.lk` once that domain is live |
-| `SITE_URL` | `https://aads.aama.lk`: canonical URLs, nav links, the stylesheet |
-| `CMS_PUBLIC_URL` | Address used for image URLs in blog pages; `https://cms.aads.aama.lk` once DNS is live |
+| `PAYLOAD_PUBLIC_SERVER_URL` | Optional. Set to `https://cms.aads.lk` once that domain is live |
+| `SITE_URL` | `https://aads.lk`: canonical URLs, nav links, the stylesheet |
+| `CMS_PUBLIC_URL` | Address used for image URLs in blog pages; `https://cms.aads.lk` once DNS is live |
 | `CORS_ORIGINS` | Other browser origins, comma separated (the Roar address while DNS is pending) |

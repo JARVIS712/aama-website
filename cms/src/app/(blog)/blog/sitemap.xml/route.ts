@@ -2,7 +2,7 @@ import { categoryURL, payload, postURL, SITE_URL } from '@/lib/blog'
 
 export const dynamic = 'force-dynamic'
 
-/** Blog sitemap. Add https://aads.aama.lk/blog/sitemap.xml to the site's robots.txt. */
+/** Blog sitemap. Add https://aads.lk/blog/sitemap.xml to the site's robots.txt. */
 export async function GET() {
   const p = await payload()
   const [posts, cats] = await Promise.all([

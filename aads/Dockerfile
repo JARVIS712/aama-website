@@ -1,4 +1,4 @@
-# aads.aama.lk on Roar AI: the static site, plus /blog proxied to the AADS CMS.
+# aads.lk on Roar AI: the static site, plus /blog proxied to the AADS CMS.
 # CMS_HOST (env) is the CMS's address; it defaults to its Roar address.
 FROM nginx:1.30-alpine
 COPY deploy/nginx.conf.template /etc/aads/nginx.conf.template

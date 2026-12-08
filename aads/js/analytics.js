@@ -1,4 +1,4 @@
-/* PostHog web analytics for every AADS page (aads.aama.lk). Same PostHog project as
+/* PostHog web analytics for every AADS page (aads.lk). Same PostHog project as
    the group site (aama.lk); events carry site: 'aads' to tell them apart.
    The project key below is PostHog's public client key, meant to ship in pages. */
 (function () {

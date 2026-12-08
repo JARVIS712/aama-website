@@ -368,7 +368,7 @@
       const data = { name, business: f.business.value.trim(), email, phone: f.phone.value.trim(), message: f.message.value.trim(), website: f.website ? f.website.value : '' };
       if (data.website) { btn.textContent = 'Sent'; say('Thanks. We have your message and will be in touch.'); return; } // spam trap
       try {
-        // The CMS inbox (cms.aads.aama.lk), reached through this site's own /api/enquiries.
+        // The CMS inbox (cms.aads.lk), reached through this site's own /api/enquiries.
         // If it does not answer, fall back to Formspree so no enquiry is lost.
         let res = await fetch('/api/enquiries', {
           method: 'POST',

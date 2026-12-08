@@ -1,5 +1,5 @@
 /**
- * Seeds the CMS with the content currently on aads.aama.lk.
+ * Seeds the CMS with the content currently on aads.lk.
  * Run once on an empty database: pnpm seed
  * Skips any collection that already has entries.
  */

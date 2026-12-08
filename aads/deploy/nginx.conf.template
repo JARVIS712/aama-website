@@ -1,4 +1,4 @@
-# aads.aama.lk: static site, with /blog served by the AADS CMS (Payload + Next.js).
+# aads.lk: static site, with /blog served by the AADS CMS (Payload + Next.js).
 # Written to /tmp at start by deploy/start.sh, which fills in __PORT__, __RESOLVER__, __CMS__ and __SCHEME__.
 worker_processes auto;
 pid /tmp/nginx.pid;
@@ -67,7 +67,7 @@ http {
 
     location ~* \.(woff2|svg|png|jpg|webp)$ {
       add_header Cache-Control "public, max-age=604800";
-      # The CMS's own copy of the blog (cms.aads.aama.lk/blog) loads the fonts and stylesheet from here.
+      # The CMS's own copy of the blog (cms.aads.lk/blog) loads the fonts and stylesheet from here.
       add_header Access-Control-Allow-Origin "*";
       try_files $uri =404;
     }

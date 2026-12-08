@@ -6,8 +6,8 @@ This repo holds two sites:
 |---|---|---|
 | `/` (root) | **aama.lk**, the AAMA group landing page | Astro (static) |
 | `politics/` | **politics.aama.lk**, AAMA Politics plus the Budget 2027 explorer | Static HTML with in-browser React |
-| `aads/` | **aads.aama.lk**, AADS | Static HTML |
-| `cms/` | **cms.aads.aama.lk**, Payload CMS for AADS (see `cms/README.md`) | Next.js + Payload, Postgres |
+| `aads/` | **aads.lk**, AADS | Static HTML |
+| `cms/` | **cms.aads.lk**, Payload CMS for AADS (see `cms/README.md`) | Next.js + Payload, Postgres |
 
 ## Group site
 

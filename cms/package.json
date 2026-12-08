@@ -1,7 +1,7 @@
 {
   "name": "aads-cms",
   "version": "1.0.0",
-  "description": "Payload CMS for aads.aama.lk (cms.aads.aama.lk)",
+  "description": "Payload CMS for aads.lk (cms.aads.lk)",
   "license": "MIT",
   "type": "module",
   "scripts": {

@@ -3,12 +3,14 @@ import '@fontsource-variable/inter-tight';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import { site } from '../data/site';
+import { heroUrls } from '../lib/hero';
 
 interface Props {
   title?: string;
+  noindex?: boolean;
   description?: string;
 }
-const { title = 'Aadhi Media Agency (AAMA) | Media and technology in Sri Lanka', description = site.description } = Astro.props;
+const { title = 'Aadhi Media Agency (AAMA) | Media and technology in Sri Lanka', description = site.description, noindex = false } = Astro.props;
 const ogImage = new URL('/og.png', site.url).href;
 const org = {
   '@context': 'https://schema.org',
@@ -33,6 +35,7 @@ const org = {
     { '@type': 'Organization', name: 'Paperly', url: site.paperlyUrl },
   ],
 };
+const [heroFirst] = await heroUrls();
 const canonical = new URL(Astro.url.pathname, site.url).href;
 ---
 <!doctype html>
@@ -42,8 +45,9 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" as="image" href={heroFirst} fetchpriority="high" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#EDF0EE" />
     <meta property="og:type" content="website" />

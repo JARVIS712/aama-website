@@ -1,17 +1,8 @@
 ---
-import { getImage } from 'astro:assets';
 import { companies } from '../data/companies';
-import paperly from '../assets/photos/hero-paperly.jpg';
-import news from '../assets/photos/hero-news.jpg';
-import politics from '../assets/photos/hero-politics.jpg';
-import aads from '../assets/photos/hero-aads.jpg';
-import talks from '../assets/photos/hero-talks.jpg';
+import { heroUrls } from '../lib/hero';
 
-const src = { paperly, news, politics, aads, talks };
-const imgs = await Promise.all(
-  companies.map((c) => getImage({ src: src[c.id], width: 2000, format: 'webp', quality: 78 }))
-);
-const urls = imgs.map((i) => i.src);
+const urls = await heroUrls();
 ---
 <section class="hero wrap" aria-label="Introduction">
   <div class="hero-grid">

@@ -30,9 +30,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       publishedTime: post.publishedAt ?? undefined,
       modifiedTime: post.updatedAt,
-      images: og?.url ? [{ url: abs(og.sizes?.card?.url || og.url)!, alt: og.alt }] : undefined,
+      images: og?.url ? [{ url: abs(og.sizes?.card?.url || og.url)!, alt: og.alt }] : [{ url: `${SITE_URL}/og.png`, width: 1200, height: 630 }],
     },
-    twitter: { card: og ? 'summary_large_image' : 'summary' },
+    twitter: { card: 'summary_large_image' },
   }
 }
 
@@ -55,7 +55,8 @@ export default async function PostPage({ params }: Props) {
     url: `${SITE_URL}${postURL(post.slug)}`,
     image: cover?.url ? abs(cover.url) : undefined,
     author: authors.map((a) => ({ '@type': 'Person', name: a.name })),
-    publisher: { '@type': 'Organization', name: 'Aadhi Digital Services', url: SITE_URL },
+    publisher: { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Aadhi Digital Services', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+    mainEntityOfPage: `${SITE_URL}${postURL(post.slug)}`,
   }
 
   return (

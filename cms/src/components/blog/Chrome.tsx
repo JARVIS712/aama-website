@@ -10,9 +10,19 @@ const mark = (
 )
 
 const links = [
-  ['Services', `${SITE_URL}/#services`],
-  ['How we work', `${SITE_URL}/#fit`],
-  ['Support', `${SITE_URL}/#support`],
+  ['Zoho', `${SITE_URL}/zoho`],
+  ['ERPNext', `${SITE_URL}/erpnext`],
+  ['HR & payroll', `${SITE_URL}/frappe-hr`],
+  ['Websites', `${SITE_URL}/websites`],
+] as const
+
+const services = [
+  ['Zoho', 'zoho'],
+  ['ERPNext', 'erpnext'],
+  ['HR & payroll', 'frappe-hr'],
+  ['Websites & apps', 'websites'],
+  ['AI integration', 'ai-integration'],
+  ['Managed IT', 'managed-it'],
 ] as const
 
 export function Nav() {
@@ -63,18 +73,37 @@ export function Footer() {
         <div className="foot__cols">
           <div>
             <p>Services</p>
-            <a href={`${SITE_URL}/#services`}>Zoho &amp; Frappe</a>
-            <a href={`${SITE_URL}/#services`}>Websites &amp; apps</a>
-            <a href={`${SITE_URL}/#services`}>AI integration</a>
-            <a href={`${SITE_URL}/#services`}>Managed IT</a>
+            {services.map(([t, s]) => (
+              <a key={s} href={`${SITE_URL}/${s}`}>
+                {t}
+              </a>
+            ))}
           </div>
           <div>
-            <p>How we work</p>
-            <a href={`${SITE_URL}/#fit`}>Setup</a>
+            <p>Company</p>
+            <a href={`${SITE_URL}/#fit`}>How we work</a>
             <a href={`${SITE_URL}/#handover`}>Handover</a>
             <a href={`${SITE_URL}/#support`}>Support</a>
             <Link href="/blog">Blog</Link>
             <a href={`${SITE_URL}/#contact`}>Contact</a>
+          </div>
+          <div className="foot__nap">
+            <p>Contact</p>
+            <address>
+              Aadhi Digital Services
+              <br />
+              361/3, Point Pedro Road
+              <br />
+              Atuchuvely
+              <br />
+              Jaffna
+              <br />
+              Sri Lanka
+            </address>
+            <a href="tel:+94721466999">+94 72 146 6999</a>
+            <a href="https://wa.me/94721466999" rel="noopener">
+              WhatsApp us
+            </a>
           </div>
           <div>
             <p>AAMA</p>
@@ -85,7 +114,7 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <p className="foot__c">© {new Date().getFullYear()} Aadhi Digital Services. An AAMA company.</p>
+        <p className="foot__c">© {new Date().getFullYear()} Aadhi Digital Services. Official Zoho reseller. An AAMA company.</p>
       </div>
     </footer>
   )

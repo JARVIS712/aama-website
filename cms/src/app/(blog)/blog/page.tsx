@@ -9,10 +9,10 @@ import type { Post } from '@/payload-types'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Blog | AADS' },
-  description: 'Notes from AADS on Zoho, Frappe and ERPNext, websites, AI and keeping business systems running.',
+  title: { absolute: 'Zoho, ERPNext & IT Guides for Sri Lankan Businesses | AADS Blog' },
+  description: 'Practical guides from AADS on Zoho, ERPNext, payroll, websites and AI for small and medium businesses in Sri Lanka.',
   alternates: { canonical: '/blog' },
-  openGraph: { type: 'website', url: '/blog', title: 'Blog | AADS' },
+  openGraph: { type: 'website', url: '/blog', title: 'Blog | AADS', images: [{ url: '/og.png', width: 1200, height: 630 }] },
 }
 
 type Props = { searchParams: Promise<{ page?: string }> }

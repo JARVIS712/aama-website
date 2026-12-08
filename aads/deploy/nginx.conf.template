@@ -26,6 +26,7 @@ http {
   server {
     listen __PORT__;
     root /usr/share/nginx/html;
+    absolute_redirect off;
     set $cms __CMS__;
 
     # Regex locations match in order: the CMS paths must come before the static-file rules.
@@ -58,12 +59,18 @@ http {
       proxy_set_header Cookie "";            # never forward visitors' cookies to the CMS
       proxy_hide_header Set-Cookie;
       proxy_redirect __SCHEME__://$cms/ /;
+      proxy_hide_header X-Robots-Tag;        # cms.aads.lk is noindex; this copy on aads.lk is the one to index
       proxy_connect_timeout 5s;
       proxy_read_timeout 30s;
       proxy_intercept_errors on;
       error_page 502 503 504 = @cms_down;
     }
-    location / { try_files $uri $uri/ /index.html; }
+    # Clean URLs: /zoho serves zoho.html. Anything else is a real 404, not a copy of the home page.
+    location = / { try_files /index.html =404; }
+    location / { try_files $uri $uri.html =404; }
+    location = /index.html { return 301 /; }
+    location = /404.html { internal; }
+    error_page 404 /404.html;
 
     location ~* \.(woff2|svg|png|jpg|webp)$ {
       add_header Cache-Control "public, max-age=604800";

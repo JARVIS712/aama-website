@@ -34,7 +34,7 @@ const lookup = (s) => {
   return null;
 };
 
-const pages = ['Predictive Analytics.html', 'Sentiment Mapping.html', 'Cyber Infrastructure.html', 'Roadmap.html'];
+const pages = ['predictive-analytics/index.html', 'sentiment-mapping/index.html', 'campaign-cybersecurity/index.html', 'Roadmap.html'];
 const collect = () => {
   const out = []; const push = (t, kind) => { t = (t || '').replace(/\s+/g, ' ').trim(); if (t && /[A-Za-z]{2,}/.test(t)) out.push([t, kind]); };
   push(document.title, 'title');

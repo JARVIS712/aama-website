@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="foot-col">
         <h4>Digital Services</h4>
-        {services.map((s) => <a href="#services">{s.key}</a>)}
+        {services.map((s) => <a href={s.href}>{s.key}</a>)}
       </div>
       <div class="foot-col">
         <h4>Group</h4>
@@ -26,6 +26,7 @@ const year = new Date().getFullYear();
         <a href="#how">How we work</a>
         <a href="#contact">Contact</a>
         <a href={site.politicsUrl}>politics.aama.lk</a>
+        <a href={site.aadsUrl}>aads.lk</a>
         <a href={site.paperlyUrl} target="_blank" rel="noopener">paperly.academy</a>
       </div>
       <div class="foot-col">

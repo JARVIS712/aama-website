@@ -396,7 +396,9 @@ main, .foot { position: relative; z-index: 1; }
 
 .spec { display: grid; grid-template-columns: repeat(3, calc(var(--size) * 4)); border-bottom: 1px solid var(--line); }
 .spec > div { display: grid; grid-template-columns: calc(var(--size) * 1.3) 1fr; padding: var(--space) var(--space) var(--space) 0; min-height: var(--size); }
-.spec .k { padding-left: var(--space); font-weight: 500; }
+.spec .k { padding-left: var(--space); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.spec a.k:hover { color: var(--green, #1D3B3A); }
+.services-go { padding: var(--space) 0 0 var(--space); }
 .spec .v { color: var(--muted); max-width: 22em; padding-left: var(--space); }
 
 /* ---------- CTA ---------- */

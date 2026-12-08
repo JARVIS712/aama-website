@@ -99,7 +99,9 @@ export const companies: Company[] = [
       'IT services, websites and apps, and AI integration for small and medium businesses.',
     audience: 'Small and medium businesses',
     does: 'Zoho, Frappe, web, apps and AI',
-    href: '#services',
+    href: 'https://aads.lk',
+    external: true,
+    site: 'aads.lk',
     heroAlt: 'Cabled server racks in a data room',
     frames: [
       { kind: 'product', title: 'Automated', note: 'Invoice approvals', x: 4, y: 3, w: 3, h: 1 },
@@ -178,14 +180,17 @@ export const platforms = {
 export const services = [
   {
     key: 'IT services',
+    href: 'https://aads.lk/managed-it',
     text: 'Zoho subscriptions, Frappe and ERPNext integrations, and managed IT for day-to-day operations.',
   },
   {
     key: 'Web & apps',
+    href: 'https://aads.lk/websites',
     text: 'Websites and applications for small and medium companies, at a price that makes sense.',
   },
   {
     key: 'AI integration',
+    href: 'https://aads.lk/ai-integration',
     text: 'AI automations, workflow management, custom AI applications and chatbots.',
   },
 ];

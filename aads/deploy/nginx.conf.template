@@ -29,6 +29,9 @@ http {
     absolute_redirect off;
     set $cms __CMS__;
 
+    # aads.aama.lk was the first address: send it, and every path on it, to aads.lk for good.
+    if ($host = aads.aama.lk) { return 301 https://aads.lk$request_uri; }
+
     # Regex locations match in order: the CMS paths must come before the static-file rules.
     location = /blog/preview { return 404; }
     # The contact form posts here; only this one API endpoint, only POST, is passed to the CMS.

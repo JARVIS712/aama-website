@@ -5,7 +5,7 @@ export const site = {
   legalName: 'Aadhi Media Agency',
   tagline: 'A group of companies across media, education, technology and public life.',
   description:
-    'AAMA is a Sri Lankan group of companies across media, education, technology and public life: Paperly, AAMA News, AAMA Politics, Aadhi Digital Services and Janakan Talks.',
+    'AAMA is a Sri Lankan group of companies in media, education, technology and public life: Paperly, AAMA News, AAMA Politics, AADS and Janakan Talks.',
   url: 'https://aama.lk',
   // TODO: confirm the public contact address.
   email: 'hello@aama.lk',
@@ -13,6 +13,7 @@ export const site = {
   office: ['Colombo', 'Sri Lanka'],
   politicsUrl: 'https://politics.aama.lk',
   paperlyUrl: 'https://paperly.academy',
+  aadsUrl: 'https://aads.lk',
 };
 
 export const nav = [

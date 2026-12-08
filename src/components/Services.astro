@@ -1,5 +1,6 @@
 ---
 import { services } from '../data/companies';
+import { site } from '../data/site';
 const G = '#1D3B3A';
 ---
 <section class="services wrap" id="services">
@@ -52,6 +53,7 @@ const G = '#1D3B3A';
   </div>
 
   <div class="spec">
-    {services.map((s) => <div><span class="k">{s.key}</span><span class="v">{s.text}</span></div>)}
+    {services.map((s) => <div><a class="k" href={s.href}>{s.key}</a><span class="v">{s.text}</span></div>)}
   </div>
+  <p class="services-go"><a class="link" href={site.aadsUrl}>Visit aads.lk</a></p>
 </section>

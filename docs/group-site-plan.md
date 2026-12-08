@@ -20,7 +20,7 @@ AAMA (parent) has five companies:
 2. **AAMA News**: AI news engine that aggregates sources and produces neutral stories.
 3. **AAMA Politics**: campaign engineering, cybersecurity and predictive analysis (politics.aama.lk).
 4. **Aadhi Digital Services (AADS)**: IT services (Zoho, Frappe, managed IT), web and app design, AI integration.
-5. **Janakan Talks**: podcast by co-founder Janakan Sivanyanam.
+5. **Janakan Talks**: podcast by co-founder Janakan Sivagnanam.
 
 These fall into three sectors: **Media** (News, Talks), **Technology** (Paperly, AADS) and **Public life** (Politics).
 

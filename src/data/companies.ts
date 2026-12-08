@@ -115,7 +115,7 @@ export const companies: Company[] = [
     short: 'Talks',
     kind: 'media',
     summary:
-      'A podcast by co-founder Janakan Sivagnanam on politics, society and technology.',
+      'A podcast hosted by Janakan Sivagnanam on politics, society and everyday life.',
     audience: 'Listeners',
     does: 'Long-form conversations',
     href: '/talks/',

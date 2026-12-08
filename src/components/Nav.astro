@@ -4,7 +4,7 @@ import { nav, site } from '../data/site';
 ---
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="logo" href="#top" aria-label={`${site.name} home`}>
+    <a class="logo" href="/" aria-label={`${site.name} home`}>
       <Logo />
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
@@ -12,8 +12,8 @@ import { nav, site } from '../data/site';
     </button>
     <nav class="nav-links" id="nav-links" aria-label="Primary">
       {nav.map((n) => <a href={n.href}>{n.label}</a>)}
-      <a class="btn nav-m" href="#contact" data-ph="cta_clicked" data-ph-location="mobile_menu">Work with us</a>
+      <a class="btn nav-m" href="/contact/" data-ph="cta_clicked" data-ph-location="mobile_menu">Work with us</a>
     </nav>
-    <a class="btn btn--line nav-cta" href="#contact" data-ph="cta_clicked" data-ph-location="nav">Work with us</a>
+    <a class="btn btn--line nav-cta" href="/contact/" data-ph="cta_clicked" data-ph-location="nav">Work with us</a>
   </div>
 </header>

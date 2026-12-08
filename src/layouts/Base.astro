@@ -8,9 +8,10 @@ import { heroUrls } from '../lib/hero';
 interface Props {
   title?: string;
   noindex?: boolean;
+  schema?: Record<string, unknown>;
   description?: string;
 }
-const { title = 'Aadhi Media Agency (AAMA) | Media and technology in Sri Lanka', description = site.description, noindex = false } = Astro.props;
+const { title = 'Aadhi Media Agency (AAMA) | Media and technology in Sri Lanka', description = site.description, noindex = false, schema } = Astro.props;
 const ogImage = new URL('/og.png', site.url).href;
 const org = {
   '@context': 'https://schema.org',
@@ -33,6 +34,8 @@ const org = {
     { '@type': 'Organization', name: 'AAMA Politics', url: site.politicsUrl },
     { '@type': 'Organization', name: 'Aadhi Digital Services', alternateName: 'AADS', url: site.aadsUrl },
     { '@type': 'Organization', name: 'Paperly', url: site.paperlyUrl },
+    { '@type': 'Organization', name: 'AAMA News', url: `${site.url}/news/` },
+    { '@type': 'Organization', name: 'Janakan Talks', url: `${site.url}/talks/` },
   ],
 };
 const [heroFirst] = await heroUrls();
@@ -61,6 +64,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
     <meta property="og:image:alt" content="AAMA Group logo" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })} />}
     <script is:inline>
       // Grid unit: 12 equal columns with side margins that scale with the viewport.
       (function () {
@@ -82,5 +86,8 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       <div class="gridlines" aria-hidden="true"></div>
       <slot />
     </div>
+    <script>
+      import '../scripts/main.ts';
+    </script>
   </body>
 </html>

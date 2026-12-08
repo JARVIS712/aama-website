@@ -63,7 +63,7 @@ export const companies: Company[] = [
     summary: 'An AI news engine that compiles many sources into accurate, neutral stories.',
     audience: 'Readers',
     does: 'Many sources, one neutral story',
-    href: '#people',
+    href: '/news/',
     heroAlt: 'A stack of folded newspapers',
     frames: [
       { kind: 'product', title: 'Sources', note: 'Gathered and compared', x: 6, y: 3, w: 2, h: 1 },
@@ -118,7 +118,7 @@ export const companies: Company[] = [
       'A podcast by co-founder Janakan Sivanyanam on politics, society and technology.',
     audience: 'Listeners',
     does: 'Long-form conversations',
-    href: '#people',
+    href: '/talks/',
     heroAlt: 'A studio microphone in a dark room',
     frames: [
       { kind: 'media', title: 'On air', note: 'Politics and society', x: 7, y: 2, w: 2, h: 2 },

@@ -1,0 +1,13 @@
+---
+import { site } from '../data/site';
+interface Props { title: string; text: string; subject?: string }
+const { title, text, subject = 'Hello AAMA' } = Astro.props;
+---
+<section class="sp-cta wrap">
+  <div class="dlines" aria-hidden="true"></div>
+  <h2 class="d">{title}</h2>
+  <div class="sp-cta-r">
+    <p class="m">{text}</p>
+    <a class="btn sp-cta-btn" href={`mailto:${site.email}?subject=${encodeURIComponent(subject)}`} data-ph="cta_clicked" data-ph-location="page_cta">{site.email}</a>
+  </div>
+</section>

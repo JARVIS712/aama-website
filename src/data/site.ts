@@ -7,7 +7,6 @@ export const site = {
   description:
     'AAMA is a Sri Lankan group of companies in media, education, technology and public life: Paperly, AAMA News, AAMA Politics, AADS and Janakan Talks.',
   url: 'https://aama.lk',
-  // TODO: confirm the public contact address.
   email: 'hello@aama.lk',
   // Matches the verified Google Business Profile.
   office: ['361, 3 Jaffna-Point Pedro Road', 'Atchuvely 40000', 'Sri Lanka'],
@@ -19,9 +18,9 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Companies', href: '#group' },
-  { label: 'Who we serve', href: '#people' },
-  { label: 'Digital Services', href: '#services' },
-  { label: 'How we work', href: '#how' },
+  { label: 'Companies', href: '/#group' },
+  { label: 'Who we serve', href: '/#people' },
+  { label: 'Digital Services', href: '/#services' },
+  { label: 'About', href: '/about/' },
   { label: 'Politics', href: site.politicsUrl },
 ];

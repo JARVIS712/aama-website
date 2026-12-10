@@ -1,13 +1,18 @@
 # AAMA
 
-This repo holds two sites:
+This repo holds **aama.lk**, the AAMA group landing page (Astro, static), and for now the AADS CMS.
 
 | Folder | Site | Stack |
 |---|---|---|
 | `/` (root) | **aama.lk**, the AAMA group landing page | Astro (static) |
-| `politics/` | **politics.aama.lk**, AAMA Politics plus the Budget 2027 explorer | Static HTML with in-browser React |
-| `aads/` | **aads.lk**, AADS | Static HTML |
 | `cms/` | **cms.aads.lk**, Payload CMS for AADS (see `cms/README.md`) | Next.js + Payload, Postgres |
+
+The other sites have their own repos:
+
+- **politics.aama.lk**: [JARVIS712/aama-politics](https://github.com/JARVIS712/aama-politics)
+- **aads.lk** and its CMS: [JARVIS712/aads-website](https://github.com/JARVIS712/aads-website)
+
+`cms/` is also in aads-website, but the live Roar app `aama-aads-cms` still deploys from this repo, so CMS changes go here until that app moves. Keep the two copies in sync.
 
 ## Group site
 
@@ -24,11 +29,6 @@ npm run build    # outputs dist/
 - Photos: `src/assets/photos/`. These are Unsplash placeholders, optimised to WebP at build time. Replace a file with one of the same name to swap it.
 
 The plan and the open items are in `docs/group-site-plan.md`.
-
-## Deploying on Vercel
-
-- **aama.lk**: project root = repo root (`vercel.json` sets Astro).
-- **politics.aama.lk**: a second project with Root Directory = `politics` and no build step.
 
 ## Analytics (PostHog)
 

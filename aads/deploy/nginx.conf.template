@@ -61,7 +61,12 @@ http {
       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
       proxy_set_header Cookie "";            # never forward visitors' cookies to the CMS
       proxy_hide_header Set-Cookie;
+      # The CMS answers on several addresses, and Roar redirects its roarai.app one to its main domain.
+      # Keep any redirect on this site, so visitors never land on the CMS domain.
       proxy_redirect __SCHEME__://$cms/ /;
+      proxy_redirect https://cms.aads.lk/ /;
+      proxy_redirect https://cms.aads.aama.lk/ /;
+      proxy_redirect https://aama-aads-cms-9dca.roarai.app/ /;
       proxy_hide_header X-Robots-Tag;        # cms.aads.lk is noindex; this copy on aads.lk is the one to index
       proxy_connect_timeout 5s;
       proxy_read_timeout 30s;

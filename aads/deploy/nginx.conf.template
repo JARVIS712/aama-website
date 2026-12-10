@@ -59,6 +59,7 @@ http {
       proxy_set_header X-Forwarded-Host $host;
       proxy_set_header X-Forwarded-Proto https;
       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-AADS-Proxy aads.lk; # tells the CMS this request came through aads.lk, so it serves instead of redirecting here
       proxy_set_header Cookie "";            # never forward visitors' cookies to the CMS
       proxy_hide_header Set-Cookie;
       # The CMS answers on several addresses, and Roar redirects its roarai.app one to its main domain.

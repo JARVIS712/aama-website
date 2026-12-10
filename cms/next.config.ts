@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
 
     return webpackConfig
   },
-  // cms.aads.lk is a second copy of the blog; aads.lk/blog is the one to index. The AADS nginx
+  // aads.lk/blog is the one to index; src/proxy.ts 301s cms.aads.lk/blog there. The AADS nginx
   // strips this header from the pages it proxies.
   async headers() {
     return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]

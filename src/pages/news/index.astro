@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
+import PageCta from '../../components/PageCta.astro';
+import { site } from '../../data/site';
+import photo from '../../assets/photos/co-news.jpg';
+
+const schema = {
+  '@type': 'WebPage',
+  name: 'AAMA News',
+  url: `${site.url}/news/`,
+  description: 'AAMA News is an AI-managed news platform for Sri Lanka that gathers reporting from many outlets and ranks it for bias, truthfulness and accuracy.',
+  about: { '@type': 'Organization', name: 'AAMA News', parentOrganization: { '@type': 'Organization', name: 'AAMA', url: site.url } },
+  breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'AAMA', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'AAMA News', item: `${site.url}/news/` },
+  ] },
+};
+---
+<Base
+  title="AAMA News | AI-curated news for Sri Lanka, without the spin"
+  description="AAMA News gathers reporting from news platforms across Sri Lanka, ranks it for bias, truthfulness and accuracy, and brings the facts into one place."
+  schema={schema}
+>
+  <Nav />
+  <main id="main">
+    <PageHead
+      label="AAMA News"
+      kind="media"
+      title="The news, without the spin."
+      lede="AAMA News is an AI-managed news platform. It gathers reporting from news platforms across Sri Lanka and brings it together in one place, so you get the information without the propaganda."
+      photo={photo}
+      alt="A vintage typewriter with a sheet of paper reading News"
+    />
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">Why it exists</h2>
+      <div class="sp-body">
+        <p>The same event is often reported ten different ways. Each outlet chooses its own angle, its own words and its own omissions, and readers are left to work out what actually happened.</p>
+        <p>AAMA News does that work for you. It reads across the outlets, weighs each report, and puts the best-supported facts first: raw, unpolished news that tells you what happened rather than what to think.</p>
+      </div>
+    </section>
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">How it works</h2>
+      <ol class="sp-cards">
+        <li><span class="num">01</span><h3 class="m">Gather</h3><p>Articles are collected from news platforms across the country as they are published.</p></li>
+        <li><span class="num">02</span><h3 class="m">Rank</h3><p>Each article is scored for bias, truthfulness and accuracy, and compared with other reports of the same event.</p></li>
+        <li><span class="num">03</span><h3 class="m">Consolidate</h3><p>The reporting is brought together in one place, with the most reliable accounts at the top.</p></li>
+      </ol>
+    </section>
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">What you can read</h2>
+      <div class="sp-cards">
+        <div><h3 class="m">Ranked news</h3><p>Stories from every major outlet in one feed, ordered by how reliable the reporting is, not by who shouts loudest.</p></div>
+        <div><h3 class="m">Exclusive articles</h3><p>Pieces by renowned journalists, published only on AAMA News.</p></div>
+        <div><span class="tag">Coming</span><h3 class="m">News archives</h3><p>Old newspapers and past news coverage, to browse and look back on.</p></div>
+      </div>
+    </section>
+
+    <PageCta
+      title="Write for AAMA News."
+      text="Journalists, publishers and partners: tell us what you would like to work on together."
+      subject="AAMA News"
+    />
+  </main>
+  <Footer />
+</Base>

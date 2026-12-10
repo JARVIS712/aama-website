@@ -1,0 +1,28 @@
+---
+// Opening block of an inner page: label, headline, lead, and an optional photo band.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { Kind } from '../data/companies';
+
+interface Props {
+  label: string;
+  kind?: Kind;
+  title: string;
+  lede: string;
+  photo?: ImageMetadata;
+  alt?: string;
+}
+const { label, kind = 'media', title, lede, photo, alt = '' } = Astro.props;
+const img = photo ? await getImage({ src: photo, width: 1600, format: 'webp', quality: 64 }) : null;
+---
+<section class="sp-head wrap">
+  <p class="eyebrow sp-label"><i class={`gl gl--${kind}`}></i>{label}</p>
+  <h1 class="d">{title}</h1>
+  <p class="m sp-lede">{lede}</p>
+</section>
+{img && (
+  <div class="sp-photo wrap grade" role="img" aria-label={alt}>
+    <div class="bg" style={`background-image:url(${img.src})`}></div>
+    <div class="lines"></div>
+  </div>
+)}

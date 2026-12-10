@@ -1,0 +1,77 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
+import PageCta from '../../components/PageCta.astro';
+import { site } from '../../data/site';
+import { companies } from '../../data/companies';
+import photo from '../../assets/photos/cta-sigiriya.jpg';
+
+const schema = {
+  '@type': 'AboutPage',
+  name: 'About AAMA',
+  url: `${site.url}/about/`,
+  mainEntity: { '@type': 'Organization', name: 'AAMA', legalName: 'Aadhi Media Agency (Pvt) Ltd', url: site.url },
+};
+---
+<Base
+  title="About AAMA | Aadhi Media Agency, Sri Lanka"
+  description="AAMA (Aadhi Media Agency) is a Sri Lankan group of five companies in media, education, technology and politics, based in Atchuvely in the north of Sri Lanka."
+  schema={schema}
+>
+  <Nav />
+  <main id="main">
+    <PageHead
+      label="About AAMA"
+      kind="product"
+      title="Building an informed nation."
+      lede="AAMA, short for Aadhi Media Agency, is a Sri Lankan group of companies in media, education, technology and public life. We are based in Atchuvely, in the north of the island, and work for people across the country."
+      photo={photo}
+      alt="Sigiriya rock rising above forest in morning mist"
+    />
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">What we do</h2>
+      <div class="sp-body">
+        <p>Each AAMA company does one job well: helping students prepare for exams, giving readers news without the spin, giving campaigns modern tools, giving businesses working IT, and giving people long conversations worth listening to.</p>
+        <p>They share one engineering base and one aim: a better-informed Sri Lanka, where people can find the facts, learn, decide and get things done.</p>
+      </div>
+    </section>
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">The companies</h2>
+      <div class="sp-cards sp-cards--co">
+        {companies.map((c) => (
+          <a href={c.href} data-ph="company_clicked" data-ph-company={c.id} data-ph-location="about" {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>
+            <span class="num"><i class={`gl gl--${c.kind}`}></i> {c.site ?? `aama.lk${c.href}`}</span>
+            <h3 class="m">{c.name}</h3>
+            <p>{c.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">How we work</h2>
+      <ol class="sp-cards">
+        <li><span class="num">01</span><h3 class="m">Listen</h3><p>We learn how the work actually runs today.</p></li>
+        <li><span class="num">02</span><h3 class="m">Build</h3><p>The right AAMA company designs and builds it.</p></li>
+        <li><span class="num">03</span><h3 class="m">Run</h3><p>We stay on after launch to keep it working.</p></li>
+      </ol>
+    </section>
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">Company details</h2>
+      <dl class="sp-dl">
+        <div><dt>Legal name</dt><dd>Aadhi Media Agency (Pvt) Ltd</dd></div>
+        <div><dt>Office</dt><dd>{site.office.join(', ')}</dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href={`tel:${site.phoneIntl}`}>{site.phone}</a></dd></div>
+      </dl>
+    </section>
+
+    <PageCta title="Work with us." text="Bring one problem. We'll match it to the right AAMA company." subject="Working with AAMA" />
+  </main>
+  <Footer />
+</Base>

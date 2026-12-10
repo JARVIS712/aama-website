@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+<Base title="Page not found | AAMA" description="This page does not exist on aama.lk." noindex>
+  <Nav />
+  <main id="main" class="wrap nf">
+    <p class="m nf-code">404</p>
+    <h1 class="d">This page is not here.</h1>
+    <p class="nf-p">The address may be old or mistyped. Start from the homepage, or go straight to one of our companies.</p>
+    <div class="actions">
+      <a class="btn" href="/">Go to the homepage</a>
+      <a class="link" href={site.politicsUrl}>AAMA Politics</a>
+      <a class="link" href={site.aadsUrl}>aads.lk</a>
+      <a class="link" href={site.paperlyUrl}>Paperly</a>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .nf { padding: clamp(64px, 10vw, 160px) var(--space) clamp(80px, 12vw, 200px); }
+  .nf-code { color: var(--muted); margin: 0 0 16px; }
+  .nf h1 { margin: 0 0 20px; font-size: clamp(40px, 6vw, 96px); line-height: 1; }
+  .nf-p { max-width: 34em; font-size: 19px; color: var(--muted); margin: 0 0 36px; }
+  .nf .actions { flex-wrap: wrap; }
+</style>

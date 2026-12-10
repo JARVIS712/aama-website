@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site } from '../../data/site';
+
+const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Aadhi Media Agency, Atchuvely');
+const schema = {
+  '@type': 'ContactPage',
+  name: 'Contact AAMA',
+  url: `${site.url}/contact/`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: 'AAMA',
+    legalName: 'Aadhi Media Agency (Pvt) Ltd',
+    url: site.url,
+    email: site.email,
+    telephone: site.phoneIntl,
+    address: { '@type': 'PostalAddress', streetAddress: '361, 3 Jaffna-Point Pedro Road', addressLocality: 'Atchuvely', postalCode: '40000', addressCountry: 'LK' },
+  },
+};
+---
+<Base
+  title="Contact AAMA | Aadhi Media Agency, Atchuvely, Sri Lanka"
+  description="Email hello@aama.lk or call 072 127 1999. AAMA (Aadhi Media Agency), 361, 3 Jaffna-Point Pedro Road, Atchuvely 40000, Sri Lanka."
+  schema={schema}
+>
+  <Nav />
+  <main id="main">
+    <PageHead
+      label="Contact"
+      kind="service"
+      title="Talk to us."
+      lede="Tell us what you need to get done. Email is the quickest way to reach us; we'll put you in touch with the right AAMA company."
+    />
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">Reach us</h2>
+      <dl class="sp-dl">
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`} data-ph="cta_clicked" data-ph-location="contact_page_email">{site.email}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href={`tel:${site.phoneIntl}`} data-ph="cta_clicked" data-ph-location="contact_page_phone">{site.phone}</a></dd></div>
+        <div><dt>Office</dt><dd>{site.office.join(', ')}<br /><a href={maps} target="_blank" rel="noopener">Open in Google Maps</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">Where to go</h2>
+      <div class="sp-cards sp-cards--co">
+        <a href={site.politicsUrl}><span class="num"><i class="gl gl--service"></i> politics.aama.lk</span><h3 class="m">Political campaigns</h3><p>Forecasting, sentiment tracking and campaign security, from AAMA Politics.</p></a>
+        <a href={site.aadsUrl}><span class="num"><i class="gl gl--service"></i> aads.lk</span><h3 class="m">IT, websites and AI</h3><p>Zoho, Frappe, websites, apps and AI integration for businesses, from AADS.</p></a>
+        <a href={site.paperlyUrl} target="_blank" rel="noopener"><span class="num"><i class="gl gl--product"></i> paperly.academy</span><h3 class="m">Exam practice</h3><p>O/L and A/L exam practice, marking and revision, from Paperly.</p></a>
+        <a href="/news/"><span class="num"><i class="gl gl--media"></i> aama.lk/news/</span><h3 class="m">News and journalism</h3><p>Write for AAMA News, or talk to us about a partnership.</p></a>
+        <a href="/talks/"><span class="num"><i class="gl gl--media"></i> aama.lk/talks/</span><h3 class="m">Be on the podcast</h3><p>Suggest a guest or a story for Janakan Talks.</p></a>
+        <a href={`mailto:${site.email}`}><span class="num"><i class="gl gl--product"></i> {site.email}</span><h3 class="m">Anything else</h3><p>Not sure who to ask? Email us and we'll find the right person.</p></a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,59 @@
+---
+import { services } from '../data/companies';
+import { site } from '../data/site';
+const G = '#1D3B3A';
+---
+<section class="services wrap" id="services">
+  <div class="head head--flip rv">
+    <p class="m">Aadhi Digital Services (AADS) is AAMA's technology arm. It handles IT, websites and AI for small and medium businesses, at prices that make sense.</p>
+    <h2 class="d">Digital services<br />for growing teams.</h2>
+  </div>
+
+  <div class="flow rv">
+    <div class="flow-map">
+      <svg class="flow-lines" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke={G} stroke-width="1.5" vector-effect="non-scaling-stroke">
+          <path d="M250,200 H450" />
+          <path d="M750,200 H950" />
+          <path d="M750,200 H858 Q875,200 875,183 V107 Q875,90 892,90 H950" />
+          <path d="M750,200 H858 Q875,200 875,217 V293 Q875,310 892,310 H950" />
+          <path d="M600,140 V170" stroke-dasharray="2 4" />
+          <path d="M600,230 V260" stroke-dasharray="2 4" />
+        </g>
+        <g fill="#E0E8E5" stroke={G} stroke-width="1.5">
+          <circle cx="250" cy="200" r="4.5" /><circle cx="450" cy="200" r="4.5" />
+          <circle cx="750" cy="200" r="4.5" /><circle cx="875" cy="200" r="4.5" />
+          <circle cx="950" cy="90" r="4.5" /><circle cx="950" cy="200" r="4.5" /><circle cx="950" cy="310" r="4.5" />
+        </g>
+        <g fill="#2F8F76" class="pulses">
+          <circle r="4" opacity="0"><animateMotion dur="2.8s" repeatCount="indefinite" path="M250,200 H450" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" /><animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.7;.8;1" /></circle>
+          <circle r="4" opacity="0"><animateMotion dur="4.2s" begin="1.2s" repeatCount="indefinite" path="M750,200 H858 Q875,200 875,183 V107 Q875,90 892,90 H950" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" /><animate attributeName="opacity" dur="4.2s" begin="1.2s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.7;.8;1" /></circle>
+          <circle r="4" opacity="0"><animateMotion dur="4.2s" begin="2.6s" repeatCount="indefinite" path="M750,200 H950" keyPoints="0;1;1" keyTimes="0;.6;1" calcMode="linear" /><animate attributeName="opacity" dur="4.2s" begin="2.6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.6;.7;1" /></circle>
+          <circle r="4" opacity="0"><animateMotion dur="4.2s" begin="4s" repeatCount="indefinite" path="M750,200 H858 Q875,200 875,217 V293 Q875,310 892,310 H950" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" /><animate attributeName="opacity" dur="4.2s" begin="4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.7;.8;1" /></circle>
+        </g>
+      </svg>
+
+      <div class="nd-box" style="--x:.5;--y:1.6;--w:2;--h:.8">Your business</div>
+
+      <div class="bound" style="--x:4;--y:.5;--w:4;--h:3"><span class="bound-tag"><i class="gl gl--service"></i>Aadhi Digital Services</span></div>
+      <div class="nd-box" style="--x:4.5;--y:.8;--w:3;--h:.6">IT services<small>Zoho · Frappe · Managed IT</small></div>
+      <div class="nd-box nd-box--on" style="--x:4.5;--y:1.7;--w:3;--h:.6">AI integration<small>Automations · Chatbots</small></div>
+      <div class="nd-box" style="--x:4.5;--y:2.6;--w:3;--h:.6">Web &amp; apps<small>Sites · Applications</small></div>
+
+      <div class="nd-box" style="--x:9.5;--y:.6;--w:2;--h:.6">Systems that connect</div>
+      <div class="nd-box" style="--x:9.5;--y:1.7;--w:2;--h:.6">Work that runs itself</div>
+      <div class="nd-box" style="--x:9.5;--y:2.8;--w:2;--h:.6">A site customers use</div>
+    </div>
+
+    <div class="flow-caps">
+      <div style="--x:.5;--w:3"><h3 class="m">You bring the problem.</h3><p>Slow tools, manual steps, no website.</p></div>
+      <div style="--x:4;--w:4.5"><h3 class="m">AADS builds the fix.</h3><p>Set up, integrated and supported by one team.</p></div>
+      <div style="--x:9.5;--w:2.5"><h3 class="m">Your team gets time back.</h3><p>For the work only people can do.</p></div>
+    </div>
+  </div>
+
+  <div class="spec">
+    {services.map((s) => <div><a class="k" href={s.href}>{s.key}</a><span class="v">{s.text}</span></div>)}
+  </div>
+  <p class="services-go"><a class="link" href={site.aadsUrl}>Visit aads.lk</a></p>
+</section>

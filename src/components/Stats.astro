@@ -1,0 +1,24 @@
+---
+import { companies } from '../data/companies';
+---
+<section class="stats wrap rv" aria-label="AAMA in numbers">
+  <div class="stats-grid">
+    <div class="guide guide--cap" aria-hidden="true"></div>
+    <div class="guide guide--base" aria-hidden="true"></div>
+    <div class="stat">
+      <div class="d">5</div>
+      <p>Companies across media, education, technology and public life.</p>
+      <div class="viz" aria-hidden="true">{companies.map((c) => <i class={`gl gl--${c.kind}`}></i>)}</div>
+    </div>
+    <div class="stat">
+      <div class="d">3</div>
+      <p>Kinds of work: products people use, media people trust, and services businesses rely on.</p>
+      <div class="viz" aria-hidden="true"><i class="gl gl--product"></i><i class="gl gl--media"></i><i class="gl gl--service"></i></div>
+    </div>
+    <div class="stat">
+      <div class="d">1</div>
+      <p>Technology arm, Aadhi Digital Services, for IT, web and AI work.</p>
+      <div class="viz viz--bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>

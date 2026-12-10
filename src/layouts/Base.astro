@@ -1,0 +1,93 @@
+---
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { site } from '../data/site';
+import { heroUrls } from '../lib/hero';
+
+interface Props {
+  title?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
+  description?: string;
+}
+const { title = 'Aadhi Media Agency (AAMA) | Media and technology in Sri Lanka', description = site.description, noindex = false, schema } = Astro.props;
+const ogImage = new URL('/og.png', site.url).href;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'AAMA',
+  alternateName: [site.legalName, 'AAMA Group'],
+  url: site.url,
+  logo: new URL('/favicon.png', site.url).href,
+  description: site.description,
+  legalName: 'Aadhi Media Agency (Pvt) Ltd',
+  telephone: site.phoneIntl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '361, 3 Jaffna-Point Pedro Road',
+    addressLocality: 'Atchuvely',
+    postalCode: '40000',
+    addressCountry: 'LK',
+  },
+  subOrganization: [
+    { '@type': 'Organization', name: 'AAMA Politics', url: site.politicsUrl },
+    { '@type': 'Organization', name: 'Aadhi Digital Services', alternateName: 'AADS', url: site.aadsUrl },
+    { '@type': 'Organization', name: 'Paperly', url: site.paperlyUrl },
+    { '@type': 'Organization', name: 'AAMA News', url: `${site.url}/news/` },
+    { '@type': 'Organization', name: 'Janakan Talks', url: `${site.url}/talks/` },
+  ],
+};
+const [heroFirst] = await heroUrls();
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preload" as="image" href={heroFirst} fetchpriority="high" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#EDF0EE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="AAMA" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="AAMA Group logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', ...schema })} />}
+    <script is:inline>
+      // Grid unit: 12 equal columns with side margins that scale with the viewport.
+      (function () {
+        var r = document.documentElement;
+        r.classList.add('js');
+        function setU() {
+          var w = r.clientWidth;
+          var m = w >= 1800 ? (w - 1680) / 2 : Math.max(16, Math.min(56, w * 0.039));
+          r.style.setProperty('--size', Math.floor((w - 2 * m) / 12) + 'px');
+        }
+        setU();
+        window.addEventListener('resize', setU);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page" id="top">
+      <div class="gridlines" aria-hidden="true"></div>
+      <slot />
+    </div>
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

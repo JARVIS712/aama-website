@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aads.lk/sitemap.xml
+Sitemap: https://aads.lk/blog/sitemap.xml

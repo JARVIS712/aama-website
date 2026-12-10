@@ -1,0 +1,59 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageHead from '../../components/PageHead.astro';
+import PageCta from '../../components/PageCta.astro';
+import { site } from '../../data/site';
+import photo from '../../assets/photos/co-talks.jpg';
+
+const schema = {
+  '@type': 'PodcastSeries',
+  name: 'Janakan Talks',
+  url: `${site.url}/talks/`,
+  description: 'A Sri Lankan lifestyle podcast hosted by Janakan Sivagnanam: political and social issues, comedy and fun interviews, and older people sharing memories of their time.',
+  author: { '@type': 'Person', name: 'Janakan Sivagnanam' },
+  publisher: { '@type': 'Organization', name: 'AAMA', url: site.url },
+};
+---
+<Base
+  title="Janakan Talks | A Sri Lankan podcast on politics, society and life"
+  description="Janakan Talks is a lifestyle podcast from Sri Lanka: political and social issues, comedy and fun interviews, and older people sharing memories of their time."
+  schema={schema}
+>
+  <Nav />
+  <main id="main">
+    <PageHead
+      label="Janakan Talks"
+      kind="media"
+      title="Long conversations, and a few laughs."
+      lede="Janakan Talks is a lifestyle podcast hosted by Janakan Sivagnanam. Political and social issues one week, comedy and fun interviews the next, and memories from people who lived through times most of us only read about."
+      photo={photo}
+      alt="A microphone on a stand in a dim studio"
+    />
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">What we talk about</h2>
+      <div class="sp-cards">
+        <div><span class="num">01</span><h3 class="m">Politics and society</h3><p>Open conversations on the political and social issues that shape life in Sri Lanka.</p></div>
+        <div><span class="num">02</span><h3 class="m">Comedy and fun</h3><p>Lighter episodes and fun interviews, with guests who are good company.</p></div>
+        <div><span class="num">03</span><h3 class="m">Memories</h3><p>Older people share what life was like in their time, so those stories are recorded before they are lost.</p></div>
+      </div>
+    </section>
+
+    <section class="sp-sec wrap rv">
+      <h2 class="m">The format</h2>
+      <div class="sp-body">
+        <p>Episodes are long-form. Guests have time to tell the whole story and say what they really think, without being cut down to a soundbite.</p>
+        <p>It is a lifestyle podcast in the widest sense: one conversation might be about an election, the next about growing up, the next just for fun.</p>
+      </div>
+    </section>
+
+    <PageCta
+      title="Be a guest."
+      text="Have a story to tell, or know someone who should be on the show? Get in touch."
+      subject="Janakan Talks guest"
+    />
+  </main>
+  <Footer />
+</Base>

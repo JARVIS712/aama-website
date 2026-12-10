@@ -1,5 +1,5 @@
-# aama.lk (the Astro group site) on Roar AI. The other sites in this repo
-# (politics/, aads/, cms/) are separate apps with their own build settings.
+# aama.lk (the Astro group site) on Roar AI. cms/ is a separate app with its
+# own Dockerfile.
 FROM node:24-alpine AS build
 WORKDIR /app
 COPY package*.json ./

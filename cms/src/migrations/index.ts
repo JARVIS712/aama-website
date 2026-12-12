@@ -4,6 +4,7 @@ import * as migration_20261205_212136_s3_fields from './20261205_212136_s3_field
 import * as migration_20261205_212900_enquiry_notify from './20261205_212900_enquiry_notify';
 import * as migration_20261205_220000_sample_post from './20261205_220000_sample_post';
 import * as migration_20261208_090000_seo_posts from './20261208_090000_seo_posts';
+import * as migration_20261212_090000_service_guides from './20261212_090000_service_guides';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261208_090000_seo_posts.up,
     down: migration_20261208_090000_seo_posts.down,
     name: '20261208_090000_seo_posts',
+  },
+  {
+    up: migration_20261212_090000_service_guides.up,
+    down: migration_20261212_090000_service_guides.down,
+    name: '20261212_090000_service_guides',
   },
 ];

@@ -14,8 +14,8 @@ SITE = 'https://aads.lk'
 PHONE = '+94 72 146 6999'
 PHONE_E164 = '+94721466999'
 WA = 'https://wa.me/94721466999'
-ADDRESS = ['361/3, Point Pedro Road', 'Atuchuvely', 'Jaffna']  # kept the same everywhere (and on Google)
-ADDR_LINE = '361/3, Point Pedro Road, Atuchuvely, Jaffna, Sri Lanka'
+ADDRESS = ['361/3, Point Pedro Road', 'Atchuvely', 'Jaffna']  # kept the same everywhere (and on Google)
+ADDR_LINE = '361/3, Point Pedro Road, Atchuvely, Jaffna, Sri Lanka'
 
 e = html.escape
 
@@ -125,7 +125,7 @@ ORG = {
     'telephone': PHONE_E164,
     'address': {
         '@type': 'PostalAddress',
-        'streetAddress': '361/3, Point Pedro Road, Atuchuvely',
+        'streetAddress': '361/3, Point Pedro Road, Atchuvely',
         'addressLocality': 'Jaffna',
         'addressRegion': 'Northern Province',
         'addressCountry': 'LK',
@@ -178,10 +178,10 @@ def head(title, desc, path, ld):
 PAGES = [
     dict(
         slug='zoho',
-        title='Official Zoho Reseller in Sri Lanka | AADS',
-        desc='Buy Zoho One, Zoho Books, CRM and Inventory through an official Zoho reseller in Sri Lanka, with setup, data migration, training and local support.',
+        title='Zoho Partner & Official Reseller in Sri Lanka | AADS',
+        desc='Zoho partner and official reseller in Sri Lanka. Zoho One, Books, CRM and Inventory licences with setup, data migration, training and local support.',
         kicker='Official Zoho reseller · Sri Lanka',
-        h1='Zoho, bought, set up and supported in Sri Lanka.',
+        h1='Zoho setup and licences in Sri Lanka, from one team.',
         sub='We are an official Zoho reseller. Buy your Zoho licences through us and get the setup, data migration, training and support from the same team.',
         need='Zoho / Frappe / ERPNext',
         service='Zoho reselling and implementation',
@@ -216,11 +216,11 @@ PAGES = [
     ),
     dict(
         slug='erpnext',
-        title='ERPNext Implementation in Sri Lanka | AADS',
-        desc='ERPNext setup for Sri Lankan businesses: accounts, stock, sales, manufacturing and payroll, configured to how you work, with migration, training and support.',
-        kicker='ERPNext · Frappe · Sri Lanka',
-        h1='ERPNext, set up for how your business runs.',
-        sub='Accounts, stock, sales, buying and manufacturing in one open-source system, configured for Sri Lankan tax and the way your team already works.',
+        title='ERP System Setup for SMEs in Sri Lanka (ERPNext) | AADS',
+        desc='ERP setup for small and medium businesses in Sri Lanka: ERPNext for accounts, stock, sales, manufacturing and payroll, with migration, training and support.',
+        kicker='ERP for SMEs · ERPNext · Sri Lanka',
+        h1='ERP setup for Sri Lankan SMEs, built on ERPNext.',
+        sub='A complete ERP system for accounts, stock, sales, buying and manufacturing: open source, configured for Sri Lankan tax and the way your team already works.',
         need='Zoho / Frappe / ERPNext',
         service='ERPNext implementation',
         intro_h='Open source, with no licence fees per user.',
@@ -292,10 +292,10 @@ PAGES = [
     ),
     dict(
         slug='websites',
-        title='Website & App Development in Jaffna, Sri Lanka | AADS',
-        desc='Fast websites, online stores and mobile apps from a Jaffna team, connected to your Zoho or ERPNext so orders, stock and enquiries go straight into your system.',
-        kicker='Websites · Online stores · Apps',
-        h1='Websites and apps that connect to your business.',
+        title='SME Website Design & Development in Sri Lanka | AADS',
+        desc='Website design for small and medium businesses in Jaffna and across Sri Lanka: fast, mobile-first sites and online stores, set up for Google from day one.',
+        kicker='SME websites · Online stores · Apps',
+        h1='Websites for Sri Lankan SMEs that bring in enquiries.',
         sub='Fast, well-built sites, online stores and mobile apps from our team in Jaffna, linked to your Zoho or ERPNext so orders and enquiries go straight into your system.',
         need='Website or app',
         service='Website and app development',
@@ -367,10 +367,10 @@ PAGES = [
     ),
     dict(
         slug='managed-it',
-        title='Managed IT Services in Jaffna & Sri Lanka | AADS',
-        desc='Managed IT for small businesses in Jaffna and across Sri Lanka: business email, Google Workspace and Zoho Mail, backups, hosting, devices and support.',
+        title='Managed IT Services & IT Support in Sri Lanka | AADS',
+        desc='Managed IT services and IT support for SMEs in Jaffna and across Sri Lanka: business email, backups, hosting, security, devices and a team that answers.',
         kicker='Managed IT · Jaffna · Sri Lanka',
-        h1='IT that is watched, backed up and kept running.',
+        h1='Managed IT services for Sri Lankan SMEs.',
         sub='Business email, hosting, backups, devices and access for small businesses in Jaffna and across Sri Lanka, from a team that answers when something breaks.',
         need='Managed IT',
         service='Managed IT services',
@@ -395,7 +395,7 @@ PAGES = [
             ('Keep it running', 'Monitoring, updates and support each month.'),
         ],
         faq=[
-            ('Do you provide IT support in Jaffna?', 'Yes. We are based in Atuchuvely, Jaffna, and support businesses on site across the Northern Province and remotely across Sri Lanka.'),
+            ('Do you provide IT support in Jaffna?', 'Yes. We are based in Atchuvely, Jaffna, and support businesses on site across the Northern Province and remotely across Sri Lanka.'),
             ('Should we use Google Workspace or Zoho Mail?', 'Both work well. Zoho Mail costs less and fits if you already use Zoho; Google Workspace suits teams that live in Gmail, Docs and Drive. As an official Zoho reseller we can set up either.'),
             ('Can you move our email without losing old messages?', 'Yes. We copy existing mailboxes across, switch your domain over at a quiet time, and check every account works before we finish.'),
             ('What happens to our data if we stop working with you?', 'Everything is in your name, from domains and email to hosting and backups. You get the handover document and logins, and can move to anyone else.'),
@@ -414,6 +414,19 @@ BLURB = {
     'managed-it': 'Email, backups, hosting and devices, watched and kept up.',
 }
 NAMES = dict(SERVICES)
+
+# Blog guides each service page links to (slugs on aads.lk/blog). Internal links tell Google which
+# page is the main one for a topic and which articles back it up.
+_VS = ('erpnext-vs-zoho-vs-odoo-sri-lanka', 'ERPNext vs Zoho vs Odoo: which suits a small business in Sri Lanka?')
+_TALLY = ('moving-from-tally-to-zoho-books-or-erpnext', 'Moving from Tally to Zoho Books or ERPNext: a step-by-step guide')
+GUIDES = {
+    'erpnext': [('erp-implementation-sri-lanka-sme-guide', 'ERP implementation in Sri Lanka: a step-by-step plan for SMEs'), _VS, _TALLY],
+    'zoho': [('zoho-one-or-single-apps-sri-lanka', 'Zoho One or single Zoho apps: what should a Sri Lankan SME buy?'), _TALLY, _VS],
+    'frappe-hr': [_VS, ('erp-implementation-sri-lanka-sme-guide', 'ERP implementation in Sri Lanka: a step-by-step plan for SMEs')],
+    'websites': [('sme-website-checklist-sri-lanka', 'What a small business website in Sri Lanka needs: a checklist')],
+    'ai-integration': [],
+    'managed-it': [('managed-it-checklist-sri-lanka-sme', 'Managed IT for small businesses in Sri Lanka: a checklist')],
+}
 
 
 def page(p):
@@ -440,6 +453,17 @@ def page(p):
         for i, (t, s) in enumerate(p['steps']))
     faq = '\n'.join(
         f'        <details class="rv"><summary><h3>{e(q)}</h3></summary><p>{e(a)}</p></details>' for q, a in p['faq'])
+    guides = ''
+    if GUIDES.get(p['slug']):
+        items = '\n'.join(f'          <li class="rv"><a class="ulink" href="/blog/{g}">{e(t)}</a></li>' for g, t in GUIDES[p['slug']])
+        guides = f'''
+    <section class="guides">
+      <h2 class="rv">Guides</h2>
+      <ul class="guides__list">
+{items}
+      </ul>
+    </section>
+'''
     rel = '\n'.join(
         f'        <a class="card rv" href="/{s}"><h3>{NAMES[s]}</h3><p>{e(BLURB[s])}</p><code>aads.lk/{s}</code></a>'
         for s in p['related'])
@@ -492,6 +516,7 @@ def page(p):
       </div>
     </section>
 
+{guides}
     <section class="svc svc--rel" aria-label="Related services">
       <div class="svc__head"><h2 class="rv">Works well with</h2></div>
       <div class="svc__grid">
@@ -550,7 +575,7 @@ def sync_home():
 
 def sitemap():
     urls = [('/', '1.0')] + [('/' + p['slug'], '0.9') for p in PAGES]
-    body = ''.join(f'\n  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>2026-12-08</lastmod>\n    <priority>{pr}</priority>\n  </url>' for u, pr in urls)
+    body = ''.join(f'\n  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>2026-12-12</lastmod>\n    <priority>{pr}</priority>\n  </url>' for u, pr in urls)
     (ROOT / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}\n</urlset>\n')
 
 

@@ -429,7 +429,7 @@ main, .foot { position: relative; z-index: 1; }
 .foot-brand p { margin-top: 18px; color: var(--muted-d); max-width: 22em; }
 .foot-brand .logo svg { height: 84px; color: #fff; }
 .foot-col { grid-column: span 2; padding-left: var(--space); display: flex; flex-direction: column; gap: 7px; }
-.foot-col h4 { font-weight: 500; font-size: 15px; margin-bottom: 8px; }
+.foot-col h2 { font-weight: 500; font-size: 15px; margin-bottom: 8px; }
 .foot-col a, .foot-col p { color: var(--muted-d); transition: color .3s; }
 .foot-col a:hover, .foot-legal a:hover { color: var(--white); }
 .foot-legal { position: relative; display: flex; justify-content: space-between; padding: calc(var(--size) * .5) var(--space) 0; color: var(--muted-d); }

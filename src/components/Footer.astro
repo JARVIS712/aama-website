@@ -13,15 +13,15 @@ const year = new Date().getFullYear();
         <p>{site.tagline}</p>
       </div>
       <div class="foot-col">
-        <h4>Companies</h4>
+        <h2>Companies</h2>
         {companies.map((c) => <a href={c.href} data-ph="company_clicked" data-ph-company={c.id} data-ph-location="footer" {...(c.external ? { target: '_blank', rel: 'noopener' } : {})}>{c.name}</a>)}
       </div>
       <div class="foot-col">
-        <h4>Digital Services</h4>
+        <h2>Digital Services</h2>
         {services.map((s) => <a href={s.href}>{s.key}</a>)}
       </div>
       <div class="foot-col">
-        <h4>Group</h4>
+        <h2>Group</h2>
         <a href="/about/">About AAMA</a>
         <a href="/#how">How we work</a>
         <a href="/contact/">Contact</a>
@@ -30,7 +30,7 @@ const year = new Date().getFullYear();
         <a href={site.paperlyUrl} target="_blank" rel="noopener">paperly.academy</a>
       </div>
       <div class="foot-col">
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <a href={`mailto:${site.email}`} data-ph="cta_clicked" data-ph-location="footer_email">{site.email}</a>
         <a href={`tel:${site.phoneIntl}`} data-ph="cta_clicked" data-ph-location="footer_phone">{site.phone}</a>
         <p>{site.office.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>

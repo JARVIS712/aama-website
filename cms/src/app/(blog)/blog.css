@@ -27,17 +27,17 @@
 .pcard__ph { width: 100%; height: 100%; background-image: radial-gradient(var(--acc) 1px, transparent 1.3px); background-size: 7px 7px; opacity: .22;
   -webkit-mask: linear-gradient(135deg, #000, transparent 75%); mask: linear-gradient(135deg, #000, transparent 75%); }
 .pcard__body { display: flex; flex-direction: column; flex: 1; padding: 24px var(--pad) 28px; }
-.pcard h3 { font-size: clamp(21px, 1.8vw, 26px); font-weight: 450; letter-spacing: -.02em; line-height: 1.15; margin-top: 14px; }
+.pcard .pcard__t { font-size: clamp(21px, 1.8vw, 26px); font-weight: 450; letter-spacing: -.02em; line-height: 1.15; margin-top: 14px; }
 .pcard__ex { color: var(--mute); font-size: 14px; margin-top: 12px; max-width: 46ch; }
 .pcard__go { margin-top: auto; padding-top: 28px; color: var(--dim); transition: color .2s; }
-.pcard__link:hover .pcard__go, .pcard__link:hover h3 { color: var(--acc); }
+.pcard__link:hover .pcard__go, .pcard__link:hover .pcard__t { color: var(--acc); }
 .pmeta { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--dim); }
 .pmeta__cat { color: var(--acc); }
 
 .blead .pcard__link { display: grid; grid-template-columns: 1.35fr 1fr; }
 .blead .pcard__img { aspect-ratio: auto; min-height: 380px; border-bottom: 0; border-right: 1px solid var(--line); }
 .blead .pcard__body { padding: clamp(32px, 3.4vw, 48px) var(--pad); justify-content: flex-end; }
-.blead .pcard h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1.06; letter-spacing: -.03em; }
+.blead .pcard .pcard__t { font-size: clamp(30px, 3vw, 44px); line-height: 1.06; letter-spacing: -.03em; }
 .blead .pcard__ex { font-size: 15px; }
 .blead .pcard__go { order: 9; padding-top: 32px; margin-top: 0; }
 

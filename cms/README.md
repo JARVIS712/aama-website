@@ -16,6 +16,7 @@ Next.js + Payload 3, Postgres, media in an S3-compatible bucket. Hosted on Roar 
 | Platforms | "We work with" strip | `GET /api/platforms` |
 | Media | Images and PDFs | `GET /api/media` |
 | Enquiries | Contact-form inbox | `POST /api/enquiries` only; reading needs a login |
+| Guide downloads | People who downloaded a guide (name, business, phone, email, language); each is also added to the AAMA CRM | `POST /api/guide-downloads` only; reading needs a login |
 | Site settings (global) | Hero copy, contact details, SEO | `GET /api/globals/site-settings` |
 
 Services and setups have drafts: the public API only returns published entries.
@@ -23,6 +24,23 @@ Services and setups have drafts: the public API only returns published entries.
 ### Contact form
 
 The form on aads.lk posts to `/api/enquiries` on its own domain; the AADS nginx passes that one endpoint (POST only) to this app. If the CMS does not answer, the form falls back to Formspree so no enquiry is lost. A hidden `website` field catches bots.
+
+### Guide downloads and the CRM
+
+aads.lk/lankaqr-guide asks for a name and phone number (business and email optional) and a language, then downloads the PDF from `aads/downloads/`. The form posts to `/api/guide-downloads` on aads.lk, which nginx passes to this app.
+
+Each new entry is added to the AAMA CRM (Frappe CRM on **admin.aama.lk**) before it is saved: a **CRM Lead** with source **LankaQR Guide** (or, if an open lead already has that email or mobile number, that lead), plus a note saying which guide and language. The lead's ID is kept in the entry's **CRM lead** field. If the CRM does not answer, the entry keeps the error under **CRM error**; tick **Send to the CRM again on save** to retry. The visitor gets the PDF either way, and if the CMS itself is down the form falls back to Formspree.
+
+| Variable | Value |
+|---|---|
+| `FRAPPE_URL` | `https://admin.aama.lk` |
+| `FRAPPE_API_KEY` | API key of the CRM user the website acts as (needs to create CRM Lead and FCRM Note, and read CRM Lead) |
+| `FRAPPE_API_SECRET` | its API secret: **a secret, set it only in the Roar console** |
+| `FRAPPE_LEAD_OWNER` | Optional. The CRM user (email) new leads go to, e.g. a salesperson; otherwise the CRM may make the API user the owner |
+
+Until the first three are set, entries are kept here only, with a CRM error saying so.
+
+To add another guide: put the PDFs in `aads/downloads/`, add the page in `aads/deploy/pages.py`, add the guide to `GUIDES` in `src/collections/GuideDownloads.ts` (with its CRM lead source, which must exist in the CRM), and add the value to the `guide` enum with a migration.
 
 ## Email
 

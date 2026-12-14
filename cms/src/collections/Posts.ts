@@ -81,8 +81,8 @@ export const Posts: CollectionConfig = {
         {
           label: 'SEO',
           fields: [
-            { name: 'metaTitle', type: 'text', admin: { description: 'Defaults to the title.' } },
-            { name: 'metaDescription', type: 'textarea', admin: { description: 'Defaults to the excerpt.' } },
+            { name: 'metaTitle', type: 'text', admin: { description: 'Defaults to the title. Keep it under 53 characters so " | AADS" still fits in search results.' } },
+            { name: 'metaDescription', type: 'textarea', admin: { description: 'Defaults to the excerpt. Aim for 70–160 characters.' } },
             { name: 'ogImage', type: 'upload', relationTo: 'media', admin: { description: 'Defaults to the cover.' } },
           ],
         },

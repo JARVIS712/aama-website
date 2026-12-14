@@ -94,3 +94,20 @@ export async function getCategory(slug: string) {
   const res = await p.find({ collection: 'categories', where: { slug: { equals: slug } }, limit: 1, depth: 0 })
   return res.docs[0] ?? null
 }
+
+// Search results show about 60 characters of a title and 160 of a description.
+const TITLE_MAX = 60
+const DESC_MAX = 160
+const SUFFIX = ' | AADS' // the layout's title template
+
+/** A page title for the layout's "%s | AADS" template, dropping the suffix when it would push the title past 60 characters. */
+export function fitTitle(title: string): string | { absolute: string } {
+  return title.length + SUFFIX.length > TITLE_MAX ? { absolute: title } : title
+}
+
+/** Shortens text to 160 characters at a word boundary, for descriptions that fall back to body copy. */
+export function clip(text: string, max = DESC_MAX): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.–-]+$/, '')}…`
+}

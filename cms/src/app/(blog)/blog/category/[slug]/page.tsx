@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { categoryURL, getCategory, listCategories, listPosts } from '@/lib/blog'
+import { categoryURL, clip, getCategory, listCategories, listPosts } from '@/lib/blog'
 import { PostCard } from '@/components/blog/PostCard'
 import { TalkBand } from '@/components/blog/Chrome'
 import { BlogHead, CategoryBar, Pager } from '@/components/blog/Parts'
@@ -15,7 +15,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!cat) return {}
   return {
     title: `${cat.title} | Blog`,
-    description: cat.description ?? undefined,
+    // The topic blurb alone is too short for a search snippet; lead with what the page is.
+    description: clip([`${cat.title} guides from AADS for businesses in Sri Lanka.`, cat.description].filter(Boolean).join(' ')),
     alternates: { canonical: categoryURL(cat.slug) },
   }
 }

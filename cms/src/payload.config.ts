@@ -13,6 +13,7 @@ import { Services } from './collections/Services'
 import { Setups } from './collections/Setups'
 import { Platforms } from './collections/Platforms'
 import { Enquiries } from './collections/Enquiries'
+import { GuideDownloads } from './collections/GuideDownloads'
 import { Posts } from './collections/Posts'
 import { Authors } from './collections/Authors'
 import { Categories } from './collections/Categories'
@@ -73,7 +74,7 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Posts, Categories, Authors, Services, Setups, Platforms, Media, Enquiries, Users],
+  collections: [Posts, Categories, Authors, Services, Setups, Platforms, Media, Enquiries, GuideDownloads, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   email,

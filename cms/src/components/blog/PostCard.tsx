@@ -14,7 +14,9 @@ export function Meta({ post }: { post: Pick<Post, 'publishedAt' | 'readingTime' 
   )
 }
 
-export function PostCard({ post, big }: { post: Post; big?: boolean }) {
+// Cards sit straight under the page's H1 on listing pages, so their titles are H2.
+// Under a section heading (the "Keep reading" H2 on a post), pass heading="h3".
+export function PostCard({ post, big, heading: H = 'h2' }: { post: Post; big?: boolean; heading?: 'h2' | 'h3' }) {
   return (
     <article className={big ? 'pcard pcard--big' : 'pcard'}>
       <Link href={postURL(post.slug)} className="pcard__link">
@@ -27,7 +29,7 @@ export function PostCard({ post, big }: { post: Post; big?: boolean }) {
         </div>
         <div className="pcard__body">
           <Meta post={post} />
-          <h3>{post.title}</h3>
+          <H className="pcard__t">{post.title}</H>
           <p className="pcard__ex">{post.excerpt}</p>
           <span className="pcard__go" aria-hidden="true">
             Read →

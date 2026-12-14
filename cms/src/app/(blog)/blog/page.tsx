@@ -9,7 +9,7 @@ import type { Post } from '@/payload-types'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Zoho, ERPNext & IT Guides for Sri Lankan Businesses | AADS Blog' },
+  title: { absolute: 'Zoho, ERPNext & IT Guides for Sri Lankan SMEs | AADS Blog' },
   description: 'Practical guides from AADS on Zoho, ERPNext, payroll, websites and AI for small and medium businesses in Sri Lanka.',
   alternates: { canonical: '/blog' },
   openGraph: { type: 'website', url: '/blog', title: 'Blog | AADS', images: [{ url: '/og.png', width: 1200, height: 630 }] },

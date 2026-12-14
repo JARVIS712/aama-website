@@ -75,6 +75,7 @@ export interface Config {
     platforms: Platform;
     media: Media;
     enquiries: Enquiry;
+    'guide-downloads': GuideDownload;
     users: User;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
@@ -92,6 +93,7 @@ export interface Config {
     platforms: PlatformsSelect<false> | PlatformsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    'guide-downloads': GuideDownloadsSelect<false> | GuideDownloadsSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
@@ -171,11 +173,11 @@ export interface Post {
     [k: string]: unknown;
   };
   /**
-   * Defaults to the title.
+   * Defaults to the title. Keep it under 53 characters so " | AADS" still fits in search results.
    */
   metaTitle?: string | null;
   /**
-   * Defaults to the excerpt.
+   * Defaults to the excerpt. Aim for 70–160 characters.
    */
   metaDescription?: string | null;
   /**
@@ -398,6 +400,28 @@ export interface Enquiry {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guide-downloads".
+ */
+export interface GuideDownload {
+  id: number;
+  name: string;
+  business?: string | null;
+  phone: string;
+  email?: string | null;
+  guide: 'lankaqr';
+  language: 'en' | 'si' | 'ta';
+  /**
+   * The lead on admin.aama.lk.
+   */
+  crmLead?: string | null;
+  crmError?: string | null;
+  sendToCrm?: boolean | null;
+  website?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -570,6 +594,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'enquiries';
         value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'guide-downloads';
+        value: number | GuideDownload;
       } | null)
     | ({
         relationTo: 'users';
@@ -776,6 +804,24 @@ export interface EnquiriesSelect<T extends boolean = true> {
   source?: T;
   status?: T;
   notes?: T;
+  website?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "guide-downloads_select".
+ */
+export interface GuideDownloadsSelect<T extends boolean = true> {
+  name?: T;
+  business?: T;
+  phone?: T;
+  email?: T;
+  guide?: T;
+  language?: T;
+  crmLead?: T;
+  crmError?: T;
+  sendToCrm?: T;
   website?: T;
   updatedAt?: T;
   createdAt?: T;

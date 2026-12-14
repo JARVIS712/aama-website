@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
-import { abs, authorsOf, categoryOf, categoryURL, getPost, mediaOf, postURL, relatedPosts, SITE_URL } from '@/lib/blog'
+import { abs, authorsOf, categoryOf, categoryURL, clip, fitTitle, getPost, mediaOf, postURL, relatedPosts, SITE_URL } from '@/lib/blog'
 import { Body } from '@/components/blog/Body'
 import { Img } from '@/components/blog/Img'
 import { Meta, PostCard } from '@/components/blog/PostCard'
@@ -18,9 +18,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {}
   const og = mediaOf(post.ogImage) ?? mediaOf(post.cover)
   const title = post.metaTitle || post.title
-  const description = post.metaDescription || post.excerpt
+  const description = clip(post.metaDescription || post.excerpt)
   return {
-    title,
+    title: fitTitle(title),
     description,
     alternates: { canonical: postURL(post.slug) },
     openGraph: {
@@ -128,7 +128,7 @@ export default async function PostPage({ params }: Props) {
           </div>
           <div className="bgrid bgrid--flush">
             {related.map((p) => (
-              <PostCard key={p.id} post={p} />
+              <PostCard key={p.id} post={p} heading="h3" />
             ))}
           </div>
         </section>

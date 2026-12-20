@@ -11,6 +11,11 @@ const year = new Date().getFullYear();
       <div class="foot-brand">
         <a class="logo" href="/" aria-label={`${site.name} home`}><Logo group /></a>
         <p>{site.tagline}</p>
+        <nav class="foot-social" aria-label="Social media">
+          {site.socialLinks.map((social) => (
+            <a href={social.href} target="_blank" rel="noopener noreferrer">{social.label}</a>
+          ))}
+        </nav>
       </div>
       <div class="foot-col">
         <h2>Companies</h2>

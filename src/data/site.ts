@@ -15,6 +15,11 @@ export const site = {
   politicsUrl: 'https://politics.aama.lk',
   paperlyUrl: 'https://paperly.academy',
   aadsUrl: 'https://aads.lk',
+  socialLinks: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/company/aamalk' },
+    { label: 'Instagram', href: 'https://www.instagram.com/aadhimediaagency' },
+    { label: 'Facebook', href: 'https://www.facebook.com/share/1Cc5Ys7Pfp/?mibextid=wwXIfr' },
+  ],
 };
 
 export const nav = [

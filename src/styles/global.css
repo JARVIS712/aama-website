@@ -428,6 +428,10 @@ main, .foot { position: relative; z-index: 1; }
 .foot-brand { grid-column: 1 / 5; padding-left: var(--space); }
 .foot-brand p { margin-top: 18px; color: var(--muted-d); max-width: 22em; }
 .foot-brand .logo svg { height: 84px; color: #fff; }
+.foot-social { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 16px; }
+.foot-social a { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted-d); transition: color .3s; }
+.foot-social a:hover, .foot-social a:focus-visible { color: var(--white); }
+.foot-social a:focus-visible { outline-color: var(--mint); }
 .foot-col { grid-column: span 2; padding-left: var(--space); display: flex; flex-direction: column; gap: 7px; }
 .foot-col h2 { font-weight: 500; font-size: 15px; margin-bottom: 8px; }
 .foot-col a, .foot-col p { color: var(--muted-d); transition: color .3s; }

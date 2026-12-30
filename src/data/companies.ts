@@ -180,16 +180,25 @@ export const platforms = {
 export const services = [
   {
     key: 'IT services',
+    problem: 'Stock and sales don’t match',
+    outcome: 'One view of inventory',
+    example: 'Connect sales and stock in ERPNext so each sale updates the quantity on hand.',
     href: 'https://aads.lk/managed-it',
     text: 'Zoho subscriptions, Frappe and ERPNext integrations, and managed IT for day-to-day operations.',
   },
   {
     key: 'Web & apps',
+    problem: 'Customers can’t book online',
+    outcome: 'A booking page they can use',
+    example: 'Let customers choose a time and request an appointment on your website.',
     href: 'https://aads.lk/websites',
     text: 'Websites and applications for small and medium companies, at a price that makes sense.',
   },
   {
     key: 'AI integration',
+    problem: 'The same questions pile up',
+    outcome: 'Answers to common questions',
+    example: 'A chatbot answers routine questions and sends harder ones to your team.',
     href: 'https://aads.lk/ai-integration',
     text: 'AI automations, workflow management, custom AI applications and chatbots.',
   },

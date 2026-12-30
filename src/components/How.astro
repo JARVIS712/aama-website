@@ -2,31 +2,37 @@
 import { getImage } from 'astro:assets';
 import photo from '../assets/photos/how.jpg';
 const img = await getImage({ src: photo, width: 1200, format: 'webp', quality: 76 });
+const steps = [
+  { title: 'Listen', hint: 'Understand how the retailer works.', detail: 'The team records sales and stock separately. AADS follows an order from the till to the stockroom to find where the numbers diverge.' },
+  { title: 'Build', hint: 'Connect the tools and test alerts.', detail: 'AADS connects stock and sales in ERPNext and sets up WhatsApp order alerts. The team checks the workflow with a test order.' },
+  { title: 'Run', hint: 'Support the system after launch.', detail: 'The stock and sales system is live. AADS manages updates, monitors the system and helps staff resolve day-to-day issues.' },
+];
 ---
 <section class="how" id="how">
-  <div class="wrap how-in">
+  <div class="wrap how-in" data-switch>
     <div class="dlines" aria-hidden="true"></div>
-    <div class="how-photo grade" role="img" aria-label="A person walking through a server room lit in blue" style={`background-image:url(${img.src})`}><div class="lines"></div></div>
-
+    <div class="how-photo grade" role="img" aria-label="A person working in a server room lit in blue" style={`background-image:url(${img.src})`}><div class="lines"></div></div>
     <h2 class="d">From brief<br />to working<br />system.</h2>
-
-    <div class="rec" id="rec" data-step="2">
-      <header><span>Example engagement</span><span class="mu">Illustrative</span></header>
-      <dl>
-        <div><dt>Client</dt><dd>Regional retailer</dd></div>
-        <div><dt>Goal</dt><dd>Stock and sales in one place</dd></div>
-        <div><dt>Team</dt><dd>Aadhi Digital Services</dd></div>
-        <div data-at="1"><dt>Build</dt><dd>Frappe ERPNext rollout</dd></div>
-        <div data-at="1"><dt>Extra</dt><dd><i class="gl gl--service"></i>WhatsApp order alerts</dd></div>
-        <div data-at="2"><dt>Run</dt><dd>Managed IT and support</dd></div>
-        <div data-at="2"><dt>Status</dt><dd><i class="gl gl--product"></i>Live</dd></div>
-      </dl>
+    <div class="steps" role="group" aria-label="Project stages">
+      {steps.map((step, i) => (
+        <button class="choice" type="button" aria-pressed={i === 0} aria-controls={`step-${i}`}>
+          <span class="index" aria-hidden="true">0{i + 1}</span>
+          <span class="m">{step.title}</span>
+          <span class="hint">{step.hint}</span>
+        </button>
+      ))}
     </div>
-
-    <ol class="steps" id="steps">
-      <li><i class="nd"></i><span class="num">01</span><div><h3 class="m">Listen</h3><p>We learn how the work actually runs today.</p></div></li>
-      <li><i class="nd"></i><span class="num">02</span><div><h3 class="m">Build</h3><p>The right AAMA company designs and builds it.</p></div></li>
-      <li class="is-on"><i class="nd"></i><span class="num">03</span><div><h3 class="m">Run</h3><p>We stay on after launch to keep it working.</p></div></li>
-    </ol>
+    <div class="rec">
+      <header>Regional retailer <span>Illustrative example</span></header>
+      <div class="record-body" aria-live="polite">
+        {steps.map((step, i) => (
+          <div class="panel" id={`step-${i}`}>
+            <h3 class="m">0{i + 1} &nbsp; {step.title}</h3>
+            <p>{step.detail}</p>
+          </div>
+        ))}
+      </div>
+      <p class="goal"><span>Goal</span>Stock and sales in one place</p>
+    </div>
   </div>
 </section>

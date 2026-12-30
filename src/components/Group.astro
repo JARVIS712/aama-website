@@ -1,19 +1,72 @@
 ---
 import { companies, kindLabel } from '../data/companies';
+
+const layers = [94, 244, 394];
 ---
 <section class="group wrap" id="group">
-  <h2 class="d rv">One group.<br />Five companies.</h2>
+  <div class="head">
+    <h2 class="d">One group.<br />Five companies.</h2>
+    <p class="m">Each company has its own team and its own audience. They share one engineering base and one standard for getting things right.</p>
+  </div>
 
-  <div class="plat">
-    <div class="plat-copy rv">
-      <p class="m">Each company has its own team and its own audience. They share one engineering base and one standard for getting things right.</p>
-      <div class="legend" aria-label="Key">
-        <span><i class="gl gl--product"></i>Product</span>
-        <span><i class="gl gl--media"></i>Media</span>
-        <span><i class="gl gl--service"></i>Service</span>
-      </div>
-    </div>
-    <svg class="stack" id="stack" viewBox="0 0 990 660" role="img" aria-label="Exploded diagram of three layers: a shared engineering base, the five companies built on it, and the people they serve. Products, media and services each reach people through every layer."></svg>
+  <div class="explorer diagram" data-switch role="group" aria-label="Explore the five companies">
+    <h3>Choose a company</h3>
+    {companies.map((company, i) => (
+      <>
+        <button type="button" class="choice" aria-expanded={i === 0} aria-controls={`path-${company.id}`}>
+          <span class="index" aria-hidden="true">0{i + 1}</span>{company.name}
+        </button>
+        <div class="company-panel panel" id={`path-${company.id}`}>
+          <div class="path-labels">
+            <div><span>Audience</span><strong>{company.audience}</strong></div>
+            <div><span>{kindLabel[company.kind]}</span><strong>{company.name}</strong></div>
+            <div><span>Shared engineering</span><strong>AI, data and security</strong></div>
+          </div>
+          <div class="company-short">
+            <p>{company.does}</p>
+            <a class="link" href={company.href} data-ph="company_clicked" data-ph-company={company.id} data-ph-location="explorer"
+              {...(company.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              {company.external ? `Visit ${company.short}` : `About ${company.short}`} <span aria-hidden="true">{company.external ? '↗' : '→'}</span>
+            </a>
+          </div>
+        </div>
+      </>
+    ))}
+
+    <svg class="stack rv" id="stack" viewBox="0 0 500 492" aria-hidden="true">
+      <defs>
+        <g id="plate" stroke-linejoin="round">
+          <path d="M14 0 250 82 486 0v9L250 91 14 9Z" fill="#bdd2cb"/>
+          <path d="M14 0 250 82 250 91 14 9Z" fill="#d4e2dd"/>
+          <path d="M14 0 250 -82 486 0 250 82Z" fill="#f7faf8"/>
+          <g transform="matrix(29.5 10.25 -29.5 10.25 250 -82)" stroke-opacity=".19">
+            {Array.from({ length: 7 }, (_, i) => (
+              <path d={`M${i+1} 0v8 M0 ${i+1}h8`} vector-effect="non-scaling-stroke"/>
+            ))}
+          </g>
+        </g>
+        <g id="tile" stroke-linejoin="round">
+          <path d="M-30 0 0 11 30 0v9L0 20 -30 9Z" fill="currentColor"/>
+          <path d="M0 11v9"/>
+          <path d="M-30 0 0 -11 30 0 0 11Z"/>
+        </g>
+      </defs>
+      {layers.map((y, i) => <g transform={`translate(0 ${y})`}><use href="#plate" class:list={['plate', { upper: i === 0, lower: i === 2 }]} /></g>)}
+      {companies.map((company, i) => (
+        <g transform={`translate(${90 + i * 80} 0)`} class:list={['route', { 'is-on': i === 0 }]}>
+          <title>{company.name}</title>
+          <path class="wire" d="M0 394V94 M-6 162 0 154 6 162 M-6 312 0 304 6 312" />
+          <g class="lower">
+            <path class="socket" d="M-30 394 0 383 30 394 0 405Z" />
+            <circle class="light" cx="0" cy="394" r="5"/>
+          </g>
+          <g class="upper"><g transform={`translate(0 ${layers[0]})`}><use class="tile" href="#tile" /></g></g>
+          <g transform={`translate(0 ${layers[1]})`}><use class="tile" href="#tile" /></g>
+          <text x="0" y="249" text-anchor="middle" stroke="none">0{i+1}</text>
+          <rect x="-38" y="65" width="76" height="350" fill="transparent" stroke="none"/>
+        </g>
+      ))}
+    </svg>
   </div>
 
   <div class="reg">

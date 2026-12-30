@@ -744,7 +744,7 @@ html:not(.js) .hero-controls { display: none; }
   .sp-cards { grid-template-columns: 1fr; gap: 0; }
   .sp-cards > div, .sp-cards > a, .sp-cards > li { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 20px; }
   .sp-dl > div { grid-template-columns: 1fr; gap: 4px; }
-  .sp-cta { margin: 0 -20px 48px; padding: 36px 20px; }
+  .sp-cta { margin: 0 0 48px; padding: 36px 20px; }
   .sp-cta-r { margin-top: 20px; }
 }
 .sp-cards--co { row-gap: calc(var(--size) * .4); }

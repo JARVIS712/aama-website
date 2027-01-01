@@ -12,6 +12,7 @@ export const site = {
   office: ['361, 3 Jaffna-Point Pedro Road', 'Atchuvely 40000', 'Sri Lanka'],
   phone: '072 127 1999',
   phoneIntl: '+94721271999',
+  newsUrl: 'https://aama.news',
   politicsUrl: 'https://politics.aama.lk',
   paperlyUrl: 'https://paperly.academy',
   aadsUrl: 'https://aads.lk',
@@ -27,5 +28,6 @@ export const nav = [
   { label: 'Who we serve', href: '/#people' },
   { label: 'Digital Services', href: '/#services' },
   { label: 'About', href: '/about/' },
+  { label: 'News', href: site.newsUrl },
   { label: 'Politics', href: site.politicsUrl },
 ];

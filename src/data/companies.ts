@@ -2,6 +2,8 @@
 // `kind` drives the small glyph used across the page:
 //   product = solid green square, media = solid ink square, service = hatched square.
 
+import { site } from './site';
+
 export type Kind = 'product' | 'media' | 'service';
 
 export const kindLabel: Record<Kind, string> = {
@@ -63,7 +65,9 @@ export const companies: Company[] = [
     summary: 'An AI news engine that compiles many sources into accurate, neutral stories.',
     audience: 'Readers',
     does: 'Many sources, one neutral story',
-    href: '/news/',
+    href: site.newsUrl,
+    external: true,
+    site: 'aama.news',
     heroAlt: 'A stack of folded newspapers',
     frames: [
       { kind: 'product', title: 'Sources', note: 'Gathered and compared', x: 6, y: 3, w: 2, h: 1 },

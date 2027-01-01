@@ -12,7 +12,7 @@ const schema = {
   name: 'AAMA News',
   url: `${site.url}/news/`,
   description: 'AAMA News is an AI-managed news platform for Sri Lanka that gathers reporting from many outlets and ranks it for bias, truthfulness and accuracy.',
-  about: { '@type': 'Organization', name: 'AAMA News', parentOrganization: { '@type': 'Organization', name: 'AAMA', url: site.url } },
+  about: { '@type': 'Organization', name: 'AAMA News', url: site.newsUrl, parentOrganization: { '@type': 'Organization', name: 'AAMA', url: site.url } },
   breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'AAMA', item: `${site.url}/` },
     { '@type': 'ListItem', position: 2, name: 'AAMA News', item: `${site.url}/news/` },
@@ -33,7 +33,9 @@ const schema = {
       lede="AAMA News is an AI-managed news platform. It gathers reporting from news platforms across Sri Lanka and brings it together in one place, so you get the information without the propaganda."
       photo={photo}
       alt="A vintage typewriter with a sheet of paper reading News"
-    />
+    >
+      <br /><a class="link" href={site.newsUrl} target="_blank" rel="noopener" data-ph="company_clicked" data-ph-company="news" data-ph-location="news_page">Read aama.news <span aria-hidden="true">↗</span></a>
+    </PageHead>
 
     <section class="sp-sec wrap rv">
       <h2 class="m">Why it exists</h2>

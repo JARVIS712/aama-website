@@ -18,7 +18,7 @@ const img = photo ? await getImage({ src: photo, width: 1600, format: 'webp', qu
 <section class="sp-head wrap">
   <p class="eyebrow sp-label"><i class={`gl gl--${kind}`}></i>{label}</p>
   <h1 class="d">{title}</h1>
-  <p class="m sp-lede">{lede}</p>
+  <p class="m sp-lede">{lede}<slot /></p>
 </section>
 {img && (
   <div class="sp-photo wrap grade" role="img" aria-label={alt}>
